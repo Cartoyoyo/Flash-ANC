@@ -8,8 +8,8 @@ import datetime, math, re, sys
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
-VERSION = "0.3"
-LISIBLES = ("0.2", "0.1")   # versions plus anciennes que l'on sait encore lire : la 0.2 ajoute anc_environnement, la 0.3 ajoute organisme et date_dessin, sur la filière et sur chaque objet
+VERSION = "1.0"
+LISIBLES = ("0.3", "0.2", "0.1")   # versions plus anciennes que l'on sait encore lire ; la 1.0 a le même contenu que la 0.3 : la 0.2 ajoute anc_environnement, la 0.3 ajoute organisme et date_dessin, sur la filière et sur chaque objet
 NS = "https://github.com/Cartoyoyo/Flash-ANC/gml/" + VERSION
 XSD = "flash_anc.xsd"
 # table du GeoPackage -> (classe GML, classe StaR-Elec dont elle s'inspire)
@@ -25,6 +25,7 @@ ELEMENTS = {"numero": ("Numero", None), "nature_plan": ("NaturePlan", None), "de
  "rotation": ("Rotation", "deg"), "taille_m": ("Taille", "m"), "precision_xy": ("PrecisionXY", None), "precision_z": ("PrecisionZ", None), "commentaire": ("Commentaire", None)}
 # « Superficie » et pas « Surface » : GDAL et QGIS prennent une balise Surface pour une géométrie et perdent la valeur
 RECENTES = {"anc_environnement"}   # ajoutée le 27/12/2026 : un GeoPackage fait avant ne l'a pas, on le lit quand même
+SANS_SIGNATURE = ("0.2", "0.1")   # versions qui ne demandaient pas qui a dessiné
 SIGNATURE = ("organisme", "date_dessin")   # obligatoires sur la filière depuis la 0.3 : qui a dessiné, et quand
 DATES = {"date_dessin"}   # écrites AAAA-MM-JJ
 NON_ECHANGES = {"idu"}   # la parcelle reste dans le GeoPackage : elle permet de retrouver le propriétaire (décision du 27/12/2026)
@@ -34,6 +35,23 @@ ordre = lambda champs: [c for c in LIENS if c in champs] + [c for c in ELEMENTS 
 # ------------------------------------------------------------------ règles communes à l'export et à la lecture (gml_vers_gpkg les importe d'ici)
 INSEE = re.compile(r"[0-9]{5}|2[AB][0-9]{3}")   # 03066, 2A004 ; 00000 reste accepté pour les exemples fictifs
 LISTE_DU_CHAMP = {"precision_xy": "precision", "precision_z": "precision"}
+
+IDENTIFIANT = re.compile(r"[0-9A-Za-z_.-]+")   # le reste (espace, accolade, accent…) est impossible ou risqué dans un identifiant XML
+ENTIER, REEL = re.compile(r"[+-]?[0-9]+"), re.compile(r"[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?")
+MAX = 10 ** 9
+BORNES = {"annee_pose": (1800, 2100), "rotation": (-MAX, MAX), "fil_eau_amont": (-1000, 5000), "fil_eau_aval": (-1000, 5000)}   # les autres nombres : de 0 à MAX
+LAMBERT93 = (0, 6000000, 1300000, 7200000)   # la France métropolitaine, largement : des degrés ou une autre projection n'y tombent jamais
+
+def nombre(genre, texte):
+    """Le nombre écrit dans un fichier d'échange. ValueError pour « nan », « inf », « 1_000 », « 3,5 » ou des chiffres non latins."""
+    if not (ENTIER if genre is int else REEL).fullmatch(texte): raise ValueError(texte)
+    v = genre(texte)
+    if not math.isfinite(v): raise ValueError(texte)
+    return v
+
+def texte(v):
+    """Texte à transmettre : sans espace au début ni à la fin, avec une seule sorte de retour à la ligne."""
+    return str(v).replace("\r\n", "\n").replace("\r", "\n").strip()
 
 def liste_du_champ(table, champ):
     """Nom de la liste de valeurs d'un champ. Une conduite et une fosse n'ont pas les mêmes matériaux."""
@@ -64,9 +82,9 @@ def vide(v):
     return v is None or not str(v).strip()
 
 def fautes(table, vals, champs, listes, ancienne=False):
-    """[(champ, motif)] : « manque », « code », « date » ou « insee ». champs = ceux de la table ; ancienne : fichier 0.1 ou 0.2."""
+    """[(champ, motif)] : « manque », « code », « date », « insee », « nombre » (hors limites) ou « id ». champs = ceux de la table ; ancienne : fichier 0.1 ou 0.2."""
     res = []
-    for c, (_t, obligatoire) in champs.items():
+    for c, (genre, obligatoire) in champs.items():
         v = vals.get(c)
         if vide(v):
             if obligatoire and not (ancienne and table == "anc_filiere" and c in SIGNATURE): res.append((c, "manque"))
@@ -79,6 +97,8 @@ def fautes(table, vals, champs, listes, ancienne=False):
             try: jour(str(v))
             except ValueError: res.append((c, "date"))
         elif c == "insee_commune" and not ancienne and not INSEE.fullmatch(str(v)): res.append((c, "insee"))
+        elif c == "id" and not IDENTIFIANT.fullmatch(str(v)): res.append((c, "id"))
+        elif genre in (int, float) and not (isinstance(v, (int, float)) and BORNES.get(c, (0, MAX))[0] <= v <= BORNES.get(c, (0, MAX))[1]): res.append((c, "nombre"))
     return res
 
 def lien_faux(champ, cible):
@@ -87,14 +107,23 @@ def lien_faux(champ, cible):
     mauvais = cible != "anc_filiere" if champ == "id_filiere" else cible in ("anc_filiere", "anc_contour") if champ == "id_ouvrage" else cible in PAS_UN_OUVRAGE
     return "type" if mauvais else None
 
+def limites(champ):
+    return "de %d à %d" % BORNES[champ] if champ in BORNES else "0 ou plus"
+
+def faute_points(table, suites):
+    """Ce qui ne va pas dans une position, ou None. suites : les points, anneau par anneau pour un contour."""
+    forme, mini = GEOMETRIES.get(table, ("POINT", 1))
+    for pts in suites or [[]]:
+        if len(pts) < mini or forme == "POINT" and len(pts) != 1 or not all(math.isfinite(x) for p in pts for x in p[:2]): return "géométrie incomplète"
+        if forme == "POLYGON" and tuple(pts[0][:2]) != tuple(pts[-1][:2]): return "contour non fermé"
+        if not all(LAMBERT93[0] <= p[0] <= LAMBERT93[2] and LAMBERT93[1] <= p[1] <= LAMBERT93[3] for p in pts): return "position hors de France métropolitaine : les coordonnées ne sont pas en Lambert 93"
+
 def faute_geometrie(table, g):
     """Ce qui empêche d'écrire la position, ou None."""
-    forme, mini = GEOMETRIES.get(table, ("POINT", 1))
+    forme = GEOMETRIES.get(table, ("POINT", 1))[0]
     if g is None or g.IsEmpty(): return "pas de position (géométrie vide)"
     if g.GetGeometryName() != forme: return "géométrie %s au lieu de %s" % (g.GetGeometryName(), forme)
-    for p in ([g.GetGeometryRef(k) for k in range(g.GetGeometryCount())] if forme == "POLYGON" else [g]):
-        pts = p.GetPoints() or []
-        if len(pts) < mini or not all(math.isfinite(x) for q in pts for x in q[:2]): return "géométrie incomplète"
+    return faute_points(table, [p.GetPoints() or [] for p in ([g.GetGeometryRef(k) for k in range(g.GetGeometryCount())] if forme == "POLYGON" else [g])])
 
 def jour(v):
     """La date telle quelle si elle est écrite AAAA-MM-JJ et qu'elle existe ; ValueError sinon."""
@@ -129,7 +158,8 @@ def controler(objets, champs, listes):
             if sans_colonnes and c in SIGNATURE: continue
             signer |= motif == "manque" and c in SIGNATURE
             ko.append("%s : %s" % (ou, {"manque": "%s manque" % c, "code": "%s : « %s » n'est pas dans la liste" % (c, v.get(c)), "date": "%s n'est pas une date écrite AAAA-MM-JJ (%s)" % (c, v.get(c)),
-                "insee": "%s : « %s » n'est pas un code INSEE de 5 caractères (comme 03066 ou 2A004)" % (c, v.get(c))}[motif]))
+                "insee": "%s : « %s » n'est pas un code INSEE de 5 caractères (comme 03066 ou 2A004)" % (c, v.get(c)),
+                "nombre": "%s : %s est impossible (%s)" % (c, v.get(c), limites(c)), "id": "identifiant « %s » : seulement des lettres sans accent, des chiffres, « - », « _ » et « . »" % v.get(c)}[motif]))
         for c in ("id_filiere", "id_debut", "id_fin", "id_ouvrage"):
             if c not in champs[table] or vide(v.get(c)): continue
             motif = lien_faux(c, tables.get(str(v[c])))
@@ -169,7 +199,7 @@ def convertir(entree, sortie, producteur=None, date=None, modele=None):
             val = v[champ]
             if vide(val): continue
             if champ in LIENS: liens += 1; k += 1; c.append("<anc:%s xlink:href=%s/>" % (LIENS[champ], quoteattr("#" + nid(str(val))))); continue
-            n, u = ELEMENTS[champ]; c.append("<anc:%s%s>%s</anc:%s>" % (n, ' uom="%s"' % u if u else "", escape(repr(val) if isinstance(val, float) else str(val)), n))
+            n, u = ELEMENTS[champ]; c.append("<anc:%s%s>%s</anc:%s>" % (n, ' uom="%s"' % u if u else "", escape(repr(val) if isinstance(val, float) else texte(val)), n))
         c[k:k] = ['<anc:geometriesupplementaire xlink:href="#%s"/>' % j for j in contours.get(ident, [])]
         nom = "Surface2D" if table == "anc_contour" else "Geometrie"
         c.append("<anc:%s>%s</anc:%s>" % (nom, geometrie(g, i + ".geom"), nom))
@@ -178,5 +208,6 @@ def convertir(entree, sortie, producteur=None, date=None, modele=None):
 
 if __name__ == "__main__":
     if len(sys.argv) not in (3, 4): sys.exit(__doc__)
+    if Path(sys.argv[2]).exists(): sys.exit("%s existe déjà : choisissez un autre nom" % sys.argv[2])
     try: print("%d objets, %d liens, %d parcelle(s) non transmise(s)" % convertir(*sys.argv[1:4]))
     except AssertionError as x: sys.exit(str(x))

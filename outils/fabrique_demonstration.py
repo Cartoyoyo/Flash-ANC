@@ -119,5 +119,5 @@ if __name__ == "__main__":
     cs = [fm.couche(D, t) for t in ("anc_filiere", *[t for t in fm.TABLES.values() if t != "anc_canalisation"], "anc_canalisation")]
     m = QgsMapSettings(); m.setLayers(cs); m.setDestinationCrs(QgsCoordinateReferenceSystem("EPSG:2154")); m.setBackgroundColor(QColor("white")); m.setOutputSize(QSize(1800, 2050)); m.setExtent(QgsRectangle(X0 - 8, Y0 - 9 * HAUT - 8, X0 + 3 * LARG - 8, Y0 + 11))
     j = QgsMapRendererParallelJob(m); j.start(); j.waitForFinished(); j.renderedImage().save(str(fm.ICI / "images" / "demonstration.png"))
-    planches(m)
+    planches(m); del m, j, cs; fm.livrer(D, fm.ICI / "telechargement" / "flash_anc_modele.gpkg")
     print(len(FILIERES), "filières ;", len(d), "objets"); sys.stdout.flush(); os._exit(0)

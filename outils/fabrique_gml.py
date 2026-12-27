@@ -13,12 +13,16 @@ def enum(nom, valeurs): return ['<simpleType name="%s"><restriction base="string
 def xsd():
     tt = list(fm.types()); commun = [c[0] for c in fm.COMMUN + fm.FIN]
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:anc="%s" targetNamespace="%s" elementFormDefault="qualified" version="%s">' % (gv.NS, gv.NS, gv.VERSION),
-     "<annotation><documentation>Flash-ANC %s : schéma GML d'échange de l'assainissement non collectif. Proposition en discussion, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG).</documentation></annotation>" % gv.VERSION,
+     "<annotation><documentation>Flash-ANC %s : schéma GML d'échange de l'assainissement non collectif. Proposition de géostandard, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG).</documentation></annotation>" % gv.VERSION,
      '<import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>']
     for k, v in fm.LISTES.items(): x += enum(k.title().replace("_", "") + "Value", v)
     # ce que la lecture refuse, le schéma le refuse aussi : texte vide, code INSEE mal formé, date avec fuseau
     for nom, base, motif in (("TexteNonVide", "string", r"[\s\S]*\S[\s\S]*"), ("CodeInsee", "string", gv.INSEE.pattern), ("JourSansFuseau", "date", r"[0-9]{4}-[0-9]{2}-[0-9]{2}")):
         x += ['<simpleType name="%sValue"><restriction base="%s">' % (nom, base), ' <pattern value=%s/>' % quoteattr(motif), "</restriction></simpleType>"]
+    for nom, base, (mini, maxi) in (("Annee", "integer", gv.BORNES["annee_pose"]), ("EntierPositif", "integer", (0, gv.MAX))):
+        x += ['<simpleType name="%sValue"><restriction base="%s"><minInclusive value="%d"/><maxInclusive value="%d"/></restriction></simpleType>' % (nom, base, mini, maxi)]
+    for nom, mini in (("MesurePositive", 0), ("Mesure", -gv.MAX)):
+        x += ['<complexType name="%sValue"><simpleContent><restriction base="gml:MeasureType"><minInclusive value="%d"/><maxInclusive value="%d"/><pattern value=%s/></restriction></simpleContent></complexType>' % (nom, mini, gv.MAX, quoteattr(gv.REEL.pattern))]
     x += ['<complexType name="MetadonneesType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>', ' <element name="DateCreation" type="date"/>', ' <element name="Producteur" type="string" minOccurs="0"/>', ' <element name="VersionModele" type="string"/>', ' <element name="SRS" type="string"/>', "</sequence></extension></complexContent></complexType>", '<element name="Metadonnees" type="anc:MetadonneesType" substitutionGroup="gml:AbstractFeature"/>']
     for table, geom, champs in fm.SCHEMA:
         cl, elec = gv.CLASSES[table]; info = {c[0]: c for c in champs}; t = [y for y in tt if y["table"] == table]
@@ -30,7 +34,7 @@ def xsd():
         for c in gv.ordre(info):
             if c in L: continue
             n, u = gv.ELEMENTS[c]; liste = gv.liste_du_champ(table, c)
-            ty = "anc:%sTypeValue" % cl if c == "type" else "anc:%sValue" % liste.title().replace("_", "") if liste in fm.LISTES else "gml:MeasureType" if u else "anc:JourSansFuseauValue" if c in fm.DATES else "anc:CodeInseeValue" if c == "insee_commune" else "anc:TexteNonVideValue" if c == "organisme" else TYPE[info[c][1]]
+            ty = "anc:%sTypeValue" % cl if c == "type" else "anc:%sValue" % liste.title().replace("_", "") if liste in fm.LISTES else ("anc:Mesure%sValue" % ("" if c in gv.BORNES else "Positive")) if u else "anc:AnneeValue" if c == "annee_pose" else "anc:EntierPositifValue" if info[c][1] == fm.N else "anc:JourSansFuseauValue" if c in fm.DATES else "anc:CodeInseeValue" if c == "insee_commune" else "anc:TexteNonVideValue" if c == "organisme" else TYPE[info[c][1]]
             x.append(' <element name="%s" type="%s"%s>%s</element>' % (n, ty, "" if info[c][2] else ' minOccurs="0"', doc(info[c][3] + (" (uom : %s)" % u if u else ""))))
         x += [' <element name="%s" type="gml:%s"/>' % (("Surface2D", "SurfacePropertyType") if table == "anc_contour" else ("Geometrie", "CurvePropertyType" if table == "anc_canalisation" else "PointPropertyType")), "</sequence></extension></complexContent></complexType>"]
     oublies = {c[0] for s in fm.SCHEMA for c in s[2]} - set(gv.ELEMENTS) - set(gv.LIENS) - gv.NON_ECHANGES - {"id", "id_ouvrage"}; assert not oublies, oublies

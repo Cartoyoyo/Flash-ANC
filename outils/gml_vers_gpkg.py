@@ -20,36 +20,45 @@ FORME = {"anc_canalisation": ("LineString", 2), "anc_contour": ("Polygon", 4)}
 
 class Erreurs(Exception): pass
 
-def nombres(e, mini):
-    v = [float(x) for x in (e.text or "").split()] if e is not None else []
-    if len(v) % 2 or len(v) < 2 * mini or any(x != x or abs(x) == float("inf") for x in v): raise ValueError("coordonnées incorrectes")
-    return ", ".join("%r %r" % (v[i], v[i + 1]) for i in range(0, len(v), 2))
+def points(e):
+    try: v = [gv.nombre(float, x) for x in (e.text or "").split()] if e is not None else []
+    except ValueError: raise ValueError("coordonnées incorrectes")
+    if len(v) % 2: raise ValueError("coordonnées incorrectes")
+    return [(v[i], v[i + 1]) for i in range(0, len(v), 2)]
 
 def geometrie(e, table):
     forme, mini = FORME.get(table, ("Point", 1)); g = e.find(GML + forme)
     if g is None: raise ValueError("géométrie %s attendue" % forme)
     if not re.search(r"(^|[:/])2154$", g.get("srsName", "")): raise ValueError("projection autre que EPSG:2154")
     if g.get("srsDimension", "2") != "2": raise ValueError("coordonnées en 2D attendues")
-    if forme == "Point": return "POINT (%s)" % nombres(g.find(GML + "pos"), 1)
-    if forme == "LineString": return "LINESTRING (%s)" % nombres(g.find(GML + "posList"), 2)
-    return "POLYGON (%s)" % ", ".join("(%s)" % nombres(a.find(GML + "LinearRing/" + GML + "posList"), 4) for a in g.findall(GML + "exterior") + g.findall(GML + "interior"))
+    if forme == "Polygon":
+        if len(g.findall(GML + "exterior")) != 1: raise ValueError("un seul contour extérieur attendu")
+        suites = [points(a.find(GML + "LinearRing/" + GML + "posList")) for a in g.findall(GML + "exterior") + g.findall(GML + "interior")]
+    else: suites = [points(g.find(GML + ("pos" if forme == "Point" else "posList")))]
+    x = gv.faute_points(table, suites)
+    if x: raise ValueError(x)
+    ecrit = ["(%s)" % ", ".join("%r %r" % p for p in s) for s in suites]
+    return "POLYGON (%s)" % ", ".join(ecrit) if forme == "Polygon" else "%s %s" % (forme.upper(), ecrit[0])
 
 def lire(entree, champs, listes):
     """Renvoie [(table, valeurs, wkt)] ou lève Erreurs. champs[table] = {nom: (type, obligatoire)} ; listes[liste] = codes."""
     brut = Path(entree).read_bytes()
     if b"<!DOCTYPE" in brut or b"<!ENTITY" in brut: raise Erreurs(["DOCTYPE et entités XML refusés"])
+    try: brut.decode("utf-8")
+    except UnicodeDecodeError: raise Erreurs(["le fichier n'est pas écrit en UTF-8"])
+    if b"\0" in brut: raise Erreurs(["le fichier n'est pas écrit en UTF-8"])
     ancienne = next((a for a in gv.LISIBLES if (gv.NS[:-len(gv.VERSION)] + a + '"').encode() in brut), None)   # fichier d'une version plus ancienne : même contenu, autre adresse
     if ancienne: brut = brut.replace((gv.NS[:-len(gv.VERSION)] + ancienne + '"').encode(), (gv.NS + '"').encode())
     try: racine = ET.fromstring(brut)
     except ET.ParseError as x: raise Erreurs(["XML illisible : %s" % x])
     if racine.tag != GML + "FeatureCollection": raise Erreurs(["ce fichier n'est pas une collection GML 3.2"])
-    ko, objets, table_de, contour_de, liens = [], [], {}, {}, []
+    ko, objets, table_de, contour_de, liens, entetes = [], [], {}, {}, [], 0
     for m in racine.iter(GML + "featureMember"):
         for o in m:
             nom = o.tag.split("}")[-1]
             if not o.tag.startswith(ANC): ko.append("%s : objet qui n'appartient pas à Flash-ANC %s" % (nom, gv.VERSION)); continue
             if nom == "Metadonnees":
-                v = o.findtext(ANC + "VersionModele")
+                v = o.findtext(ANC + "VersionModele"); entetes += 1
                 if v != (ancienne or gv.VERSION): ko.append("version du modèle : %s, au lieu de %s" % (v, ancienne or gv.VERSION))
                 continue
             if nom not in TABLE: ko.append("%s : classe inconnue" % nom); continue
@@ -66,19 +75,22 @@ def lire(entree, champs, listes):
                     if n == "geometriesupplementaire":
                         if h[1:] in contour_de: ko.append("%s : contour déjà pris par un autre ouvrage" % ou)
                         contour_de[h[1:]] = vals["id"]
+                    elif LIEN[n] in vals: ko.append("%s : lien %s en double" % (ou, n))
                     elif LIEN[n] in info: vals[LIEN[n]] = h[3:] if re.match("#id.", h) else h[1:]
                     else: ko.append("%s : lien %s non prévu" % (ou, n))
                     continue
                 if n in ("Geometrie", "Surface2D"):
+                    if wkt: ko.append("%s : deux géométries" % ou); continue
                     try: wkt = geometrie(e, table)
                     except (ValueError, AttributeError) as x: ko.append("%s : %s" % (ou, x))
                     continue
                 c, u = CHAMP.get(n, (None, None))
                 if c not in info: ko.append("%s : élément %s non prévu" % (ou, n)); continue
                 if c in vals: ko.append("%s : élément %s en double" % (ou, n)); continue
+                if len(e): ko.append("%s : élément %s mal formé" % (ou, n)); continue
                 if not t: ko.append("%s : élément %s vide" % (ou, n)); continue
                 if u and e.get("uom") != u: ko.append("%s : %s en « %s », unité attendue « %s »" % (ou, n, e.get("uom"), u)); continue
-                try: vals[c] = info[c][0](t)
+                try: vals[c] = t if info[c][0] is str else gv.nombre(info[c][0], t)
                 except ValueError: illisibles.add(c); ko.append("%s : %s n'est pas un nombre valable (%s)" % (ou, n, t))
             if wkt is None and not any(ou in k for k in ko): ko.append("%s : pas de géométrie" % ou)
             objets.append((table, vals, wkt, i, ou, illisibles))
@@ -91,13 +103,16 @@ def lire(entree, champs, listes):
         elif motif: ko.append("%s : %s mène à un objet du mauvais type (%s)" % (ou, n, cible))
     for table, vals, _w, i, ou, illisibles in objets:   # les mêmes règles que l'export
         if table == "anc_contour" and i in contour_de: vals["id_ouvrage"] = contour_de[i]
-        for c, motif in gv.fautes(table, vals, champs[table], listes, bool(ancienne)):
+        for c, motif in gv.fautes(table, vals, champs[table], listes, ancienne in gv.SANS_SIGNATURE):
             if c in illisibles: continue
             n = gv.ELEMENTS.get(c, (c,))[0]
             if motif == "manque": ko.append("%s : %s manque" % (ou, "aucun ouvrage ne désigne ce contour, id_ouvrage" if c == "id_ouvrage" else c))
             elif motif == "code": ko.append("%s : code inconnu « %s » dans %s" % (ou, vals[c], n))
             elif motif == "date": ko.append("%s : %s n'est pas une date valable (%s)" % (ou, n, vals[c]))
+            elif motif == "nombre": ko.append("%s : %s, valeur %s impossible (%s)" % (ou, n, vals[c], gv.limites(c)))
+            elif motif == "id": ko.append("%s : identifiant incorrect, seulement des lettres sans accent, des chiffres, « - », « _ » et « . »" % ou)
             else: ko.append("%s : %s n'est pas un code INSEE de 5 caractères, comme 03066 ou 2A004 (%s)" % (ou, n, vals[c]))
+    if objets and entetes != 1: ko.append("il faut un bloc Metadonnees, et un seul (%d dans ce fichier)" % entetes)
     if not objets: ko.append("aucune donnée Flash-ANC dans ce fichier")
     if ko: raise Erreurs(ko)
     return [(t, v, w) for t, v, w, _i, _o, _x in objets]

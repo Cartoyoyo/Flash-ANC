@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3" xsi:schemaLocation="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3 flash_anc.xsd" gml:id="Flash-ANC">
+<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/1.0" xsi:schemaLocation="https://github.com/Cartoyoyo/Flash-ANC/gml/1.0 flash_anc.xsd" gml:id="Flash-ANC">
 <gml:featureMember>
  <anc:Metadonnees gml:id="Metadonnees">
   <anc:DateCreation>2026-12-27</anc:DateCreation>
   <anc:Producteur>Exemple fictif</anc:Producteur>
-  <anc:VersionModele>0.3</anc:VersionModele>
+  <anc:VersionModele>1.0</anc:VersionModele>
   <anc:SRS>EPSG:2154</anc:SRS>
  </anc:Metadonnees>
 </gml:featureMember>

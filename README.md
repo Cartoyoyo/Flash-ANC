@@ -4,11 +4,11 @@
 
 **Une proposition de géostandard pour fichier d'échange pour l'assainissement non collectif (ANC),<br>entre les bureaux d'études, les prestataires et les SPANC.**
 
-**Version 0.3** · à discuter
+**Version 1.0** · ouverte aux contributions
 
-![Version](https://img.shields.io/badge/version-0.3-blue)
+![Version](https://img.shields.io/badge/version-1.0-blue)
 ![Licence](https://img.shields.io/badge/licence-Etalab%202.0-green)
-![Statut](https://img.shields.io/badge/statut-proposition%20en%20discussion-orange)
+![Statut](https://img.shields.io/badge/statut-ouvert%20aux%20contributions-orange)
 ![Formats](https://img.shields.io/badge/formats-GeoPackage%20%7C%20GML%20%7C%20GeoJSON%20%7C%20CSV-blue)
 ![Projection](https://img.shields.io/badge/projection-Lambert%2093-blue)
 ![Types](https://img.shields.io/badge/types-101-green)
@@ -16,7 +16,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Ce dépôt est un espace de travail ouvert à tous les acteurs de l'assainissement non collectif.** Flash-ANC est d'application volontaire. La version 0.3 constitue une base fonctionnelle, appelée à évoluer selon les besoins exprimés par les utilisateurs qui souhaitent contribuer. Les codes, les champs, les icônes et le nom peuvent encore changer.
+> **Ce dépôt est un espace de travail ouvert à tous les acteurs de l'assainissement non collectif.** Flash-ANC est d'application volontaire. La version 1.0 constitue une base fonctionnelle, appelée à évoluer selon les besoins exprimés par les utilisateurs qui souhaitent contribuer. Chaque évolution donne lieu à une nouvelle version numérotée.
 >
 > Flash-ANC n'est **pas un standard du CNIG**.
 
@@ -43,13 +43,14 @@ Le modèle se télécharge en un clic. Pour les autres fichiers, utilisez le bou
 7. [Le GeoPackage](#le-geopackage)
 8. [Le GML d'échange](#le-gml-déchange)
 9. [Le GeoJSON et le CSV](#le-geojson-et-le-csv)
-10. [La table de correspondance](#la-table-de-correspondance)
-11. [Les fichiers livrés](#les-fichiers-livrés)
-12. [Comment le modèle a été construit](#comment-le-modèle-a-été-construit)
-13. [Limites de la version 0.3](#limites-de-la-version-03)
-14. [Ouvrir le débat](#ouvrir-le-débat)
-15. [Les versions](#les-versions)
-16. [Glossaire](#glossaire)
+10. [Les logiciels compatibles](#les-logiciels-compatibles)
+11. [La table de correspondance](#la-table-de-correspondance)
+12. [Les fichiers livrés](#les-fichiers-livrés)
+13. [Comment le modèle a été construit](#comment-le-modèle-a-été-construit)
+14. [Limites de la version 1.0](#limites-de-la-version-10)
+15. [Ouvrir le débat](#ouvrir-le-débat)
+16. [Les versions](#les-versions)
+17. [Glossaire](#glossaire)
 
 ---
 
@@ -91,7 +92,7 @@ flowchart LR
 | **Prestataire** | Le schéma relevé sur le terrain ou après travaux | Le schéma connu du SPANC, avant sa visite | Savoir où sont les ouvrages, et rendre un travail directement utilisable |
 | **SPANC** | Le schéma qu'il possède | Les schémas des bureaux d'études et des prestataires | Une base homogène, sans ressaisie |
 
-Ces échanges sont **visés**, pas encore en service : aucun logiciel métier ne lit le format à ce jour.
+Ces échanges sont **visés**, pas encore en service : aucun logiciel métier publié ne lit le format à ce jour. Un plugin QGIS, SchémANC, le lit et l'écrit : voir [Les logiciels compatibles](#les-logiciels-compatibles).
 
 ### Un exemple d'échange
 
@@ -426,7 +427,7 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 
 | Règle | Détail |
 |---|---|
-| **Projection** | Lambert 93 (EPSG:2154), en deux dimensions |
+| **Projection** | Lambert 93 (EPSG:2154), en deux dimensions, en France métropolitaine |
 | **Identifiants** | Chaque objet a un `id` unique, de type GUID. QGIS le remplit tout seul. Il ne change jamais, même si l'objet est déplacé. |
 | **Rattachement** | Chaque ouvrage et chaque conduite porte l'`id` de sa filière dans `id_filiere`. |
 | **Champs obligatoires** | `id`, `id_filiere`, `type`, `nature_plan`, `insee_commune`, `id_ouvrage` pour un contour, et sur la filière `organisme` et `date_dessin`. Si l'un d'eux est vide, QGIS affiche une phrase et refuse l'objet. Il refuse aussi un code INSEE mal écrit. Tous les autres champs peuvent rester vides. |
@@ -434,6 +435,7 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | **Date du dessin** | **Obligatoire.** Dans `date_dessin`, écrite AAAA-MM-JJ : `2026-12-27`. C'est le jour où le schéma a été dessiné, pas celui de l'envoi. |
 | **Schéma repris par un autre** | La filière garde l'organisme et la date du premier dessin. L'ouvrage ou la conduite ajouté ou modifié prend l'organisme et la date de celui qui l'a changé. Le reste garde les siens. Sur un ouvrage ou une conduite, ces deux champs peuvent rester vides : ce sont alors ceux de la filière. |
 | **Filière à l'étude** | Mettre `etat_service` = `projete` sur chaque ouvrage et chaque conduite, et laisser `constat` vide : il n'y a encore rien à voir. |
+| **Nombres** | Positifs, sauf la rotation et les fils d'eau. L'année de pose va de 1800 à 2100. |
 | **Valeur inconnue** | Laisser le champ vide. Ne pas écrire 0 ni « inconnu », sauf si la liste le prévoit. |
 | **Précision** | Pour un `schema_indicatif`, laisser `precision_xy` et `precision_z` vides. Elles servent aux plans de récolement. |
 | **Sens de l'eau** | Dessiner la conduite de l'amont vers l'aval, puis choisir `sens` = `trace`. `id_debut` est l'ouvrage amont, `id_fin` l'ouvrage aval. |
@@ -454,7 +456,7 @@ Les formulaires de QGIS sont en français. QGIS remplit seul chaque identifiant 
 5. Tracez les conduites dans le sens de l'eau. Collez l'identifiant de la filière et choisissez le type.
 6. Pour relier une conduite, copiez l'identifiant de l'ouvrage de départ et collez-le dans son champ. Faites de même pour l'ouvrage d'arrivée.
 
-Un logiciel qui suivrait Flash-ANC pourrait remplir ces liens tout seul, sans copier d'identifiants.
+Un logiciel compatible, comme le plugin [SchémANC](#les-logiciels-compatibles), remplit ces liens tout seul, sans copier d'identifiants.
 
 ### Les champs et les listes de valeurs
 
@@ -495,13 +497,13 @@ Un fichier GML contient un bloc de métadonnées, puis un bloc par objet. Voici 
 <gml:FeatureCollection gml:id="Flash-ANC"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3">
+    xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/1.0">
 
   <gml:featureMember>
     <anc:Metadonnees gml:id="Metadonnees">
       <anc:DateCreation>2026-12-27</anc:DateCreation>
       <anc:Producteur>Exemple fictif</anc:Producteur>
-      <anc:VersionModele>0.3</anc:VersionModele>
+      <anc:VersionModele>1.0</anc:VersionModele>
       <anc:SRS>EPSG:2154</anc:SRS>
     </anc:Metadonnees>
   </gml:featureMember>
@@ -552,7 +554,7 @@ Elles décrivent **le fichier**, pas les installations.
 |---|:---:|---|
 | `DateCreation` | oui | Date de création du fichier |
 | `Producteur` |  | Service ou logiciel qui a produit le fichier |
-| `VersionModele` | oui | Version de Flash-ANC : `0.3` |
+| `VersionModele` | oui | Version de Flash-ANC : `1.0` |
 | `SRS` | oui | Système de coordonnées : `EPSG:2154` |
 
 ### Les règles d'écriture
@@ -579,7 +581,7 @@ python-qgis-ltr.bat outils\gpkg_vers_gml.py mes_filieres.gpkg mes_filieres.gml "
 
 Le GeoPackage est lu sans être modifié. La conversion retire les parcelles et affiche leur nombre.
 
-Elle refuse tout ce que la relecture refuserait : champ obligatoire vide, code inconnu, date ou code INSEE mal écrit, lien vers un objet absent, identifiant en double, position manquante. Elle affiche alors la liste complète, avec le numéro de la filière, et n'écrit aucun fichier.
+Elle refuse tout ce que la relecture refuserait : champ obligatoire vide, code inconnu, date ou code INSEE mal écrit, nombre impossible, lien vers un objet absent, identifiant en double, position manquante ou hors de France métropolitaine. Elle affiche alors la liste complète, avec le numéro de la filière, et n'écrit aucun fichier. Elle ne remplace jamais un fichier existant.
 
 ### Relire un GML
 
@@ -591,7 +593,7 @@ python-qgis-ltr.bat outils\gml_vers_gpkg.py mes_filieres.gml mes_filieres.gpkg
 
 Il contrôle tout le fichier avant d'écrire : champs obligatoires, codes, nombres, dates, code INSEE, unités, géométries, projection, liens et identifiants. S'il trouve une erreur, il affiche la liste complète et ne crée aucun fichier. Il ne remplace jamais un fichier existant.
 
-Un GeoPackage converti en GML, puis relu, redonne les mêmes objets, sauf la parcelle, qui n'est pas transmise. Les coordonnées sont arrondies au millimètre.
+Un GeoPackage converti en GML, puis relu, redonne les mêmes objets, sauf la parcelle, qui n'est pas transmise. Les coordonnées sont arrondies au millimètre, et les espaces au début et à la fin des textes sont retirés.
 
 ### Contrôler un GML avec le schéma
 
@@ -603,7 +605,7 @@ Tout outil qui valide un XML avec un schéma XSD convient. Pour que le fichier s
 |---|---|
 | Les champs obligatoires, et un organisme non vide | Que les liens mènent à un objet présent |
 | Les codes des types et des listes, la forme du code INSEE | Que le code INSEE existe |
-| Les nombres, les dates sans fuseau horaire, la présence d'une unité | Que l'unité est la bonne |
+| Les nombres et leurs limites, les dates sans fuseau horaire, la présence d'une unité | Que l'unité est la bonne, que la position est en France |
 | L'ordre des éléments | La logique de la filière |
 | L'absence d'élément inconnu, dont la parcelle | Le contenu des commentaires |
 
@@ -641,6 +643,14 @@ La première ligne crée un fichier GeoJSON. La seconde crée un dossier de fich
 > [!NOTE]
 > **Le GML reste le format d'échange.** Lui seul est contrôlé par un schéma et peut être reconverti en GeoPackage. Comme dans le GML, la parcelle n'est jamais transmise, et les coordonnées situent l'installation.
 
+## Les logiciels compatibles
+
+| Logiciel | Ce qu'il fait avec Flash-ANC | Disponibilité |
+|---|---|---|
+| **SchémANC**, plugin gratuit pour QGIS 3.44 et 4 (licence GPL v3) | Dessine une filière avec les icônes du format, lit le GML et le GeoPackage, écrit le GML et le GeoPackage, imprime le plan en PDF | En essai, pas encore publié |
+
+SchémANC a le même auteur que Flash-ANC. Votre logiciel lit ou écrit le format ? Signalez-le dans les [« Issues »](https://github.com/Cartoyoyo/Flash-ANC/issues) pour l'ajouter ici.
+
 ## La table de correspondance
 
 ### Des tables aux classes
@@ -677,7 +687,7 @@ Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit 
 | [`telechargement/flash_anc_exemple.gpkg`](telechargement/flash_anc_exemple.gpkg) | Trois filières entièrement fictives, pour voir le résultat. |
 | [`telechargement/flash_anc_demonstration.gpkg`](telechargement/flash_anc_demonstration.gpkg) | Les 30 filières fictives de la section [Exemples de filières](#exemples-de-filières). [Vue d'ensemble en une image](images/demonstration.png). |
 | [`CHAMPS.md`](CHAMPS.md) | Tous les champs, les listes de valeurs et la correspondance champ par champ. |
-| [`telechargement/flash_anc.xsd`](telechargement/flash_anc.xsd) | Le schéma du GML d'échange, version 0.3. |
+| [`telechargement/flash_anc.xsd`](telechargement/flash_anc.xsd) | Le schéma du GML d'échange, version 1.0. |
 | [`telechargement/flash_anc_exemple.gml`](telechargement/flash_anc_exemple.gml) | Les trois mêmes filières fictives, en GML. |
 | [`outils/gpkg_vers_gml.py`](outils/gpkg_vers_gml.py) | Le convertisseur du GeoPackage vers le GML. |
 | [`outils/gml_vers_gpkg.py`](outils/gml_vers_gpkg.py) | L'outil inverse, du GML vers le GeoPackage. |
@@ -719,14 +729,15 @@ StaR-Eau connaît les canalisations et les regards, mais pas la fosse toutes eau
 
 **5. Supprimer les redites.** Septik a 103 types dans ces familles. Deux tailles de tranchées d'épandage (5 × 12 m et 6 × 11 m) sont regroupées sous `tranchees_epandage`, car les dimensions ont leurs champs.
 
-## Limites de la version 0.3
+## Limites de la version 1.0
 
 - **Compatible ne veut pas dire conforme.** Flash-ANC s'inspire de StaR-Eau et de StaR-Elec. Un fichier Flash-ANC n'est conforme ni à l'un ni à l'autre, même en GML.
 - **Pas de suivi des changements.** Un fichier donne un état complet. Un ouvrage ou une conduite peut dire qui l'a changé en dernier et quand, mais pas ce qui a changé. Il n'y a ni historique ni trace des suppressions.
 - **Pas de données d'étude.** La perméabilité du sol, le dimensionnement et la nappe n'ont pas de champ.
-- **Pas encore d'échange direct avec un logiciel métier**, Septik compris. Les outils livrés convertissent le GeoPackage en GML, et inversement.
+- **Pas encore d'échange direct avec un logiciel métier publié.** Les outils livrés et le plugin SchémANC convertissent le GeoPackage en GML, et inversement.
 - **Le numéro de version est dans le GML, pas dans le GeoPackage.**
 - **Des termes restent à définir**, surtout pour les anciens ouvrages : `filtre_pra`, `filtre_epurateur`, `filtre_bacterien`, `plateau_absorbant`, `tranchee_filtrante`…
+- **La métropole seulement.** Le Lambert 93 ne couvre pas l'outre-mer.
 - **La norme NF DTU 64.1 n'a pas été consultée** pour ce travail.
 - **Un seul point de vue.** Cette version part de la pratique d'un service. Les bureaux d'études et les prestataires n'ont pas encore été consultés.
 
@@ -776,11 +787,12 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 
 | Version | Date | Contenu |
 |---|---|---|
+| **1.0** | 27/12/2026 | Première version stable. Mêmes tables, champs et codes que la 0.3. Les contrôles sont plus stricts : nombres impossibles et positions hors de France métropolitaine sont refusés à la conversion. Les GML 0.1, 0.2 et 0.3 se lisent toujours. |
 | **0.3** | 27/12/2026 | La filière, chaque ouvrage et chaque conduite disent quel organisme les a dessinés et à quelle date : champs `organisme` et `date_dessin`, obligatoires sur la filière. Un GML 0.1 ou 0.2 se lit toujours ; il faut alors remplir ces deux champs avant de renvoyer la filière. Dans un GeoPackage 0.1 ou 0.2, ajoutez-les à `anc_filiere` et remplissez-les avant d'exporter. Les conduites ont leur propre liste de matériaux. |
 | **0.2** | 27/12/2026 | Ajout de ce qui entoure l'installation : table `anc_environnement`, 23 types (maison, puits, source, arbre…), champ `eau_consommation`. Le format compte 101 types et 90 icônes. Les fichiers 0.1 restent lisibles. |
 | **0.1** | 27/12/2026 | Première proposition : 78 types, 67 icônes, GeoPackage modèle, schéma GML, convertisseurs dans les deux sens, sorties GeoJSON et CSV |
 
-Tant que la version commence par 0, **tout peut changer**, y compris les codes. Chaque version du GML a sa propre adresse (`…/gml/0.3`) : un logiciel sait donc toujours quelle version il lit.
+À partir de la 1.0, **un code publié garde son sens**. Un ajout donne une version 1.1, 1.2… Un changement qui casse les échanges donne une version 2.0. Chaque version du GML a sa propre adresse (`…/gml/1.0`) : un logiciel sait donc toujours quelle version il lit.
 
 ## Glossaire
 
@@ -817,7 +829,7 @@ Tant que la version commence par 0, **tout peut changer**, y compris les codes. 
 
 Flash-ANC est publié sous [**Licence Ouverte Etalab 2.0**](LICENSE.md). Vous pouvez le copier, le modifier et l'utiliser, même dans un produit payant, à condition de citer la source :
 
-> Flash-ANC, version 0.3, Yoan Laloux, 27/12/2026
+> Flash-ANC, version 1.0, Yoan Laloux, 27/12/2026
 
 La licence couvre tout le dépôt : le modèle, les codes, les icônes, les exemples et les outils.
 

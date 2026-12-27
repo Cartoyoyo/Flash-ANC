@@ -44,7 +44,7 @@ LISTES = {
  "eau_consommation": [("oui", "Oui"), ("non", "Non")],
  "precision": [("A", "Classe A"), ("B", "Classe B"), ("C", "Classe C")],
 }
-from gpkg_vers_gml import liste_du_champ
+from gpkg_vers_gml import BORNES, MAX, limites, liste_du_champ
 # (champ, type, obligatoire, sens)
 FILIERE = [("id", T, 1, "Identifiant unique (GUID)"), ("numero", T, 0, "Numéro interne du service"), ("nature_plan", T, 1, "Schéma indicatif ou récolement"),
  ("dessine_par", T, 0, "Qui a dessiné le schéma : le métier, jamais un nom de personne"),
@@ -197,6 +197,9 @@ def formulaire(v, table, tt):
         if nom in obligatoires:
             regle = "regexp_match(\"%s\", '^([0-9]{5}|2[AB][0-9]{3})$') > 0" % nom if nom == "insee_commune" else "length(trim(coalesce(\"%s\", ''))) > 0" % nom
             v.setConstraintExpression(i, regle, PHRASES[nom]); v.setFieldConstraint(i, QgsFieldConstraints.Constraint.ConstraintExpression, QgsFieldConstraints.ConstraintStrength.ConstraintStrengthHard)
+        if (nom in ("rotation", *BORNES) or any(n == nom and y in (R, N) for t, _g, champs in SCHEMA if t == table for n, y, _o, _d in champs)):   # les limites de l'export, dès la saisie
+            a, b = BORNES.get(nom, (0, MAX))
+            v.setConstraintExpression(i, '"%s" is null or "%s" between %d and %d' % (nom, nom, a, b), "Valeur impossible : " + limites(nom)); v.setFieldConstraint(i, QgsFieldConstraints.Constraint.ConstraintExpression, QgsFieldConstraints.ConstraintStrength.ConstraintStrengthHard)
     v.setEditFormConfig(config)
 
 # ------------------------------------------------------------------ exemple fictif (origine ronde, aucun lieu réel visé)
@@ -282,9 +285,16 @@ def controles(tt, vide, ex):
         o = f.read_bytes(); assert not any(m in o for m in (b"Users", b"abonne")), f
     print("contrôles : OK ;", len(tt), "types ;", len(ids), "objets fictifs")
 
+def livrer(*fichiers):
+    """Referme le journal « WAL » laissé par QGIS : ce mode empêche d'ouvrir un GeoPackage en lecture seule ou sur certains lecteurs réseau."""
+    import gc, sqlite3
+    gc.collect()
+    for f in fichiers:
+        c = sqlite3.connect(f, timeout=10); c.execute("pragma journal_mode=delete"); c.close(); assert Path(f).read_bytes()[18:20] == b"\x01\x01", "journal WAL encore ouvert : %s" % f
+
 if __name__ == "__main__":
     app = QgsApplication([], True); app.initQgis()
     tt = list(types()); V, E = ICI / "telechargement" / "flash_anc_modele.gpkg", ICI / "telechargement" / "flash_anc_exemple.gpkg"
     if "readme" not in sys.argv: icones(tt); gpkg(V, tt); gpkg(E, tt, exemple()); rendu(E)   # « readme » : refait seulement les tableaux du README et de CHAMPS.md
-    readme(tt); controles(tt, V, E)
+    readme(tt); controles(tt, V, E); livrer(V, E)
     sys.stdout.flush(); os._exit(0)

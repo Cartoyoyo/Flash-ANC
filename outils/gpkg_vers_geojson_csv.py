@@ -40,7 +40,7 @@ def geojson(entree, sortie):
 def tableur(entree, dossier):
     """Un CSV par table, pour un tableur en français : point-virgule, virgule décimale, UTF-8 avec BOM. La colonne « wkt » donne la géométrie en Lambert 93."""
     dossier = Path(dossier); n = 0; r = lire(entree); dossier.mkdir(parents=True, exist_ok=True)
-    fr = lambda x: "" if x is None else repr(x).replace(".", ",") if isinstance(x, float) else x
+    fr = lambda x: "" if x is None else repr(x).replace(".", ",") if isinstance(x, float) else "'" + x if isinstance(x, str) and x[:1] in tuple("=+-@\t") else x   # une apostrophe : Excel lit un texte, jamais une formule
     for table, (champs, lignes) in r.items():
         with open(dossier / (table + ".csv"), "w", encoding="utf-8-sig", newline="") as f:
             w = csv.writer(f, delimiter=";"); w.writerow(champs + ["wkt"])

@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3" targetNamespace="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3" elementFormDefault="qualified" version="0.3">
-<annotation><documentation>Flash-ANC 0.3 : schéma GML d'échange de l'assainissement non collectif. Proposition en discussion, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG).</documentation></annotation>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/1.0" targetNamespace="https://github.com/Cartoyoyo/Flash-ANC/gml/1.0" elementFormDefault="qualified" version="1.0">
+<annotation><documentation>Flash-ANC 1.0 : schéma GML d'échange de l'assainissement non collectif. Proposition de géostandard, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG).</documentation></annotation>
 <import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
 <simpleType name="NaturePlanValue"><restriction base="string">
  <enumeration value="schema_indicatif"><annotation><documentation>Schéma indicatif</documentation></annotation></enumeration>
@@ -79,6 +79,10 @@
 <simpleType name="JourSansFuseauValue"><restriction base="date">
  <pattern value="[0-9]{4}-[0-9]{2}-[0-9]{2}"/>
 </restriction></simpleType>
+<simpleType name="AnneeValue"><restriction base="integer"><minInclusive value="1800"/><maxInclusive value="2100"/></restriction></simpleType>
+<simpleType name="EntierPositifValue"><restriction base="integer"><minInclusive value="0"/><maxInclusive value="1000000000"/></restriction></simpleType>
+<complexType name="MesurePositiveValue"><simpleContent><restriction base="gml:MeasureType"><minInclusive value="0"/><maxInclusive value="1000000000"/><pattern value="[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?"/></restriction></simpleContent></complexType>
+<complexType name="MesureValue"><simpleContent><restriction base="gml:MeasureType"><minInclusive value="-1000000000"/><maxInclusive value="1000000000"/><pattern value="[+-]?([0-9]+(\.[0-9]*)?|\.[0-9]+)([eE][+-]?[0-9]+)?"/></restriction></simpleContent></complexType>
 <complexType name="MetadonneesType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>
  <element name="DateCreation" type="date"/>
  <element name="Producteur" type="string" minOccurs="0"/>
@@ -94,7 +98,7 @@
  <element name="Organisme" type="anc:TexteNonVideValue"><annotation><documentation>Organisme ou entreprise qui a dessiné, jamais un nom de technicien</documentation></annotation></element>
  <element name="DateDessin" type="anc:JourSansFuseauValue"><annotation><documentation>Date du dessin sur place ou à l'étude, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="CodeInsee" type="anc:CodeInseeValue"><annotation><documentation>Code INSEE de la commune, sur 5 caractères</documentation></annotation></element>
- <element name="CapaciteEH" type="integer" minOccurs="0"><annotation><documentation>Capacité de la filière, en équivalents-habitants</documentation></annotation></element>
+ <element name="CapaciteEH" type="anc:EntierPositifValue" minOccurs="0"><annotation><documentation>Capacité de la filière, en équivalents-habitants</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
  <element name="Geometrie" type="gml:PointPropertyType"/>
 </sequence></extension></complexContent></complexType>
@@ -125,10 +129,10 @@
  <element name="TypeReseau" type="anc:TypeReseauValue" minOccurs="0"><annotation><documentation>Eaux usées, pluviales ou mixte</documentation></annotation></element>
  <element name="Sens" type="anc:SensValue" minOccurs="0"><annotation><documentation>Sens de l'eau</documentation></annotation></element>
  <element name="Materiau" type="anc:MateriauConduiteValue" minOccurs="0"><annotation><documentation>Matériau</documentation></annotation></element>
- <element name="Diametre" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Diamètre, en mm (uom : mm)</documentation></annotation></element>
+ <element name="Diametre" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Diamètre, en mm (uom : mm)</documentation></annotation></element>
  <element name="ModeCirculation" type="anc:ModeCirculationValue" minOccurs="0"><annotation><documentation>Gravitaire ou refoulement</documentation></annotation></element>
- <element name="FilEauAmont" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Altitude, pour un récolement (uom : m)</documentation></annotation></element>
- <element name="FilEauAval" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Altitude, pour un récolement (uom : m)</documentation></annotation></element>
+ <element name="FilEauAmont" type="anc:MesureValue" minOccurs="0"><annotation><documentation>Altitude, pour un récolement (uom : m)</documentation></annotation></element>
+ <element name="FilEauAval" type="anc:MesureValue" minOccurs="0"><annotation><documentation>Altitude, pour un récolement (uom : m)</documentation></annotation></element>
  <element name="PrecisionXY" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision, pour un récolement seulement</documentation></annotation></element>
  <element name="PrecisionZ" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision en altitude, pour un récolement seulement</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
@@ -162,9 +166,9 @@
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="TypeReseau" type="anc:TypeReseauValue" minOccurs="0"><annotation><documentation>Eaux usées, pluviales ou mixte</documentation></annotation></element>
- <element name="Volume" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Volume, pour le relevage (uom : m3)</documentation></annotation></element>
- <element name="Rotation" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
- <element name="Taille" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
+ <element name="Volume" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Volume, pour le relevage (uom : m3)</documentation></annotation></element>
+ <element name="Rotation" type="anc:MesureValue" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
+ <element name="Taille" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
  <element name="PrecisionXY" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision, pour un récolement seulement</documentation></annotation></element>
  <element name="PrecisionZ" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision en altitude, pour un récolement seulement</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
@@ -190,11 +194,11 @@
  <element name="Type" type="anc:EvacuationTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
- <element name="Superficie" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Surface (uom : m2)</documentation></annotation></element>
- <element name="NombreTranchees" type="integer" minOccurs="0"><annotation><documentation>Nombre de tranchées</documentation></annotation></element>
+ <element name="Superficie" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Surface (uom : m2)</documentation></annotation></element>
+ <element name="NombreTranchees" type="anc:EntierPositifValue" minOccurs="0"><annotation><documentation>Nombre de tranchées</documentation></annotation></element>
  <element name="Milieu" type="anc:MilieuValue" minOccurs="0"><annotation><documentation>Milieu qui reçoit l'eau</documentation></annotation></element>
- <element name="Rotation" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
- <element name="Taille" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
+ <element name="Rotation" type="anc:MesureValue" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
+ <element name="Taille" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
  <element name="PrecisionXY" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision, pour un récolement seulement</documentation></annotation></element>
  <element name="PrecisionZ" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision en altitude, pour un récolement seulement</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
@@ -214,8 +218,8 @@
  <element name="Type" type="anc:VentilationTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
- <element name="Rotation" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
- <element name="Taille" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
+ <element name="Rotation" type="anc:MesureValue" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
+ <element name="Taille" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
  <element name="PrecisionXY" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision, pour un récolement seulement</documentation></annotation></element>
  <element name="PrecisionZ" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision en altitude, pour un récolement seulement</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
@@ -248,10 +252,10 @@
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="Materiau" type="anc:MateriauValue" minOccurs="0"><annotation><documentation>Matériau</documentation></annotation></element>
- <element name="Volume" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Volume, en m³ (uom : m3)</documentation></annotation></element>
- <element name="AnneePose" type="integer" minOccurs="0"><annotation><documentation>Année de pose</documentation></annotation></element>
- <element name="Rotation" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
- <element name="Taille" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
+ <element name="Volume" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Volume, en m³ (uom : m3)</documentation></annotation></element>
+ <element name="AnneePose" type="anc:AnneeValue" minOccurs="0"><annotation><documentation>Année de pose</documentation></annotation></element>
+ <element name="Rotation" type="anc:MesureValue" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
+ <element name="Taille" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
  <element name="PrecisionXY" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision, pour un récolement seulement</documentation></annotation></element>
  <element name="PrecisionZ" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision en altitude, pour un récolement seulement</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
@@ -288,15 +292,15 @@
  <element name="Type" type="anc:TraitementTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
- <element name="AnneePose" type="integer" minOccurs="0"><annotation><documentation>Année de pose</documentation></annotation></element>
- <element name="Superficie" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Surface (uom : m2)</documentation></annotation></element>
- <element name="Longueur" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Longueur (uom : m)</documentation></annotation></element>
- <element name="Largeur" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Largeur (uom : m)</documentation></annotation></element>
- <element name="NombreTranchees" type="integer" minOccurs="0"><annotation><documentation>Nombre de tranchées</documentation></annotation></element>
- <element name="LongueurTranchee" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Longueur d'une tranchée (uom : m)</documentation></annotation></element>
- <element name="LargeurTranchee" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Largeur d'une tranchée (uom : m)</documentation></annotation></element>
- <element name="Rotation" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
- <element name="Taille" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
+ <element name="AnneePose" type="anc:AnneeValue" minOccurs="0"><annotation><documentation>Année de pose</documentation></annotation></element>
+ <element name="Superficie" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Surface (uom : m2)</documentation></annotation></element>
+ <element name="Longueur" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Longueur (uom : m)</documentation></annotation></element>
+ <element name="Largeur" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Largeur (uom : m)</documentation></annotation></element>
+ <element name="NombreTranchees" type="anc:EntierPositifValue" minOccurs="0"><annotation><documentation>Nombre de tranchées</documentation></annotation></element>
+ <element name="LongueurTranchee" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Longueur d'une tranchée (uom : m)</documentation></annotation></element>
+ <element name="LargeurTranchee" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Largeur d'une tranchée (uom : m)</documentation></annotation></element>
+ <element name="Rotation" type="anc:MesureValue" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
+ <element name="Taille" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
  <element name="PrecisionXY" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision, pour un récolement seulement</documentation></annotation></element>
  <element name="PrecisionZ" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision en altitude, pour un récolement seulement</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
@@ -314,16 +318,16 @@
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
  <element name="Organisme" type="anc:TexteNonVideValue" minOccurs="0"><annotation><documentation>Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière</documentation></annotation></element>
  <element name="DateDessin" type="anc:JourSansFuseauValue" minOccurs="0"><annotation><documentation>Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière</documentation></annotation></element>
- <element name="CapaciteEH" type="integer" minOccurs="0"><annotation><documentation>Capacité, en équivalents-habitants</documentation></annotation></element>
+ <element name="CapaciteEH" type="anc:EntierPositifValue" minOccurs="0"><annotation><documentation>Capacité, en équivalents-habitants</documentation></annotation></element>
  <element name="Type" type="anc:DispositifAgreeTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
- <element name="AnneePose" type="integer" minOccurs="0"><annotation><documentation>Année de pose</documentation></annotation></element>
+ <element name="AnneePose" type="anc:AnneeValue" minOccurs="0"><annotation><documentation>Année de pose</documentation></annotation></element>
  <element name="Fabricant" type="string" minOccurs="0"><annotation><documentation>Fabricant</documentation></annotation></element>
  <element name="Modele" type="string" minOccurs="0"><annotation><documentation>Modèle</documentation></annotation></element>
  <element name="NumeroAgrement" type="string" minOccurs="0"><annotation><documentation>Numéro d'agrément</documentation></annotation></element>
- <element name="Rotation" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
- <element name="Taille" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
+ <element name="Rotation" type="anc:MesureValue" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
+ <element name="Taille" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
  <element name="PrecisionXY" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision, pour un récolement seulement</documentation></annotation></element>
  <element name="PrecisionZ" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision en altitude, pour un récolement seulement</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
@@ -364,8 +368,8 @@
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="EauConsommation" type="anc:EauConsommationValue" minOccurs="0"><annotation><documentation>Pour un puits ou une source : l'eau est-elle bue ?</documentation></annotation></element>
- <element name="Rotation" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
- <element name="Taille" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
+ <element name="Rotation" type="anc:MesureValue" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
+ <element name="Taille" type="anc:MesurePositiveValue" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
  <element name="PrecisionXY" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision, pour un récolement seulement</documentation></annotation></element>
  <element name="PrecisionZ" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision en altitude, pour un récolement seulement</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
