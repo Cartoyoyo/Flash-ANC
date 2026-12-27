@@ -16,7 +16,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Ce dépôt ouvre un espace de travail. Il ne fixe pas de règle, sauf pour ceux qui voudraient la suivre :)** La version 0.3 est une base fonctionnelle et concrète, faite pour évoluer en fonction des besoins remontés. Rien n'y est définitif : ni les codes, ni les champs, ni les icônes, ni le nom.
+> **Ce dépôt ouvre un espace de travail. Il ne fixe pas de règle, sauf pour ceux qui voudraient la suivre :)** La version 0.3 est une base fonctionnelle et concrète, faite pour évoluer en fonction des besoins remontés par les utilisateurs qui voudraient contribuer. Rien n'y est définitif : ni les codes, ni les champs, ni les icônes, ni le nom.
 >
 > Flash-ANC n'est **pas un standard du CNIG**.
 
