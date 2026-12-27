@@ -27,7 +27,7 @@ def xsd():
         for c in gv.ordre(info):
             if c in L: continue
             n, u = gv.ELEMENTS[c]; liste = fm.LISTE_DU_CHAMP.get(c, c)
-            ty = "anc:%sTypeValue" % cl if c == "type" else "anc:%sValue" % liste.title().replace("_", "") if liste in fm.LISTES else "gml:MeasureType" if u else TYPE[info[c][1]]
+            ty = "anc:%sTypeValue" % cl if c == "type" else "anc:%sValue" % liste.title().replace("_", "") if liste in fm.LISTES else "gml:MeasureType" if u else "date" if c in fm.DATES else TYPE[info[c][1]]
             x.append(' <element name="%s" type="%s"%s>%s</element>' % (n, ty, "" if info[c][2] else ' minOccurs="0"', doc(info[c][3] + (" (uom : %s)" % u if u else ""))))
         x += [' <element name="%s" type="gml:%s"/>' % (("Surface2D", "SurfacePropertyType") if table == "anc_contour" else ("Geometrie", "CurvePropertyType" if table == "anc_canalisation" else "PointPropertyType")), "</sequence></extension></complexContent></complexType>"]
     oublies = {c[0] for s in fm.SCHEMA for c in s[2]} - set(gv.ELEMENTS) - set(gv.LIENS) - gv.NON_ECHANGES - {"id", "id_ouvrage"}; assert not oublies, oublies
@@ -53,7 +53,7 @@ def readme():
             elif c in gv.LIENS: g, f = gv.LIENS[c], "lien `xlink:href`"
             elif c in gv.NON_ECHANGES: g, f, ob = "", "**non transmis**", ""
             else:
-                g, u = gv.ELEMENTS[c]; f = "nombre, `uom=\"%s\"`" % u if u else "code de type" if c == "type" else "code de la liste `%s`" % liste if liste in fm.LISTES else {fm.T: "texte", fm.R: "nombre", fm.N: "nombre entier"}[info[c][1]]
+                g, u = gv.ELEMENTS[c]; f = "nombre, `uom=\"%s\"`" % u if u else "code de type" if c == "type" else "code de la liste `%s`" % liste if liste in fm.LISTES else "date" if c in fm.DATES else {fm.T: "texte", fm.R: "nombre", fm.N: "nombre entier"}[info[c][1]]
             q = ELEC_TABLE.get(table, {}).get(c, ELEC.get(c, "")); q = "" if table == "anc_filiere" and c == "geom" else q
             L.append("| `%s` | %s | %s | %s | %s |" % (c, "`%s`" % g if g else "—", f, ob, "`%s`" % q if q else "—"))
         L += ["", "</details>", ""]

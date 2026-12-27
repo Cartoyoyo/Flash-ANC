@@ -81,8 +81,8 @@ def lire(entree, champs, listes):
                 if u and e.get("uom") != u: ko.append("%s : %s en « %s », unité attendue « %s »" % (ou, n, e.get("uom"), u)); continue
                 codes = listes.get(table + ".type" if c == "type" else LISTE.get(c, c))
                 if codes and t not in codes: ko.append("%s : code inconnu « %s » dans %s" % (ou, t, n)); continue
-                try: vals[c] = info[c][0](t)
-                except ValueError: ko.append("%s : %s n'est pas un nombre valable (%s)" % (ou, n, t))
+                try: vals[c] = gv.jour(t) if c in gv.DATES else info[c][0](t)
+                except ValueError: ko.append("%s : %s n'est pas %s valable (%s)" % (ou, n, "une date" if c in gv.DATES else "un nombre", t))
             if wkt is None and not any(ou in k for k in ko): ko.append("%s : pas de géométrie" % ou)
             objets.append((table, vals, wkt, i, ou))
     for ou, n, cible in liens:

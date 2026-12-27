@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.2" targetNamespace="https://github.com/Cartoyoyo/Flash-ANC/gml/0.2" elementFormDefault="qualified" version="0.2">
-<annotation><documentation>Flash-ANC 0.2 : schéma GML d'échange de l'assainissement non collectif. Proposition en discussion, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG).</documentation></annotation>
+<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3" targetNamespace="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3" elementFormDefault="qualified" version="0.3">
+<annotation><documentation>Flash-ANC 0.3 : schéma GML d'échange de l'assainissement non collectif. Proposition en discussion, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG).</documentation></annotation>
 <import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>
 <simpleType name="NaturePlanValue"><restriction base="string">
  <enumeration value="schema_indicatif"><annotation><documentation>Schéma indicatif</documentation></annotation></enumeration>
@@ -69,6 +69,8 @@
  <element name="Numero" type="string" minOccurs="0"><annotation><documentation>Numéro interne du service</documentation></annotation></element>
  <element name="NaturePlan" type="anc:NaturePlanValue"><annotation><documentation>Schéma indicatif ou récolement</documentation></annotation></element>
  <element name="DessinePar" type="anc:DessineParValue" minOccurs="0"><annotation><documentation>Qui a dessiné le schéma : le métier, jamais un nom de personne</documentation></annotation></element>
+ <element name="Organisme" type="string" minOccurs="0"><annotation><documentation>Organisme ou entreprise qui a dessiné, jamais un nom de technicien</documentation></annotation></element>
+ <element name="DateDessin" type="date" minOccurs="0"><annotation><documentation>Date du dessin sur place ou à l'étude, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="CodeInsee" type="string"><annotation><documentation>Code INSEE de la commune, sur 5 caractères</documentation></annotation></element>
  <element name="CapaciteEH" type="integer" minOccurs="0"><annotation><documentation>Capacité de la filière, en équivalents-habitants</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>

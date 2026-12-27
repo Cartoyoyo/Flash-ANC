@@ -10,7 +10,7 @@ La base de Septik n'est jamais ouverte.
 
 Usage : python-qgis-ltr.bat fabrique_modele.py   (hors de la session QGIS ouverte)
 """
-import base64, csv, os, re, shutil, sys, uuid
+import base64, csv, datetime, os, re, shutil, sys, uuid
 from pathlib import Path
 # pas de mode « offscreen » : il n'a pas de polices, les lettres des icônes deviendraient des carrés
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
@@ -25,6 +25,7 @@ from qgis.PyQt.QtSvg import QSvgRenderer
 ogr.UseExceptions(); osr.UseExceptions()
 ICI = Path(__file__).resolve().parent.parent
 T, R, N = "texte", "reel", "entier"
+DATES = {"date_dessin"}   # texte AAAA-MM-JJ dans le GeoPackage, type date dans le GML
 
 FAMILLE = {"conduites": "conduites", "regards": "regard", "autour": "environnement"}   # nom de dossier quand il diffère de la clé du groupe
 TABLES = {g[0]: g[2] for g in fc.GROUPES}
@@ -45,6 +46,7 @@ LISTE_DU_CHAMP = {"precision_xy": "precision", "precision_z": "precision"}
 # (champ, type, obligatoire, sens)
 FILIERE = [("id", T, 1, "Identifiant unique (GUID)"), ("numero", T, 0, "Numéro interne du service"), ("nature_plan", T, 1, "Schéma indicatif ou récolement"),
  ("dessine_par", T, 0, "Qui a dessiné le schéma : le métier, jamais un nom de personne"),
+ ("organisme", T, 0, "Organisme ou entreprise qui a dessiné, jamais un nom de technicien"), ("date_dessin", T, 0, "Date du dessin sur place ou à l'étude, écrite AAAA-MM-JJ"),
  ("insee_commune", T, 1, "Code INSEE de la commune, sur 5 caractères"), ("idu", T, 0, "Parcelle, facultative (identifiant cadastral de 14 caractères)"),
  ("capacite_eh", N, 0, "Capacité de la filière, en équivalents-habitants"), ("commentaire", T, 0, "Texte libre, sans nom ni adresse")]
 COMMUN = [("id", T, 1, "Identifiant unique (GUID)"), ("id_filiere", T, 1, "Filière de rattachement"), ("type", T, 1, "Code du type (liste de la table)"),
@@ -169,7 +171,7 @@ def exemple():
     pt = lambda x, y: "POINT (%s %s)" % (X0 + x, Y0 + y)
     pos = {}
     etat = lambda fi: dict(etat_service="projete") if fi == "EX-3" else dict(constat="vu", etat_service="en_service")   # EX-3 : projet d'un bureau d'études, rien à constater
-    def fil(n, x, y, eh, com): out.append(("anc_filiere", pt(x, y), dict(id=gid(n), numero=n, nature_plan="schema_indicatif", dessine_par={"EX-1": "spanc", "EX-2": "prestataire", "EX-3": "bureau_etudes"}[n], insee_commune="00000", capacite_eh=eh, commentaire=com)))
+    def fil(n, x, y, eh, com): out.append(("anc_filiere", pt(x, y), dict(id=gid(n), numero=n, nature_plan="schema_indicatif", dessine_par={"EX-1": "spanc", "EX-2": "prestataire", "EX-3": "bureau_etudes"}[n], organisme={"EX-1": "SPANC fictif", "EX-2": "Entreprise fictive", "EX-3": "Bureau d'études fictif"}[n], date_dessin={"EX-1": "2026-03-10", "EX-2": "2026-04-21", "EX-3": "2026-05-05"}[n], insee_commune="00000", capacite_eh=eh, commentaire=com)))
     def ouv(fi, n, table, ty, x, y, **k): pos[n] = (x, y); out.append((table, pt(x, y), dict(id=gid(n), id_filiere=gid(fi), type=ty, **etat(fi), **k)))
     def con(fi, a, b, ty="eaux_usees", res="assaeu"):
         (x1, y1), (x2, y2) = pos[a], pos[b]; v = dict(id=gid(a + ">" + b), id_filiere=gid(fi), type=ty, **etat(fi), sens="trace", id_debut=gid(a), id_fin=gid(b))
@@ -235,6 +237,7 @@ def controles(tt, vide, ex):
             v = f.items(); ids.add(v["id"]); fils |= {v["id"]} if table == "anc_filiere" else set(); assert table in ("anc_filiere", "anc_contour") or (table, v["type"]) in codes, v
             liens += [v[k] for k in ("id_debut", "id_fin", "id_ouvrage") if v.get(k)]; assert "id_filiere" not in v or v["id_filiere"] in fils
             for k, x in v.items():
+                if k in DATES and x: datetime.date.fromisoformat(x)
                 li = LISTES.get(LISTE_DU_CHAMP.get(k, k)); assert not li or x is None or x in dict(li), (k, x)
     assert set(liens) <= ids
     for f in (vide, ex):

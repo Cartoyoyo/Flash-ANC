@@ -4,9 +4,9 @@
 
 **Une proposition pour ouvrir le débat : quel format d'échange pour l'assainissement non collectif (ANC),<br>entre les bureaux d'études, les prestataires et les SPANC ?**
 
-**Version 0.2** · à discuter
+**Version 0.3** · à discuter
 
-![Version](https://img.shields.io/badge/version-0.2-blue)
+![Version](https://img.shields.io/badge/version-0.3-blue)
 ![Licence](https://img.shields.io/badge/licence-Etalab%202.0-green)
 ![Statut](https://img.shields.io/badge/statut-proposition%20en%20discussion-orange)
 ![Formats](https://img.shields.io/badge/formats-GeoPackage%20%7C%20GML%20%7C%20GeoJSON%20%7C%20CSV-blue)
@@ -16,7 +16,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Ce dépôt ouvre une discussion. Il ne fixe pas de règle, sauf pour ceux qui voudraient la suivre :)** La version 0.2 est une base concrète, faite pour être essayée, critiquée et corrigée. Rien n'y est définitif : ni les codes, ni les champs, ni les icônes, ni le nom.
+> **Ce dépôt ouvre une discussion. Il ne fixe pas de règle, sauf pour ceux qui voudraient la suivre :)** La version 0.3 est une base concrète, faite pour être essayée, critiquée et corrigée. Rien n'y est définitif : ni les codes, ni les champs, ni les icônes, ni le nom.
 >
 > Flash-ANC n'est **pas un standard du CNIG**.
 
@@ -46,7 +46,7 @@ Le modèle se télécharge en un clic. Pour les autres, utilisez le bouton de t�
 10. [La table de correspondance](#la-table-de-correspondance)
 11. [Les fichiers livrés](#les-fichiers-livrés)
 12. [Comment le modèle a été construit](#comment-le-modèle-a-été-construit)
-13. [Limites de la version 0.2](#limites-de-la-version-02)
+13. [Limites de la version 0.3](#limites-de-la-version-03)
 14. [Ouvrir le débat](#ouvrir-le-débat)
 15. [Les versions](#les-versions)
 16. [Glossaire](#glossaire)
@@ -107,10 +107,11 @@ Ces échanges sont **visés**, pas encore en service : aucun logiciel métier ne
 |---|---|
 | **Garder les identifiants reçus** | Le destinataire retrouve ses objets, même déplacés ou corrigés. |
 | **Donner un nouvel identifiant à chaque nouvel ouvrage** | Deux ouvrages ne se confondent jamais. |
-| **Indiquer qui a dessiné le schéma** | Le destinataire sait s'il vient d'un bureau d'études, d'un prestataire ou d'un SPANC. |
+| **Indiquer qui a dessiné le schéma** | Le métier et l'organisme : le destinataire sait à qui poser une question. |
+| **Indiquer la date du dessin** | Il sait de quand date le schéma. La date du fichier, elle, change à chaque envoi. |
 | **Noter `projete` pour une filière à l'étude** | Personne ne la prend pour une installation construite. |
 | **Noter `vu` ou `suppose`** | Le destinataire sait ce qui a été constaté sur place. |
-| **Indiquer le producteur du fichier** | On sait à qui poser une question. |
+| **Indiquer le producteur du fichier** | On sait quel service ou quel logiciel l'a fabriqué. |
 | **Relire les commentaires avant l'envoi** | Ils partent tels quels et ne doivent contenir aucune donnée personnelle. |
 
 **Le GML décrit l'installation, rien d'autre.** Le rapport de contrôle, l'avis du SPANC, l'étude de sol et le devis suivent leur propre chemin.
@@ -422,7 +423,8 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | **Identifiants** | Chaque objet a un `id` unique, de type GUID. Il ne change jamais, même si l'objet est déplacé. |
 | **Rattachement** | Chaque ouvrage et chaque conduite porte l'`id` de sa filière dans `id_filiere`. |
 | **Champs obligatoires** | `id`, `id_filiere`, `type`, `nature_plan`, `insee_commune`, et `id_ouvrage` pour un contour. Si l'un d'eux est vide, QGIS affiche une erreur et n'enregistre pas l'objet. Tous les autres champs peuvent rester vides. |
-| **Qui a dessiné** | Choisir le métier dans `dessine_par`, sur la filière. Ne pas écrire de nom de personne. |
+| **Qui a dessiné** | Sur la filière : le métier dans `dessine_par`, le nom du service ou de l'entreprise dans `organisme`. Ne pas écrire le nom du technicien. |
+| **Date du dessin** | Dans `date_dessin`, écrite AAAA-MM-JJ : `2026-12-27`. C'est le jour où le schéma a été dessiné, pas celui de l'envoi. |
 | **Filière à l'étude** | Mettre `etat_service` = `projete` sur chaque ouvrage et chaque conduite, et laisser `constat` vide : il n'y a encore rien à voir. |
 | **Valeur inconnue** | Laisser le champ vide. Ne pas écrire 0 ni « inconnu », sauf si la liste le prévoit. |
 | **Précision** | Pour un `schema_indicatif`, laisser `precision_xy` et `precision_z` vides. Elles servent aux plans de récolement. |
@@ -446,7 +448,7 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 
 <!-- AUTO:CHAMPS -->
 <details>
-<summary><b><code>anc_filiere</code></b> · point · 8 champs</summary>
+<summary><b><code>anc_filiere</code></b> · point · 10 champs</summary>
 
 | Champ | Type | Obligatoire | Liste de valeurs | Contenu |
 |---|---|:---:|---|---|
@@ -454,6 +456,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `numero` | texte |  |  | Numéro interne du service |
 | `nature_plan` | texte | oui | `nature_plan` | Schéma indicatif ou récolement |
 | `dessine_par` | texte |  | `dessine_par` | Qui a dessiné le schéma : le métier, jamais un nom de personne |
+| `organisme` | texte |  |  | Organisme ou entreprise qui a dessiné, jamais un nom de technicien |
+| `date_dessin` | texte |  |  | Date du dessin sur place ou à l'étude, écrite AAAA-MM-JJ |
 | `insee_commune` | texte | oui |  | Code INSEE de la commune, sur 5 caractères |
 | `idu` | texte |  |  | Parcelle, facultative (identifiant cadastral de 14 caractères) |
 | `capacite_eh` | entier |  |  | Capacité de la filière, en équivalents-habitants |
@@ -710,13 +714,13 @@ Un fichier GML contient un bloc de métadonnées, puis un bloc par objet. Voici 
 <gml:FeatureCollection gml:id="Flash-ANC"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.2">
+    xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3">
 
   <gml:featureMember>
     <anc:Metadonnees gml:id="Metadonnees">
       <anc:DateCreation>2026-12-27</anc:DateCreation>
       <anc:Producteur>Exemple fictif</anc:Producteur>
-      <anc:VersionModele>0.2</anc:VersionModele>
+      <anc:VersionModele>0.3</anc:VersionModele>
       <anc:SRS>EPSG:2154</anc:SRS>
     </anc:Metadonnees>
   </gml:featureMember>
@@ -726,6 +730,8 @@ Un fichier GML contient un bloc de métadonnées, puis un bloc par objet. Voici 
       <anc:Numero>EX-1</anc:Numero>
       <anc:NaturePlan>schema_indicatif</anc:NaturePlan>
       <anc:DessinePar>spanc</anc:DessinePar>
+      <anc:Organisme>SPANC fictif</anc:Organisme>
+      <anc:DateDessin>2026-03-10</anc:DateDessin>
       <anc:CodeInsee>00000</anc:CodeInsee>
       <anc:CapaciteEH>5</anc:CapaciteEH>
       <anc:Geometrie>
@@ -765,7 +771,7 @@ Elles décrivent **le fichier**, pas les installations.
 |---|:---:|---|
 | `DateCreation` | oui | Date de création du fichier |
 | `Producteur` |  | Service ou logiciel qui a produit le fichier |
-| `VersionModele` | oui | Version de Flash-ANC : `0.2` |
+| `VersionModele` | oui | Version de Flash-ANC : `0.3` |
 | `SRS` | oui | Système de coordonnées : `EPSG:2154` |
 
 ### Les règles d'écriture
@@ -890,6 +896,8 @@ Les lignes suivent l'ordre du GML. La dernière colonne donne le nom de l'attrib
 | `numero` | `Numero` | texte |  | `Nom` |
 | `nature_plan` | `NaturePlan` | code de la liste `nature_plan` | oui | — |
 | `dessine_par` | `DessinePar` | code de la liste `dessine_par` |  | — |
+| `organisme` | `Organisme` | texte |  | — |
+| `date_dessin` | `DateDessin` | date |  | — |
 | `insee_commune` | `CodeInsee` | texte | oui | — |
 | `capacite_eh` | `CapaciteEH` | nombre entier |  | — |
 | `commentaire` | `Commentaire` | texte |  | — |
@@ -1102,7 +1110,7 @@ Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit 
 | [`telechargement/flash_anc_modele.gpkg`](telechargement/flash_anc_modele.gpkg) | Le modèle vide, à remplir. Les icônes et les listes de choix sont déjà dedans. |
 | [`telechargement/flash_anc_exemple.gpkg`](telechargement/flash_anc_exemple.gpkg) | Trois filières entièrement fictives, pour voir le résultat. |
 | [`telechargement/flash_anc_demonstration.gpkg`](telechargement/flash_anc_demonstration.gpkg) | Les 30 filières fictives de la section [Exemples de filières](#exemples-de-filières). [Vue d'ensemble en une image](images/demonstration.png). |
-| [`telechargement/flash_anc.xsd`](telechargement/flash_anc.xsd) | Le schéma du GML d'échange, version 0.2. |
+| [`telechargement/flash_anc.xsd`](telechargement/flash_anc.xsd) | Le schéma du GML d'échange, version 0.3. |
 | [`telechargement/flash_anc_exemple.gml`](telechargement/flash_anc_exemple.gml) | Les trois mêmes filières fictives, en GML. |
 | [`outils/gpkg_vers_gml.py`](outils/gpkg_vers_gml.py) | Le convertisseur du GeoPackage vers le GML. |
 | [`outils/gml_vers_gpkg.py`](outils/gml_vers_gpkg.py) | L'outil inverse, du GML vers le GeoPackage. |
@@ -1144,7 +1152,7 @@ StaR-Eau connaît les canalisations et les regards, mais pas la fosse toutes eau
 
 **5. Supprimer les redites.** Septik a 103 types dans ces familles. Deux tailles de tranchées d'épandage (5 × 12 m et 6 × 11 m) sont regroupées sous `tranchees_epandage`, car les dimensions ont leurs champs.
 
-## Limites de la version 0.2
+## Limites de la version 0.3
 
 - **Compatible ne veut pas dire conforme.** Flash-ANC s'inspire de StaR-Eau et de StaR-Elec. Un fichier Flash-ANC n'est conforme ni à l'un ni à l'autre, même en GML.
 - **Pas de suivi des changements.** Un fichier donne un état complet. Il ne dit pas quels ouvrages ont été ajoutés, modifiés ou supprimés.
@@ -1201,10 +1209,11 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 
 | Version | Date | Contenu |
 |---|---|---|
+| **0.3** | 27/12/2026 | La filière dit quel organisme a dessiné et à quelle date : champs `organisme` et `date_dessin`, facultatifs. Les fichiers 0.1 et 0.2 restent lisibles. |
 | **0.2** | 27/12/2026 | Ajout de ce qui entoure l'installation : table `anc_environnement`, 23 types (maison, puits, source, arbre…), champ `eau_consommation`. Le format compte 101 types et 90 icônes. Les fichiers 0.1 restent lisibles. |
 | **0.1** | 27/12/2026 | Première proposition : 78 types, 67 icônes, GeoPackage modèle, schéma GML, convertisseurs dans les deux sens, sorties GeoJSON et CSV |
 
-Tant que la version commence par 0, **tout peut changer**, y compris les codes. Chaque version du GML a sa propre adresse (`…/gml/0.2`) : un logiciel sait donc toujours quelle version il lit.
+Tant que la version commence par 0, **tout peut changer**, y compris les codes. Chaque version du GML a sa propre adresse (`…/gml/0.3`) : un logiciel sait donc toujours quelle version il lit.
 
 ## Glossaire
 
@@ -1239,7 +1248,7 @@ Tant que la version commence par 0, **tout peut changer**, y compris les codes. 
 
 Flash-ANC est publié sous [**Licence Ouverte Etalab 2.0**](LICENSE.md). Vous pouvez le copier, le modifier et l'utiliser, même dans un produit payant, à condition de citer la source :
 
-> Flash-ANC, version 0.2, Yoan Laloux, 27/12/2026
+> Flash-ANC, version 0.3, Yoan Laloux, 27/12/2026
 
 La licence couvre tout le dépôt : le modèle, les codes, les icônes, les exemples et les outils.
 

@@ -8,8 +8,8 @@ import datetime, sys
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
-VERSION = "0.2"
-LISIBLES = ("0.1",)   # versions plus anciennes que l'on sait encore lire : la 0.2 ne fait qu'ajouter anc_environnement
+VERSION = "0.3"
+LISIBLES = ("0.2", "0.1")   # versions plus anciennes que l'on sait encore lire : la 0.2 ajoute anc_environnement, la 0.3 ajoute organisme et date_dessin
 NS = "https://github.com/Cartoyoyo/Flash-ANC/gml/" + VERSION
 XSD = "flash_anc.xsd"
 # table du GeoPackage -> (classe GML, classe StaR-Elec dont elle s'inspire)
@@ -17,7 +17,7 @@ CLASSES = {"anc_filiere": ("Filiere", "ReseauUtilite"), "anc_regard": ("Regard",
  "anc_dispositif_agree": ("DispositifAgree", "Conteneur et Materiel"), "anc_evacuation": ("Evacuation", "Conteneur ou NoeudReseau"), "anc_ventilation": ("Ventilation", "NoeudReseau"), "anc_environnement": ("Environnement", "aucune"),
  "anc_canalisation": ("Canalisation", "Cheminement"), "anc_contour": ("GeometrieSupplementaire", "GeometrieSupplementaire")}
 # champ -> (élément GML, unité ou None)
-ELEMENTS = {"numero": ("Numero", None), "nature_plan": ("NaturePlan", None), "dessine_par": ("DessinePar", None), "insee_commune": ("CodeInsee", None), "capacite_eh": ("CapaciteEH", None), "type": ("Type", None),
+ELEMENTS = {"numero": ("Numero", None), "nature_plan": ("NaturePlan", None), "dessine_par": ("DessinePar", None), "organisme": ("Organisme", None), "date_dessin": ("DateDessin", None), "insee_commune": ("CodeInsee", None), "capacite_eh": ("CapaciteEH", None), "type": ("Type", None),
  "constat": ("Constat", None), "etat_service": ("Statut", None), "type_reseau": ("TypeReseau", None), "sens": ("Sens", None), "materiau": ("Materiau", None), "diametre_mm": ("Diametre", "mm"),
  "mode_circulation": ("ModeCirculation", None), "fil_eau_amont": ("FilEauAmont", "m"), "fil_eau_aval": ("FilEauAval", "m"), "volume_m3": ("Volume", "m3"), "annee_pose": ("AnneePose", None),
  "surface_m2": ("Superficie", "m2"), "longueur_m": ("Longueur", "m"), "largeur_m": ("Largeur", "m"), "nb_tranchees": ("NombreTranchees", None), "tranchee_long_m": ("LongueurTranchee", "m"),
@@ -25,9 +25,15 @@ ELEMENTS = {"numero": ("Numero", None), "nature_plan": ("NaturePlan", None), "de
  "rotation": ("Rotation", "deg"), "taille_m": ("Taille", "m"), "precision_xy": ("PrecisionXY", None), "precision_z": ("PrecisionZ", None), "commentaire": ("Commentaire", None)}
 # « Superficie » et pas « Surface » : GDAL et QGIS prennent une balise Surface pour une géométrie et perdent la valeur
 RECENTES = {"anc_environnement"}   # ajoutée le 27/12/2026 : un GeoPackage fait avant ne l'a pas, on le lit quand même
+DATES = {"date_dessin"}   # écrites AAAA-MM-JJ
 NON_ECHANGES = {"idu"}   # la parcelle reste dans le GeoPackage : elle permet de retrouver le propriétaire (décision du 27/12/2026)
 LIENS = {"id_filiere": "filiere", "id_debut": "ouvragedebut", "id_fin": "ouvragefin"}   # liens internes : xlink:href="#..."
 ordre = lambda champs: [c for c in LIENS if c in champs] + [c for c in ELEMENTS if c in champs]
+
+def jour(v):
+    """La date telle quelle si elle est écrite AAAA-MM-JJ et qu'elle existe ; ValueError sinon."""
+    if len(v) != 10 or datetime.date.fromisoformat(v).isoformat() != v: raise ValueError(v)
+    return v
 
 def geometrie(g, gid):
     pts = lambda x: " ".join("%s %s" % (repr(round(p[0], 3)), repr(round(p[1], 3))) for p in x.GetPoints()); a = 'srsName="EPSG:2154" srsDimension="2" gml:id="%s"' % gid; n = g.GetGeometryName()
@@ -56,6 +62,9 @@ def convertir(entree, sortie, producteur=None, date=None):
             val = v[champ]
             if val is None or val == "": continue
             if champ in LIENS: liens.append((i, nid(val))); c.append("<anc:%s xlink:href=%s/>" % (LIENS[champ], quoteattr("#" + nid(val)))); continue
+            if champ in DATES:
+                try: jour(str(val))
+                except ValueError: raise AssertionError("%s : %s n'est pas une date écrite AAAA-MM-JJ (%s)" % (i, champ, val))
             n, u = ELEMENTS[champ]; c.append("<anc:%s%s>%s</anc:%s>" % (n, ' uom="%s"' % u if u else "", escape(repr(val) if isinstance(val, float) else str(val)), n))
         k = sum(1 for champ in LIENS if v.get(champ)); c[k:k] = ['<anc:geometriesupplementaire xlink:href="#%s"/>' % j for j in contours.get(v["id"], [])]
         if g is not None: c.append("<anc:%s>%s</anc:%s>" % (("Surface2D" if table == "anc_contour" else "Geometrie",) + (geometrie(g, i + ".geom"),) + ("Surface2D" if table == "anc_contour" else "Geometrie",)))

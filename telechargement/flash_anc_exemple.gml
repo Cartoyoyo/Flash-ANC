@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.2" xsi:schemaLocation="https://github.com/Cartoyoyo/Flash-ANC/gml/0.2 flash_anc.xsd" gml:id="Flash-ANC">
+<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3" xsi:schemaLocation="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3 flash_anc.xsd" gml:id="Flash-ANC">
 <gml:featureMember>
  <anc:Metadonnees gml:id="Metadonnees">
   <anc:DateCreation>2026-12-26</anc:DateCreation>
   <anc:Producteur>Exemple fictif</anc:Producteur>
-  <anc:VersionModele>0.2</anc:VersionModele>
+  <anc:VersionModele>0.3</anc:VersionModele>
   <anc:SRS>EPSG:2154</anc:SRS>
  </anc:Metadonnees>
 </gml:featureMember>
@@ -13,6 +13,8 @@
   <anc:Numero>EX-1</anc:Numero>
   <anc:NaturePlan>schema_indicatif</anc:NaturePlan>
   <anc:DessinePar>spanc</anc:DessinePar>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:CodeInsee>00000</anc:CodeInsee>
   <anc:CapaciteEH>5</anc:CapaciteEH>
   <anc:Commentaire>Exemple fictif : fosse toutes eaux et filtre à sable vertical drainé</anc:Commentaire>
@@ -24,6 +26,8 @@
   <anc:Numero>EX-2</anc:Numero>
   <anc:NaturePlan>schema_indicatif</anc:NaturePlan>
   <anc:DessinePar>prestataire</anc:DessinePar>
+  <anc:Organisme>Entreprise fictive</anc:Organisme>
+  <anc:DateDessin>2026-04-21</anc:DateDessin>
   <anc:CodeInsee>00000</anc:CodeInsee>
   <anc:CapaciteEH>5</anc:CapaciteEH>
   <anc:Commentaire>Exemple fictif : micro-station et zone d'infiltration</anc:Commentaire>
@@ -35,6 +39,8 @@
   <anc:Numero>EX-3</anc:Numero>
   <anc:NaturePlan>schema_indicatif</anc:NaturePlan>
   <anc:DessinePar>bureau_etudes</anc:DessinePar>
+  <anc:Organisme>Bureau d'études fictif</anc:Organisme>
+  <anc:DateDessin>2026-05-05</anc:DateDessin>
   <anc:CodeInsee>00000</anc:CodeInsee>
   <anc:CapaciteEH>5</anc:CapaciteEH>
   <anc:Commentaire>Exemple fictif : fosse toutes eaux et tranchées d'épandage</anc:Commentaire>
