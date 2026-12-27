@@ -92,10 +92,20 @@ def lire(entree, champs, listes):
     for table, vals, _w, i, ou in objets:
         if table == "anc_contour" and i in contour_de: vals["id_ouvrage"] = contour_de[i]
         for c, (_t, obl) in champs[table].items():
+            if ancienne and table == "anc_filiere" and c in gv.SIGNATURE: continue   # ces versions ne demandaient pas qui a dessiné
             if obl and c not in vals and not any(ou in k and "code inconnu" in k for k in ko): ko.append("%s : %s manque" % (ou, "aucun ouvrage ne désigne ce contour, id_ouvrage" if c == "id_ouvrage" else c))
     if not objets: ko.append("aucune donnée Flash-ANC dans ce fichier")
     if ko: raise Erreurs(ko)
     return [(t, v, w) for t, v, w, _i, _o in objets]
+
+def permettre_vides(couche):
+    """Fichier 0.1 ou 0.2 : on ne sait pas qui a dessiné ni quand. Les deux champs restent vides, à remplir ensuite ; rien n'est inventé."""
+    from osgeo import ogr
+    d = couche.GetLayerDefn()
+    for c in gv.SIGNATURE:
+        n = d.GetFieldIndex(c)
+        if n >= 0 and not d.GetFieldDefn(n).IsNullable():
+            f = ogr.FieldDefn(c, d.GetFieldDefn(n).GetType()); f.SetNullable(True); couche.AlterFieldDefn(n, f, ogr.ALTER_NULLABLE_FLAG)
 
 def convertir(entree, sortie, modele=MODELE):
     from osgeo import gdal, ogr
@@ -108,7 +118,9 @@ def convertir(entree, sortie, modele=MODELE):
     ds = None; objets = lire(entree, champs, listes)
     tmp = sortie.with_name(sortie.stem + "_en_cours.gpkg"); shutil.copyfile(modele, tmp)
     try:
-        ds = gdal.OpenEx(str(tmp), gdal.OF_VECTOR | gdal.OF_UPDATE); ds.StartTransaction()
+        ds = gdal.OpenEx(str(tmp), gdal.OF_VECTOR | gdal.OF_UPDATE)
+        if any(t == "anc_filiere" and not all(v.get(c) for c in gv.SIGNATURE) for t, v, _w in objets): permettre_vides(ds.GetLayerByName("anc_filiere"))
+        ds.StartTransaction()
         for table, vals, wkt in objets:
             c = ds.GetLayerByName(table); f = ogr.Feature(c.GetLayerDefn()); f.SetGeometry(ogr.CreateGeometryFromWkt(wkt))
             for k, v in vals.items(): f.SetField(k, v)

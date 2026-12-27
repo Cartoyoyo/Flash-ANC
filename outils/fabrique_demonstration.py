@@ -60,7 +60,7 @@ def donnees(tt):
     par = {t["code"]: t for t in tt if t["symb"]}; out = []; vus = set(); gid = lambda n: str(uuid.uuid5(uuid.NAMESPACE_URL, "flash_anc/demonstration/" + n))
     for n, (titre, chaine, dessus, cond) in enumerate(FILIERES):
         nom = "D-%02d" % (n + 1); x0, y = X0 + (n % COL) * LARG, Y0 - (n // COL) * HAUT; fi = gid(nom)
-        out.append(("anc_filiere", "POINT (%s %s)" % (x0 - 5, y), dict(id=fi, numero=nom, nature_plan="schema_indicatif", insee_commune="00000", commentaire=titre)))
+        out.append(("anc_filiere", "POINT (%s %s)" % (x0 - 5, y), dict(id=fi, numero=nom, nature_plan="schema_indicatif", organisme="Bureau d'études fictif", date_dessin="2026-05-05", insee_commune="00000", commentaire=titre)))
         def ouvrage(code, x, y, cle):
             t = par[code]; vus.add(code); s = taille(t); p = {q["t"]: q["x"] for q in t["symb"]["ports"]}; e, so = p.get("E", 50), p.get("S", 94); rot = 0
             if e > so: e, so, rot = 100 - e, 100 - so, 180

@@ -46,12 +46,12 @@ LISTE_DU_CHAMP = {"precision_xy": "precision", "precision_z": "precision"}
 # (champ, type, obligatoire, sens)
 FILIERE = [("id", T, 1, "Identifiant unique (GUID)"), ("numero", T, 0, "Numéro interne du service"), ("nature_plan", T, 1, "Schéma indicatif ou récolement"),
  ("dessine_par", T, 0, "Qui a dessiné le schéma : le métier, jamais un nom de personne"),
- ("organisme", T, 0, "Organisme ou entreprise qui a dessiné, jamais un nom de technicien"), ("date_dessin", T, 0, "Date du dessin sur place ou à l'étude, écrite AAAA-MM-JJ"),
+ ("organisme", T, 1, "Organisme ou entreprise qui a dessiné, jamais un nom de technicien"), ("date_dessin", T, 1, "Date du dessin sur place ou à l'étude, écrite AAAA-MM-JJ"),
  ("insee_commune", T, 1, "Code INSEE de la commune, sur 5 caractères"), ("idu", T, 0, "Parcelle, facultative (identifiant cadastral de 14 caractères)"),
  ("capacite_eh", N, 0, "Capacité de la filière, en équivalents-habitants"), ("commentaire", T, 0, "Texte libre, sans nom ni adresse")]
 COMMUN = [("id", T, 1, "Identifiant unique (GUID)"), ("id_filiere", T, 1, "Filière de rattachement"), ("type", T, 1, "Code du type (liste de la table)"),
  ("constat", T, 0, "Vu ou supposé"), ("etat_service", T, 0, "Projeté, en service ou hors service"),
- ("organisme", T, 0, "Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien"), ("date_dessin", T, 0, "Date de ce dernier dessin, écrite AAAA-MM-JJ")]
+ ("organisme", T, 0, "Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière"), ("date_dessin", T, 0, "Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière")]
 FIN = [("precision_xy", T, 0, "Classe de précision, pour un récolement seulement"), ("precision_z", T, 0, "Classe de précision en altitude, pour un récolement seulement"),
  ("commentaire", T, 0, "Texte libre, sans nom ni adresse")]
 DESSIN = [("rotation", R, 0, "Rotation de l'icône, en degrés, sens horaire"), ("taille_m", R, 0, "Côté de l'icône, en mètres ; vide = taille du catalogue")]

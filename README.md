@@ -423,10 +423,10 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | **Projection** | Lambert 93 (EPSG:2154), en deux dimensions |
 | **Identifiants** | Chaque objet a un `id` unique, de type GUID. Il ne change jamais, même si l'objet est déplacé. |
 | **Rattachement** | Chaque ouvrage et chaque conduite porte l'`id` de sa filière dans `id_filiere`. |
-| **Champs obligatoires** | `id`, `id_filiere`, `type`, `nature_plan`, `insee_commune`, et `id_ouvrage` pour un contour. Si l'un d'eux est vide, QGIS affiche une erreur et n'enregistre pas l'objet. Tous les autres champs peuvent rester vides. |
-| **Qui a dessiné** | Sur la filière : le métier dans `dessine_par`, le nom du service ou de l'entreprise dans `organisme`. Ne pas écrire le nom du technicien. |
-| **Date du dessin** | Dans `date_dessin`, écrite AAAA-MM-JJ : `2026-12-27`. C'est le jour où le schéma a été dessiné, pas celui de l'envoi. |
-| **Schéma repris par un autre** | La filière garde l'organisme et la date du premier dessin. L'ouvrage ou la conduite ajouté ou modifié prend l'organisme et la date de celui qui l'a changé. Le reste garde les siens. |
+| **Champs obligatoires** | `id`, `id_filiere`, `type`, `nature_plan`, `insee_commune`, `id_ouvrage` pour un contour, et sur la filière `organisme` et `date_dessin`. Si l'un d'eux est vide, QGIS affiche une erreur et n'enregistre pas l'objet. Tous les autres champs peuvent rester vides. |
+| **Qui a dessiné** | Sur la filière : le métier dans `dessine_par`, le nom du service ou de l'entreprise dans `organisme` (**obligatoire**). Ne pas écrire le nom du technicien. Si le propriétaire a dessiné lui-même, écrire « Particulier ». |
+| **Date du dessin** | **Obligatoire.** Dans `date_dessin`, écrite AAAA-MM-JJ : `2026-12-27`. C'est le jour où le schéma a été dessiné, pas celui de l'envoi. |
+| **Schéma repris par un autre** | La filière garde l'organisme et la date du premier dessin. L'ouvrage ou la conduite ajouté ou modifié prend l'organisme et la date de celui qui l'a changé. Le reste garde les siens. Sur un ouvrage ou une conduite, ces deux champs peuvent rester vides : ce sont alors ceux de la filière. |
 | **Filière à l'étude** | Mettre `etat_service` = `projete` sur chaque ouvrage et chaque conduite, et laisser `constat` vide : il n'y a encore rien à voir. |
 | **Valeur inconnue** | Laisser le champ vide. Ne pas écrire 0 ni « inconnu », sauf si la liste le prévoit. |
 | **Précision** | Pour un `schema_indicatif`, laisser `precision_xy` et `precision_z` vides. Elles servent aux plans de récolement. |
@@ -458,8 +458,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `numero` | texte |  |  | Numéro interne du service |
 | `nature_plan` | texte | oui | `nature_plan` | Schéma indicatif ou récolement |
 | `dessine_par` | texte |  | `dessine_par` | Qui a dessiné le schéma : le métier, jamais un nom de personne |
-| `organisme` | texte |  |  | Organisme ou entreprise qui a dessiné, jamais un nom de technicien |
-| `date_dessin` | texte |  |  | Date du dessin sur place ou à l'étude, écrite AAAA-MM-JJ |
+| `organisme` | texte | oui |  | Organisme ou entreprise qui a dessiné, jamais un nom de technicien |
+| `date_dessin` | texte | oui |  | Date du dessin sur place ou à l'étude, écrite AAAA-MM-JJ |
 | `insee_commune` | texte | oui |  | Code INSEE de la commune, sur 5 caractères |
 | `idu` | texte |  |  | Parcelle, facultative (identifiant cadastral de 14 caractères) |
 | `capacite_eh` | entier |  |  | Capacité de la filière, en équivalents-habitants |
@@ -478,8 +478,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `type` | texte | oui | les types de la famille « Conduites » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
 | `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ |
+| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
+| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
 | `type_reseau` | texte |  | `type_reseau` | Eaux usées, pluviales ou mixte |
 | `sens` | texte |  | `sens` | Sens de l'eau |
 | `id_debut` | texte |  |  | Ouvrage de départ |
@@ -506,8 +506,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `type` | texte | oui | les types de la famille « Regards et relevage » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
 | `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ |
+| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
+| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
 | `type_reseau` | texte |  | `type_reseau` | Eaux usées, pluviales ou mixte |
 | `volume_m3` | décimal |  |  | Volume, pour le relevage |
 | `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
@@ -529,8 +529,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `type` | texte | oui | les types de la famille « Évacuation » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
 | `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ |
+| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
+| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
 | `milieu` | texte |  | `milieu` | Milieu qui reçoit l'eau |
 | `surface_m2` | décimal |  |  | Surface |
 | `nb_tranchees` | entier |  |  | Nombre de tranchées |
@@ -553,8 +553,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `type` | texte | oui | les types de la famille « Ventilation » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
 | `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ |
+| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
+| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
 | `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
 | `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
 | `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
@@ -574,8 +574,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `type` | texte | oui | les types de la famille « Prétraitement » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
 | `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ |
+| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
+| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
 | `volume_m3` | décimal |  |  | Volume, en m³ |
 | `materiau` | texte |  | `materiau` | Matériau |
 | `annee_pose` | entier |  |  | Année de pose |
@@ -598,8 +598,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `type` | texte | oui | les types de la famille « Traitement » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
 | `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ |
+| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
+| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
 | `surface_m2` | décimal |  |  | Surface |
 | `longueur_m` | décimal |  |  | Longueur |
 | `largeur_m` | décimal |  |  | Largeur |
@@ -626,8 +626,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `type` | texte | oui | les types de la famille « Dispositifs agréés » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
 | `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ |
+| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
+| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
 | `fabricant` | texte |  |  | Fabricant |
 | `modele` | texte |  |  | Modèle |
 | `num_agrement` | texte |  |  | Numéro d'agrément |
@@ -652,8 +652,8 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `type` | texte | oui | les types de la famille « Autour de l'installation » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
 | `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ |
+| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
+| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
 | `eau_consommation` | texte |  | `eau_consommation` | Pour un puits ou une source : l'eau est-elle bue ? |
 | `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
 | `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
@@ -914,8 +914,8 @@ Les lignes suivent l'ordre du GML. La dernière colonne donne le nom de l'attrib
 | `numero` | `Numero` | texte |  | `Nom` |
 | `nature_plan` | `NaturePlan` | code de la liste `nature_plan` | oui | — |
 | `dessine_par` | `DessinePar` | code de la liste `dessine_par` |  | — |
-| `organisme` | `Organisme` | texte |  | — |
-| `date_dessin` | `DateDessin` | date |  | — |
+| `organisme` | `Organisme` | texte | oui | — |
+| `date_dessin` | `DateDessin` | date | oui | — |
 | `insee_commune` | `CodeInsee` | texte | oui | — |
 | `capacite_eh` | `CapaciteEH` | nombre entier |  | — |
 | `commentaire` | `Commentaire` | texte |  | — |
@@ -1243,7 +1243,7 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 
 | Version | Date | Contenu |
 |---|---|---|
-| **0.3** | 27/12/2026 | La filière, chaque ouvrage et chaque conduite disent quel organisme les a dessinés et à quelle date : champs `organisme` et `date_dessin`, facultatifs. Les fichiers 0.1 et 0.2 restent lisibles. |
+| **0.3** | 27/12/2026 | La filière, chaque ouvrage et chaque conduite disent quel organisme les a dessinés et à quelle date : champs `organisme` et `date_dessin`, obligatoires sur la filière. Les fichiers 0.1 et 0.2 restent lisibles ; il faut alors compléter ces deux champs avant de renvoyer la filière. |
 | **0.2** | 27/12/2026 | Ajout de ce qui entoure l'installation : table `anc_environnement`, 23 types (maison, puits, source, arbre…), champ `eau_consommation`. Le format compte 101 types et 90 icônes. Les fichiers 0.1 restent lisibles. |
 | **0.1** | 27/12/2026 | Première proposition : 78 types, 67 icônes, GeoPackage modèle, schéma GML, convertisseurs dans les deux sens, sorties GeoJSON et CSV |
 

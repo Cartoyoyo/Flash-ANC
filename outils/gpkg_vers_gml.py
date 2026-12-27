@@ -25,6 +25,7 @@ ELEMENTS = {"numero": ("Numero", None), "nature_plan": ("NaturePlan", None), "de
  "rotation": ("Rotation", "deg"), "taille_m": ("Taille", "m"), "precision_xy": ("PrecisionXY", None), "precision_z": ("PrecisionZ", None), "commentaire": ("Commentaire", None)}
 # « Superficie » et pas « Surface » : GDAL et QGIS prennent une balise Surface pour une géométrie et perdent la valeur
 RECENTES = {"anc_environnement"}   # ajoutée le 27/12/2026 : un GeoPackage fait avant ne l'a pas, on le lit quand même
+SIGNATURE = ("organisme", "date_dessin")   # obligatoires sur la filière depuis la 0.3 : qui a dessiné, et quand
 DATES = {"date_dessin"}   # écrites AAAA-MM-JJ
 NON_ECHANGES = {"idu"}   # la parcelle reste dans le GeoPackage : elle permet de retrouver le propriétaire (décision du 27/12/2026)
 LIENS = {"id_filiere": "filiere", "id_debut": "ouvragedebut", "id_fin": "ouvragefin"}   # liens internes : xlink:href="#..."
@@ -56,6 +57,8 @@ def convertir(entree, sortie, producteur=None, date=None):
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:anc="%s" xsi:schemaLocation="%s %s" gml:id="Flash-ANC">' % (NS, NS, XSD)]
     def ajoute(classe, i, corps): x.append('<gml:featureMember>\n <anc:%s gml:id="%s">\n%s\n </anc:%s>\n</gml:featureMember>' % (classe, i, "\n".join("  " + c for c in corps), classe))
     ajoute("Metadonnees", "Metadonnees", ["<anc:DateCreation>%s</anc:DateCreation>" % (date or datetime.date.today().isoformat())] + (["<anc:Producteur>%s</anc:Producteur>" % escape(producteur)] if producteur else []) + ["<anc:VersionModele>%s</anc:VersionModele>" % VERSION, "<anc:SRS>EPSG:2154</anc:SRS>"])
+    muets = ["%s : %s manque" % (v.get("numero") or i, c) for table, _c, i, v, _g in objets if table == "anc_filiere" for c in SIGNATURE if not str(v.get(c) or "").strip()]
+    assert not muets, "filière sans auteur ou sans date : " + ", ".join(muets)
     for table, classe, i, v, g in objets:
         c = []
         for champ in ordre(v):
