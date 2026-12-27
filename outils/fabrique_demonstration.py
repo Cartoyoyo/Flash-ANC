@@ -1,5 +1,5 @@
 # -*- coding: utf-8 -*-
-"""Fabrique modeles/flash_anc_demonstration.gpkg : des filières FICTIVES qui montrent toutes les icônes et toutes les conduites.
+"""Fabrique telechargement/flash_anc_demonstration.gpkg : des filières FICTIVES qui montrent toutes les icônes et toutes les conduites.
 Ce sont des exemples de dessin, pas des filières conseillées ni conformes. Usage : python-qgis-ltr.bat fabrique_demonstration.py [images]"""
 import os, sys, uuid
 from pathlib import Path
@@ -113,9 +113,9 @@ def planches(m):
         q.end(); assert im.save(str(fm.ICI / "images" / (nom + ".png")))
 
 if __name__ == "__main__":
-    app = QgsApplication([], True); app.initQgis(); tt = list(fm.types()); D = fm.ICI / "modeles" / "flash_anc_demonstration.gpkg"; d = donnees(tt)
+    app = QgsApplication([], True); app.initQgis(); tt = list(fm.types()); D = fm.ICI / "telechargement" / "flash_anc_demonstration.gpkg"; d = donnees(tt)
     if "images" not in sys.argv: fm.AVANT_STYLE = etiquettes; fm.gpkg(D, tt, d)   # « images » : refait seulement les images
-    fm.controles(tt, fm.ICI / "modeles" / "flash_anc_modele.gpkg", D)
+    fm.controles(tt, fm.ICI / "telechargement" / "flash_anc_modele.gpkg", D)
     cs = [fm.couche(D, t) for t in ("anc_filiere", *[t for t in fm.TABLES.values() if t != "anc_canalisation"], "anc_canalisation")]
     m = QgsMapSettings(); m.setLayers(cs); m.setDestinationCrs(QgsCoordinateReferenceSystem("EPSG:2154")); m.setBackgroundColor(QColor("white")); m.setOutputSize(QSize(1800, 2050)); m.setExtent(QgsRectangle(X0 - 8, Y0 - 9 * HAUT - 8, X0 + 3 * LARG - 8, Y0 + 11))
     j = QgsMapRendererParallelJob(m); j.start(); j.waitForFinished(); j.renderedImage().save(str(fm.ICI / "images" / "demonstration.png"))

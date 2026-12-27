@@ -20,6 +20,16 @@
 >
 > Flash-ANC n'est **pas un standard du CNIG**.
 
+## Télécharger
+
+| Fichier | Pour quoi faire |
+|---|---|
+| **[Modèle GeoPackage](https://github.com/Cartoyoyo/Flash-ANC/raw/main/telechargement/flash_anc_modele.gpkg)** | Saisir vos filières dans QGIS |
+| **[Schéma GML](telechargement/flash_anc.xsd)** | Contrôler un fichier d'échange |
+| **[Exemple GML](telechargement/flash_anc_exemple.gml)** | Voir à quoi ressemble un fichier d'échange |
+
+Le modèle se télécharge en un clic. Pour les deux autres, utilisez le bouton de téléchargement de la page. Tous les fichiers sont dans le dossier [`telechargement`](telechargement), avec deux GeoPackage d'exemples.
+
 ## Sommaire
 
 1. [Pourquoi ce projet](#pourquoi-ce-projet)
@@ -343,7 +353,7 @@ Ces 30 filières fictives montrent les 67 icônes et les 11 conduites, assemblé
 
 Les icônes sont des **symboles** : leur taille n'est pas l'emprise au sol. Chaque type a une taille par défaut, que le champ `taille_m` peut remplacer. Dans ces schémas, quelques petits ouvrages sont agrandis et quelques grands sont réduits, pour rester lisibles. L'emprise réelle se dessine dans `anc_contour`.
 
-Pour les ouvrir dans QGIS : [`flash_anc_demonstration.gpkg`](modeles/flash_anc_demonstration.gpkg).
+Pour les ouvrir dans QGIS : [`flash_anc_demonstration.gpkg`](telechargement/flash_anc_demonstration.gpkg).
 
 ## Le GeoPackage
 
@@ -603,7 +613,7 @@ Les listes des types sont dans [Les codes et les icônes](#les-codes-et-les-icô
 
 ## Le GML d'échange
 
-Le GML est le **fichier d'échange**. Il passe d'un logiciel à l'autre. Un schéma, [`flash_anc.xsd`](gml/flash_anc.xsd), permet au logiciel qui le reçoit de le contrôler avant de l'importer.
+Le GML est le **fichier d'échange**. Il passe d'un logiciel à l'autre. Un schéma, [`flash_anc.xsd`](telechargement/flash_anc.xsd), permet au logiciel qui le reçoit de le contrôler avant de l'importer.
 
 | | GeoPackage | GML |
 |---|---|---|
@@ -975,11 +985,11 @@ Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit 
 
 | Fichier | Contenu |
 |---|---|
-| [`modeles/flash_anc_modele.gpkg`](modeles/flash_anc_modele.gpkg) | Le modèle vide, à remplir. Les icônes et les listes de choix sont déjà dedans. |
-| [`modeles/flash_anc_exemple.gpkg`](modeles/flash_anc_exemple.gpkg) | Trois filières entièrement fictives, pour voir le résultat. |
-| [`modeles/flash_anc_demonstration.gpkg`](modeles/flash_anc_demonstration.gpkg) | Les 30 filières fictives de la section [Exemples de filières](#exemples-de-filières). [Vue d'ensemble en une image](images/demonstration.png). |
-| [`gml/flash_anc.xsd`](gml/flash_anc.xsd) | Le schéma du GML d'échange, version 0.1. |
-| [`gml/flash_anc_exemple.gml`](gml/flash_anc_exemple.gml) | Les trois mêmes filières fictives, en GML. |
+| [`telechargement/flash_anc_modele.gpkg`](telechargement/flash_anc_modele.gpkg) | Le modèle vide, à remplir. Les icônes et les listes de choix sont déjà dedans. |
+| [`telechargement/flash_anc_exemple.gpkg`](telechargement/flash_anc_exemple.gpkg) | Trois filières entièrement fictives, pour voir le résultat. |
+| [`telechargement/flash_anc_demonstration.gpkg`](telechargement/flash_anc_demonstration.gpkg) | Les 30 filières fictives de la section [Exemples de filières](#exemples-de-filières). [Vue d'ensemble en une image](images/demonstration.png). |
+| [`telechargement/flash_anc.xsd`](telechargement/flash_anc.xsd) | Le schéma du GML d'échange, version 0.1. |
+| [`telechargement/flash_anc_exemple.gml`](telechargement/flash_anc_exemple.gml) | Les trois mêmes filières fictives, en GML. |
 | [`outils/gpkg_vers_gml.py`](outils/gpkg_vers_gml.py) | Le convertisseur du GeoPackage vers le GML. |
 | [`outils/gml_vers_gpkg.py`](outils/gml_vers_gpkg.py) | L'outil inverse, du GML vers le GeoPackage. |
 | [`icones/`](icones) | 67 icônes SVG, rangées par famille et nommées par leur code. |

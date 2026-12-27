@@ -1,8 +1,8 @@
 # -*- coding: utf-8 -*-
 """Fabrique les livrables de Flash-ANC, à partir de zéro :
   icones/<famille>/<code>.svg + icones/apercu/*.png + icones/catalogue.csv
-  modeles/flash_anc_modele.gpkg   tables vides, listes de valeurs et styles
-  modeles/flash_anc_exemple.gpkg  trois filières entièrement fictives
+  telechargement/flash_anc_modele.gpkg   tables vides, listes de valeurs et styles
+  telechargement/flash_anc_exemple.gpkg  trois filières entièrement fictives
   images/exemple.png             rendu de l'exemple
   README.md                      tables des codes et des champs, entre les repères AUTO
 Codes et classes StaR-Elec : fabrique_correspondances.py. Icônes et noms : catalogue de Septik ANC, lecture seule.
@@ -240,7 +240,7 @@ def controles(tt, vide, ex):
 
 if __name__ == "__main__":
     app = QgsApplication([], True); app.initQgis()
-    tt = list(types()); V, E = ICI / "modeles" / "flash_anc_modele.gpkg", ICI / "modeles" / "flash_anc_exemple.gpkg"
+    tt = list(types()); V, E = ICI / "telechargement" / "flash_anc_modele.gpkg", ICI / "telechargement" / "flash_anc_exemple.gpkg"
     if "readme" not in sys.argv: icones(tt); gpkg(V, tt); gpkg(E, tt, exemple()); rendu(E)   # « readme » : refait seulement les tableaux du README
     readme(tt); controles(tt, V, E)
     sys.stdout.flush(); os._exit(0)

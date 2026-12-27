@@ -1,12 +1,12 @@
 # -*- coding: utf-8 -*-
-"""Fabrique gml/flash_anc.xsd (à partir du même modèle que le GeoPackage) et gml/flash_anc_exemple.gml.
+"""Fabrique telechargement/flash_anc.xsd (à partir du même modèle que le GeoPackage) et telechargement/flash_anc_exemple.gml.
 Usage : python-qgis-ltr.bat fabrique_gml.py"""
 import os, sys
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
 import fabrique_modele as fm, gpkg_vers_gml as gv
-OUT = fm.ICI / "gml"; TYPE = {fm.T: "string", fm.R: "decimal", fm.N: "integer"}
+OUT = fm.ICI / "telechargement"; TYPE = {fm.T: "string", fm.R: "decimal", fm.N: "integer"}
 
 def enum(nom, valeurs): return ['<simpleType name="%s"><restriction base="string">' % nom] + [" <enumeration value=%s><annotation><documentation>%s</documentation></annotation></enumeration>" % (quoteattr(a), escape(b)) for a, b in valeurs] + ["</restriction></simpleType>"]
 
@@ -62,4 +62,4 @@ def readme():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True); (OUT / gv.XSD).write_text(xsd(), "utf-8")
-    print("%d objets, %d liens, %d parcelle(s) non transmise(s)" % gv.convertir(fm.ICI / "modeles" / "flash_anc_exemple.gpkg", OUT / "flash_anc_exemple.gml", "Exemple fictif", "2026-12-26")); readme(); sys.stdout.flush(); os._exit(0)
+    print("%d objets, %d liens, %d parcelle(s) non transmise(s)" % gv.convertir(fm.ICI / "telechargement" / "flash_anc_exemple.gpkg", OUT / "flash_anc_exemple.gml", "Exemple fictif", "2026-12-26")); readme(); sys.stdout.flush(); os._exit(0)
