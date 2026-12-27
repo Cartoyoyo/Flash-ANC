@@ -44,7 +44,7 @@ def readme():
     for table, geom, champs in fm.SCHEMA:
         cl, el = gv.CLASSES[table]; info = {c[0]: c for c in champs}; o = gv.ordre(info); k = [c for c in gv.LIENS if c in info]
         lig = ["id"] + k + (["id_ouvrage"] if "id_ouvrage" in info else []) + [c for c in o if c not in k] + ["geom"] + [c for c in info if c in gv.NON_ECHANGES]; assert set(lig) == set(info) | {"geom"}, table
-        L += ["<details>", "<summary><b><code>%s</code> → <code>%s</code></b> · inspiré de %s</summary>" % (table, cl, el), "", "| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |", "|---|---|---|:---:|---|"]
+        L += ["<details>", "<summary><b><code>%s</code> → <code>%s</code></b> · %s</summary>" % (table, cl, "propre à l'ANC" if el == "aucune" else "inspiré de " + el), "", "| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |", "|---|---|---|:---:|---|"]
         for c in lig:
             nc += 1; ob = "oui" if c == "geom" or info[c][2] else ""; liste = fm.LISTE_DU_CHAMP.get(c, c); a = "@"
             if c == "id": g, f = "gml:id", "attribut : `id` suivi du GUID"

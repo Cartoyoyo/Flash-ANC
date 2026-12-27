@@ -77,26 +77,26 @@ agree;anc_dispositif_agree;microstation;Micro-station;Conteneur + Materiel;micro
 agree;anc_dispositif_agree;filtre_compact;Filtre compact;Conteneur + Materiel;filtre_compact;agree/filtre_compact.svg;5.8;E:5.9,50.0 S:94.2,50.0
 agree;anc_dispositif_agree;filtre_coco;Filtre à coco;Conteneur + Materiel;filtre_coco;agree/filtre_coco.svg;5.8;E:5.9,50.0 S:94.1,50.0
 agree;anc_dispositif_agree;filtre_plante;Filtre planté;Conteneur + Materiel;filtre_plante;agree/filtre_plante.svg;8.0;E:6.0,50.0 S:94.0,50.0
-contexte;;habitation;Habitation;;habitation;contexte/habitation.svg;17.05;
-contexte;;mobile_home;Mobil-home;;mobile_home;contexte/mobile_home.svg;10.64;
-contexte;;puits;Puits;;puits;contexte/puits.svg;2.0;
-contexte;;source;Source;;source;contexte/source.svg;1.7;
-contexte;;mare;Mare;;mare;contexte/mare.svg;8.06;
-contexte;;piscine;Piscine;;piscine;contexte/piscine.svg;10.07;
-contexte;;citerne_ep;Citerne / récupération d'eau pluviale;;citerne_ep;contexte/citerne_ep.svg;1.73;
-contexte;;reserve_d_eau;Réserve d'eau;;reserve_d_eau;contexte/reserve_d_eau.svg;2.39;
-contexte;;retention_ep;Rétention EP;;retention_ep;contexte/retention_ep.svg;3.0;
-contexte;;fosse_a_purin;Fosse à purin;;fosse_a_purin;contexte/fosse_a_purin.svg;3.0;
-contexte;;aire_compostage;Aire de compostage;;aire_compostage;contexte/aire_compostage.svg;3.0;
-contexte;;arbre;Arbre;;arbre;contexte/arbre.svg;4.0;
-contexte;;wc;WC;;wc;contexte/wc.svg;1.0;
-contexte;;wc_exterieur_chimique;WC extérieur / chimique;;wc_exterieur_chimique;contexte/wc_exterieur_chimique.svg;1.5;
-contexte;;toilette_seche;Toilette sèche;;toilette_seche;contexte/toilette_seche.svg;1.0;
-contexte;;douche;Douche;;douche;contexte/douche.svg;1.5;
-contexte;;baignoire;Baignoire;;baignoire;contexte/baignoire.svg;1.93;
-contexte;;sanibroyeur;Sanibroyeur;;sanibroyeur;contexte/sanibroyeur.svg;1.5;
-contexte;;evier;Évier;;evier;contexte/evier.svg;2.0;
-contexte;;lave_linge;Lave-linge;;lave_linge;contexte/lave_linge.svg;2.0;
-contexte;;sens_ecoulement;Sens de l'écoulement;;sens_ecoulement;contexte/sens_ecoulement.svg;0.6;
-contexte;;priorite;Priorité 1;;priorite;contexte/priorite.svg;2.0;
-contexte;;traces_eu;Traces EU;;traces_eu;contexte/traces_eu.svg;2.0;
+environnement;anc_environnement;habitation;Habitation;;habitation;environnement/habitation.svg;17.05;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;mobile_home;Mobil-home;;mobile_home;environnement/mobile_home.svg;10.64;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;puits;Puits;;puits;environnement/puits.svg;2.0;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;source;Source;;source;environnement/source.svg;1.7;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;mare;Mare;;mare;environnement/mare.svg;8.06;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;piscine;Piscine;;piscine;environnement/piscine.svg;10.07;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;citerne_ep;Citerne / récupération d'eau pluviale;;citerne_ep;environnement/citerne_ep.svg;1.73;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;reserve_d_eau;Réserve d'eau;;reserve_d_eau;environnement/reserve_d_eau.svg;2.39;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;retention_ep;Rétention EP;;retention_ep;environnement/retention_ep.svg;3.0;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;fosse_a_purin;Fosse à purin;;fosse_a_purin;environnement/fosse_a_purin.svg;3.0;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;aire_compostage;Aire de compostage;;aire_compostage;environnement/aire_compostage.svg;3.0;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;arbre;Arbre;;arbre;environnement/arbre.svg;4.0;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;wc;WC;;wc;environnement/wc.svg;1.0;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;wc_exterieur_chimique;WC extérieur / chimique;;wc_exterieur_chimique;environnement/wc_exterieur_chimique.svg;1.5;E:9.0,50.0 S:92.0,50.0
+environnement;anc_environnement;toilette_seche;Toilette sèche;;toilette_seche;environnement/toilette_seche.svg;1.0;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;douche;Douche;;douche;environnement/douche.svg;1.5;S:94.2,50.0
+environnement;anc_environnement;baignoire;Baignoire;;baignoire;environnement/baignoire.svg;1.93;S:94.2,50.0
+environnement;anc_environnement;sanibroyeur;Sanibroyeur;;sanibroyeur;environnement/sanibroyeur.svg;1.5;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;evier;Évier;;evier;environnement/evier.svg;2.0;S:50.0,76.5
+environnement;anc_environnement;lave_linge;Lave-linge;;lave_linge;environnement/lave_linge.svg;2.0;S:50.0,94.0
+environnement;anc_environnement;sens_ecoulement;Sens de l'écoulement;;sens_ecoulement;environnement/sens_ecoulement.svg;0.6;E:20.5,50.0 S:79.5,50.0
+environnement;anc_environnement;traces_eu;Traces EU;;traces_eu;environnement/traces_eu.svg;2.0;E:6.0,50.0 S:94.0,50.0
+environnement;anc_environnement;priorite;Priorité 1;;priorite;environnement/priorite.svg;2.0;E:6.0,50.0 S:94.0,50.0

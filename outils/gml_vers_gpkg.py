@@ -39,6 +39,8 @@ def lire(entree, champs, listes):
     """Renvoie [(table, valeurs, wkt)] ou lève Erreurs. champs[table] = {nom: (type, obligatoire)} ; listes[liste] = codes."""
     brut = Path(entree).read_bytes()
     if b"<!DOCTYPE" in brut or b"<!ENTITY" in brut: raise Erreurs(["DOCTYPE et entités XML refusés"])
+    ancienne = next((a for a in gv.LISIBLES if (gv.NS[:-len(gv.VERSION)] + a + '"').encode() in brut), None)   # fichier d'une version plus ancienne : même contenu, autre adresse
+    if ancienne: brut = brut.replace((gv.NS[:-len(gv.VERSION)] + ancienne + '"').encode(), (gv.NS + '"').encode())
     try: racine = ET.fromstring(brut)
     except ET.ParseError as x: raise Erreurs(["XML illisible : %s" % x])
     if racine.tag != GML + "FeatureCollection": raise Erreurs(["ce fichier n'est pas une collection GML 3.2"])
@@ -49,7 +51,7 @@ def lire(entree, champs, listes):
             if not o.tag.startswith(ANC): ko.append("%s : objet qui n'appartient pas à Flash-ANC %s" % (nom, gv.VERSION)); continue
             if nom == "Metadonnees":
                 v = o.findtext(ANC + "VersionModele")
-                if v != gv.VERSION: ko.append("version du modèle : %s, au lieu de %s" % (v, gv.VERSION))
+                if v != (ancienne or gv.VERSION): ko.append("version du modèle : %s, au lieu de %s" % (v, ancienne or gv.VERSION))
                 continue
             if nom not in TABLE: ko.append("%s : classe inconnue" % nom); continue
             table, i = TABLE[nom], o.get(GML + "id", ""); ou = "%s %s" % (nom, i or "sans identifiant"); vals, wkt, info = {}, None, champs[table]

@@ -18,7 +18,9 @@ def lire(entree):
     with tempfile.TemporaryDirectory() as d: gv.convertir(entree, Path(d) / "controle.gml")
     ds = gdal.OpenEx(str(entree), gdal.OF_VECTOR | gdal.OF_READONLY); r = {}
     for table in gv.CLASSES:
-        c = ds.GetLayerByName(table); f = c.GetLayerDefn(); champs = [n for n in (f.GetFieldDefn(k).GetName() for k in range(f.GetFieldCount())) if n not in gv.NON_ECHANGES]
+        c = ds.GetLayerByName(table)
+        if c is None and table in gv.RECENTES: continue
+        f = c.GetLayerDefn(); champs = [n for n in (f.GetFieldDefn(k).GetName() for k in range(f.GetFieldCount())) if n not in gv.NON_ECHANGES]
         r[table] = (champs, [({n: x[n] for n in champs}, x.GetGeometryRef().Clone() if x.GetGeometryRef() else None) for x in c])
     return r
 

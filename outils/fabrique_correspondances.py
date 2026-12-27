@@ -107,6 +107,11 @@ AGREE = [
  ("filtre_coco", "", [], "filtre_coco", A, "Type gardé à part (décidé le 26/12/2026)."),
  ("filtre_plante", "", [], "filtre_plante", A, ""),
 ]
+# ce qui entoure l'installation (décidé le 27/12/2026) : toute la famille « Autour » de Septik
+AUTOUR = [(k, "", [], k, A, n) for k, n in (("habitation", ""), ("mobile_home", ""), ("puits", "Le champ « eau_consommation » dit si l'eau est bue."), ("source", "Même champ que le puits."), ("mare", ""), ("piscine", ""),
+ ("citerne_ep", ""), ("reserve_d_eau", ""), ("retention_ep", ""), ("fosse_a_purin", ""), ("aire_compostage", ""), ("arbre", ""), ("wc", ""), ("wc_exterieur_chimique", ""), ("toilette_seche", ""), ("douche", ""),
+ ("baignoire", ""), ("sanibroyeur", ""), ("evier", ""), ("lave_linge", ""),
+ ("sens_ecoulement", "Repère de dessin."), ("traces_eu", ""), ("priorite", ""))]
 # redites de Septik, sans ligne à elles : type Septik -> type Septik qui les regroupe
 REDITES = {"tranchees_d_epandage_5x12m": "tranchees_d_epandage", "tranchees_d_epandage_6x11m": "tranchees_d_epandage"}
 GROUPES = [
@@ -117,6 +122,7 @@ GROUPES = [
  ("pretraitement", "Prétraitement", "anc_pretraitement", PRETRAIT, "Table propre à l'ANC, même pour les ouvrages qui ont un équivalent."),
  ("traitement", "Traitement", "anc_traitement", TRAITEMENT, "Rien à reprendre : le « traitement » de StaR-Eau est la station d'épuration."),
  ("agree", "Dispositifs agréés", "anc_dispositif_agree", AGREE, "Propres à l'ANC, identifiés par leur numéro d'agrément."),
+ ("autour", "Autour de l'installation", "anc_environnement", AUTOUR, "Ce ne sont pas des ouvrages d'assainissement, mais ils aident à lire le plan : la maison, le puits, les arbres."),
 ]
 # (information, champ Septik, champ StaR-Eau, champ Flash-ANC, statut, remarque)
 CHAMPS = [
@@ -143,6 +149,7 @@ CHAMPS = [
  ("Fabricant, modèle, agrément", "fabricant, modele, num_agrement", "", "fabricant, modele, num_agrement", A, ""),
  ("Milieu de rejet", "milieu", "destination", "milieu", P, "Septik est plus détaillé (cinq milieux) que StaR-Eau (deux)."),
  ("Fonction de la ventilation", "fonction", "", "type", A, "Portée par le type : primaire, secondaire, épandage ou autre."),
+ ("Eau bue ou non", "eau_consommation", "", "eau_consommation", A, "Pour un puits ou une source."),
  ("Remarque", "remarque", "commentaire", "commentaire", D, "Texte libre : à relire avant diffusion, il peut contenir un nom."),
 ]
 
@@ -182,6 +189,7 @@ ELEC = {
  "traitement": {**{t: _c() for t, *_ in TRAITEMENT}, "tranchees_d_epandage": _c("Toutes tailles, dont 5 x 12 m et 6 x 11 m : dimensions dans les champs. Emprise possible en contour."), "lit_epandage": _c("Emprise possible en contour."),
   "fsvd": _c("Emprise possible en contour."), "tertre_draine": _c("Emprise possible en contour.")},
  "agree": {t: ("Conteneur + Materiel", ["Fabricant", "Modele"], P, n) for t, n in (("micro_station", "Fabricant et modèle sont déjà prévus."), ("filtre_compact", ""), ("filtre_coco", ""), ("filtre_plante", "Emprise possible en contour."))},
+ "autour": {t: ("", [], A, "Emprise possible en contour." if t == "habitation" else "") for t, *_ in AUTOUR},
 }
 INTROS_ELEC = {
  "conduites": "La structure convient : un tracé avec un matériau et une profondeur. Les gaines électriques y sont telles quelles.",
@@ -190,6 +198,7 @@ INTROS_ELEC = {
  "pretraitement": "Même structure pour toutes les cuves ; les types viennent de l'ANC.",
  "traitement": "Même structure pour tous ; les types viennent de l'ANC.",
  "agree": "L'enveloppe d'un côté, le matériel de l'autre : le découpage de StaR-Elec va bien aux dispositifs agréés.",
+ "autour": "Rien à reprendre : StaR-Elec ne décrit que les réseaux.",
 }
 # (idée, dans StaR-Elec, ce que Flash-ANC en ferait, statut, remarque)
 PRINCIPES = [
@@ -223,6 +232,7 @@ CHAMPS_ELEC = {
  "Surface, longueur, largeur": ("Surface2D", P, "Le contour donne la surface ; les dimensions restent des champs ANC."),
  "Capacité (EH)": ("", A, ""), "Fabricant, modèle, agrément": ("Fabricant, Modele, NumeroSerieLot", P, "Le numéro d'agrément est à ajouter."),
  "Milieu de rejet": ("", A, ""), "Fonction de la ventilation": ("", A, ""),
+ "Eau bue ou non": ("", A, ""),
  "Remarque": ("Commentaire", D, "Texte libre : à relire avant diffusion, il peut contenir un nom."),
 }
 
@@ -280,7 +290,7 @@ def controle(depot):
 
 def exhaustif():
     vus = {t for _c, _n, _t, l, _i in GROUPES[1:] for t, *_ in l}
-    tous = {t for f in CAT["familles"] if f["table"] != "autour" for t in f["types"]}
+    tous = {t for f in CAT["familles"] for t in f["types"]}
     for g in GROUPES: assert len({l[3] for l in g[3]}) == len(g[3]), "un code Flash-ANC par type : " + g[0]
     c = {t for t, *_ in CONDUITES}; tc = {x["cle"] for x in CAT["conduites"]}
     assert not vus & set(REDITES) and set(REDITES.values()) <= vus, "redites"
@@ -376,7 +386,7 @@ dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;margin:0 0 14
 <div class="cadre"><table id="t1"><thead><tr><th scope="col" style="width:23%">Dans Septik</th><th scope="col" style="width:24%">Dans @@STD@@</th><th scope="col" style="width:19%">Type dans Flash-ANC</th><th scope="col">Lien</th><th scope="col" style="width:26%">Remarque</th></tr></thead>@@CORPS@@</table><p class="vide">Aucune ligne ne correspond à ces filtres.</p></div>
 <h2 id="champs">Champs</h2><p class="intro">Les informations portées par les ouvrages. « Absent » : Septik ne l'enregistre pas aujourd'hui.</p>
 <div class="cadre"><table id="t2"><thead><tr><th scope="col" style="width:16%">Information</th><th scope="col">Septik</th><th scope="col">@@STD@@</th><th scope="col">Flash-ANC</th><th scope="col">Lien</th><th scope="col" style="width:27%">Remarque</th></tr></thead><tbody>@@CHAMPS@@</tbody></table><p class="vide">Aucune ligne ne correspond à ces filtres.</p></div>
-<p class="pied">Hors du modèle : objets « Autour » de Septik (habitation, puits, arbre…), symboles et étiquettes, contrôles, rapports, photos, vidanges, facturation et personnes.<br>
+<p class="pied">Hors du modèle : étiquettes, textes et cotes de Septik, contrôles, rapports, photos, vidanges, facturation et personnes.<br>
 @@SRC@@ Flash-ANC est un nom de travail, pas un standard du CNIG.</p>
 </main><script>
 (function(){var f="",g=document.getElementById("fam"),q=document.getElementById("q"),b=[].slice.call(document.querySelectorAll("[data-f]"));

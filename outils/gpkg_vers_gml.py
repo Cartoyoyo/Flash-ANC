@@ -8,21 +8,23 @@ import datetime, sys
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
-VERSION = "0.1"
+VERSION = "0.2"
+LISIBLES = ("0.1",)   # versions plus anciennes que l'on sait encore lire : la 0.2 ne fait qu'ajouter anc_environnement
 NS = "https://github.com/Cartoyoyo/Flash-ANC/gml/" + VERSION
 XSD = "flash_anc.xsd"
 # table du GeoPackage -> (classe GML, classe StaR-Elec dont elle s'inspire)
 CLASSES = {"anc_filiere": ("Filiere", "ReseauUtilite"), "anc_regard": ("Regard", "Regard"), "anc_pretraitement": ("Pretraitement", "Conteneur"), "anc_traitement": ("Traitement", "Conteneur"),
- "anc_dispositif_agree": ("DispositifAgree", "Conteneur et Materiel"), "anc_evacuation": ("Evacuation", "Conteneur ou NoeudReseau"), "anc_ventilation": ("Ventilation", "NoeudReseau"),
+ "anc_dispositif_agree": ("DispositifAgree", "Conteneur et Materiel"), "anc_evacuation": ("Evacuation", "Conteneur ou NoeudReseau"), "anc_ventilation": ("Ventilation", "NoeudReseau"), "anc_environnement": ("Environnement", "aucune"),
  "anc_canalisation": ("Canalisation", "Cheminement"), "anc_contour": ("GeometrieSupplementaire", "GeometrieSupplementaire")}
 # champ -> (élément GML, unité ou None)
 ELEMENTS = {"numero": ("Numero", None), "nature_plan": ("NaturePlan", None), "dessine_par": ("DessinePar", None), "insee_commune": ("CodeInsee", None), "capacite_eh": ("CapaciteEH", None), "type": ("Type", None),
  "constat": ("Constat", None), "etat_service": ("Statut", None), "type_reseau": ("TypeReseau", None), "sens": ("Sens", None), "materiau": ("Materiau", None), "diametre_mm": ("Diametre", "mm"),
  "mode_circulation": ("ModeCirculation", None), "fil_eau_amont": ("FilEauAmont", "m"), "fil_eau_aval": ("FilEauAval", "m"), "volume_m3": ("Volume", "m3"), "annee_pose": ("AnneePose", None),
  "surface_m2": ("Superficie", "m2"), "longueur_m": ("Longueur", "m"), "largeur_m": ("Largeur", "m"), "nb_tranchees": ("NombreTranchees", None), "tranchee_long_m": ("LongueurTranchee", "m"),
- "tranchee_larg_m": ("LargeurTranchee", "m"), "fabricant": ("Fabricant", None), "modele": ("Modele", None), "num_agrement": ("NumeroAgrement", None), "milieu": ("Milieu", None),
+ "tranchee_larg_m": ("LargeurTranchee", "m"), "fabricant": ("Fabricant", None), "modele": ("Modele", None), "num_agrement": ("NumeroAgrement", None), "milieu": ("Milieu", None), "eau_consommation": ("EauConsommation", None),
  "rotation": ("Rotation", "deg"), "taille_m": ("Taille", "m"), "precision_xy": ("PrecisionXY", None), "precision_z": ("PrecisionZ", None), "commentaire": ("Commentaire", None)}
 # « Superficie » et pas « Surface » : GDAL et QGIS prennent une balise Surface pour une géométrie et perdent la valeur
+RECENTES = {"anc_environnement"}   # ajoutée le 27/12/2026 : un GeoPackage fait avant ne l'a pas, on le lit quand même
 NON_ECHANGES = {"idu"}   # la parcelle reste dans le GeoPackage : elle permet de retrouver le propriétaire (décision du 27/12/2026)
 LIENS = {"id_filiere": "filiere", "id_debut": "ouvragedebut", "id_fin": "ouvragefin"}   # liens internes : xlink:href="#..."
 ordre = lambda champs: [c for c in LIENS if c in champs] + [c for c in ELEMENTS if c in champs]
@@ -41,6 +43,7 @@ def convertir(entree, sortie, producteur=None, date=None):
     ogr.UseExceptions(); ds = gdal.OpenEx(str(entree), gdal.OF_VECTOR | gdal.OF_READONLY); objets, contours, liens, ids, retires = [], {}, [], set(), 0
     nid = lambda v: "id" + v
     for table, (classe, _c) in CLASSES.items():
+        if table in RECENTES and ds.GetLayerByName(table) is None: continue
         for f in ds.GetLayerByName(table):
             v = f.items(); i = nid(v["id"]); retires += sum(1 for c in NON_ECHANGES if v.get(c)); assert i not in ids, "identifiant en double : " + i; ids.add(i); objets.append((table, classe, i, v, f.GetGeometryRef().Clone() if f.GetGeometryRef() else None))
             if table == "anc_contour": contours.setdefault(v["id_ouvrage"], []).append(i); liens.append((i, nid(v["id_ouvrage"])))

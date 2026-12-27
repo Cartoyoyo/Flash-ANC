@@ -26,7 +26,7 @@ ogr.UseExceptions(); osr.UseExceptions()
 ICI = Path(__file__).resolve().parent.parent
 T, R, N = "texte", "reel", "entier"
 
-FAMILLE = {"conduites": "conduites", "regards": "regard"}   # nom de dossier quand il diffère de la clé du groupe
+FAMILLE = {"conduites": "conduites", "regards": "regard", "autour": "environnement"}   # nom de dossier quand il diffère de la clé du groupe
 TABLES = {g[0]: g[2] for g in fc.GROUPES}
 LISTES = {
  "nature_plan": [("schema_indicatif", "Schéma indicatif"), ("recolement", "Plan de récolement")],
@@ -38,6 +38,7 @@ LISTES = {
  "mode_circulation": [("gravitaire", "Gravitaire"), ("refoulement", "Refoulement")],
  "sens": [("trace", "Dans le sens du tracé"), ("inconnu", "Inconnu")],
  "milieu": [("fosse", "Fossé"), ("cours_eau", "Cours d'eau"), ("reseau_pluvial", "Réseau pluvial"), ("sol", "Sol (infiltration)"), ("autre", "Autre")],
+ "eau_consommation": [("oui", "Oui"), ("non", "Non")],
  "precision": [("A", "Classe A"), ("B", "Classe B"), ("C", "Classe C")],
 }
 LISTE_DU_CHAMP = {"precision_xy": "precision", "precision_z": "precision"}
@@ -62,6 +63,7 @@ PROPRES = {
  "anc_dispositif_agree": [("fabricant", T, 0, "Fabricant"), ("modele", T, 0, "Modèle"), ("num_agrement", T, 0, "Numéro d'agrément"), ("capacite_eh", N, 0, "Capacité, en équivalents-habitants"), POSE],
  "anc_evacuation": [("milieu", T, 0, "Milieu qui reçoit l'eau"), ("surface_m2", R, 0, "Surface"), ("nb_tranchees", N, 0, "Nombre de tranchées")],
  "anc_ventilation": [],
+ "anc_environnement": [("eau_consommation", T, 0, "Pour un puits ou une source : l'eau est-elle bue ?")],
 }
 CONTOUR = [("id", T, 1, "Identifiant unique (GUID)"), ("id_ouvrage", T, 1, "Ouvrage dont c'est le contour"), ("commentaire", T, 0, "Texte libre")]
 SCHEMA = [("anc_filiere", ogr.wkbPoint, FILIERE)] + [
@@ -73,7 +75,7 @@ GRANDS_FILTRES = ("lit_epandage", "lit_infiltration", "fsvd", "fsvnd", "fshd", "
 PETITS_FILTRES = {"filtre_pouzzolane": 3.43, "filtre_pra": 3.33, "filtre_epurateur": 3.65, "filtre_epurateur_cheminement": 3.21, "filtre_bacterien": 3.21, "filtre_cheminement_lent": 3.44, "filtre_compact": 4.64, "filtre_coco": 4.64}
 TAILLES.update(dict.fromkeys(GRANDS_FILTRES, fc.CAT["symboles"]["tertre_draine"]["taille_cadre_m"]))   # même taille que les tertres (26/12/2026)
 TAILLES.update(PETITS_FILTRES)   # largeur dessinée = celle de la fosse toutes eaux (1,72 m) + 20 % (26/12/2026)
-for _k, _t in (("micro_station", fc.CAT["symboles"]["micro_station"]["taille_cadre_m"]), ("filtre_compact", TAILLES["filtre_compact"]), ("filtre_coco", TAILLES["filtre_coco"])): TAILLES[_k] = round(_t * 1.25, 2)   # 25 % plus grands (26/12/2026)
+for _k, _t in (("micro_station", 5.0), ("filtre_compact", TAILLES["filtre_compact"]), ("filtre_coco", TAILLES["filtre_coco"])): TAILLES[_k] = round(_t * 1.25, 2)   # 25 % plus grands (26/12/2026) ; 5 m en dur : le catalogue de Septik a déjà la taille agrandie
 
 PORTS = {"filtre_plante": [{"t": "E", "x": 6.0, "y": 50.0}, {"t": "S", "x": 94.0, "y": 50.0}]}   # icône tournée de 90° (26/12/2026)
 
@@ -110,9 +112,6 @@ def icones(tt):
                 w.writerow([t["famille"], t["table"], t["code"], t["libelle"], t["classe"], t["septik"], rel, t["symb"]["taille_cadre_m"], " ".join("%s:%s,%s" % (q["t"], q["x"], q["y"]) for q in t["symb"]["ports"])])
             else:
                 png(ap, traits=t["traits"]); w.writerow([t["famille"], t["table"], t["code"], t["libelle"], t["classe"], t["septik"], "", "", ""])
-        (d / "contexte").mkdir()
-        for k in next(x for x in fc.CAT["familles"] if x["table"] == "autour")["types"]:
-            s = fc.CAT["symboles"][k]; shutil.copyfile(source_svg(k), d / "contexte" / (k + ".svg")); w.writerow(["contexte", "", k, s["nom"], "", k, "contexte/%s.svg" % k, s["taille_cadre_m"], ""])
 
 # ------------------------------------------------------------------ GeoPackage
 def gpkg(chemin, tt, donnees=()):
@@ -184,6 +183,7 @@ def exemple():
     ouv("EX-1", "1g", ev, "rejet", 30, 0, milieu="fosse"); ouv("EX-1", "1h", ve, "secondaire", 6, 5)
     for c in ("1b 1a", "1a 1c", "1c 1d", "1d 1e", "1e 1f", "1f 1g"): con("EX-1", *c.split())
     con("EX-1", "1c", "1h", "ventilation", None)
+    ouv("EX-1", "1i", "anc_environnement", "puits", 31, 6, eau_consommation="non"); ouv("EX-1", "1j", "anc_environnement", "arbre", 13, 6)
     fil("EX-2", -4, -14, 5, "Exemple fictif : micro-station et zone d'infiltration")
     ouv("EX-2", "2a", rg, "visite", 0, -14, type_reseau="assaeu"); ouv("EX-2", "2b", "anc_dispositif_agree", "microstation", 7, -14, fabricant="EXEMPLE", modele="EXEMPLE 5 EH", num_agrement="EXEMPLE-0001", capacite_eh=5, annee_pose=2019)
     ouv("EX-2", "2c", rg, "prelevement", 14, -14, type_reseau="assaeu"); ouv("EX-2", "2d", ev, "zone_infiltration", 22, -14, milieu="sol", surface_m2=20, taille_m=5)
@@ -227,7 +227,7 @@ def readme(tt):
     ko = [x for x in re.findall(r'\]\((?!http|#)([^)#]+)\)|src="(?!http)([^"]+)"', s) if not (ICI / (x[0] or x[1])).exists()]; assert not ko, ko
 
 def controles(tt, vide, ex):
-    assert len(tt) == 78 and len({(t["table"], t["code"]) for t in tt}) == 78 and all(re.fullmatch("[a-z_]+", t["code"]) for t in tt)
+    assert len(tt) == 101 and len({(t["table"], t["code"]) for t in tt}) == 101 and all(re.fullmatch("[a-z_]+", t["code"]) for t in tt)
     d = ogr.Open(str(vide)); assert all(d.GetLayer(i).GetFeatureCount() == 0 for i in range(d.GetLayerCount()) if d.GetLayer(i).GetName() not in ("anc_liste_valeurs", "layer_styles"))
     d = ogr.Open(str(ex)); ids, fils, liens = set(), set(), []; codes = {(t["table"], t["code"]) for t in tt}
     for table, *_ in SCHEMA:

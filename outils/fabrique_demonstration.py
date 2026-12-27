@@ -84,7 +84,7 @@ def donnees(tt):
             conduite("ventilation" if vent else F, de["id"], vers["id"], [(a["x"], y + a["s"] * .2), (a["x"], y + 6.2 - b["s"] * .4)][:: 1 if vent else -1], nom + "/v%d" % i)
         for t, i, g in GAINES:
             if t == titre: a = places[i]; conduite(g, None, a["id"], [(a["x"] - 8, y + 6), (a["x"], y + 6), (a["x"], y + a["s"] * .32)], nom + "/g")
-    manque = {t["code"] for t in tt} - vus; assert not manque, "types non montrés : %s" % sorted(manque)
+    manque = {t["code"] for t in tt if t["groupe"] != "autour"} - vus; assert not manque, "types non montrés : %s" % sorted(manque)
     return out
 
 def etiquettes(v, table):

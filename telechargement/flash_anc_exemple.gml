@@ -1,10 +1,10 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.1" xsi:schemaLocation="https://github.com/Cartoyoyo/Flash-ANC/gml/0.1 flash_anc.xsd" gml:id="Flash-ANC">
+<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.2" xsi:schemaLocation="https://github.com/Cartoyoyo/Flash-ANC/gml/0.2 flash_anc.xsd" gml:id="Flash-ANC">
 <gml:featureMember>
  <anc:Metadonnees gml:id="Metadonnees">
   <anc:DateCreation>2026-12-26</anc:DateCreation>
   <anc:Producteur>Exemple fictif</anc:Producteur>
-  <anc:VersionModele>0.1</anc:VersionModele>
+  <anc:VersionModele>0.2</anc:VersionModele>
   <anc:SRS>EPSG:2154</anc:SRS>
  </anc:Metadonnees>
 </gml:featureMember>
@@ -215,6 +215,25 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:Geometrie><gml:Point srsName="EPSG:2154" srsDimension="2" gml:id="id1144eff1-d7b7-53a2-ac6c-2cfcb3b53d5c.geom"><gml:pos>700006.0 6600005.0</gml:pos></gml:Point></anc:Geometrie>
  </anc:Ventilation>
+</gml:featureMember>
+<gml:featureMember>
+ <anc:Environnement gml:id="id88d10c95-6a29-58d9-b189-1919dd6c1d7e">
+  <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Type>puits</anc:Type>
+  <anc:Constat>vu</anc:Constat>
+  <anc:Statut>en_service</anc:Statut>
+  <anc:EauConsommation>non</anc:EauConsommation>
+  <anc:Geometrie><gml:Point srsName="EPSG:2154" srsDimension="2" gml:id="id88d10c95-6a29-58d9-b189-1919dd6c1d7e.geom"><gml:pos>700031.0 6600006.0</gml:pos></gml:Point></anc:Geometrie>
+ </anc:Environnement>
+</gml:featureMember>
+<gml:featureMember>
+ <anc:Environnement gml:id="id60f25cf7-79aa-5d43-bdca-589fb0b15f32">
+  <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Type>arbre</anc:Type>
+  <anc:Constat>vu</anc:Constat>
+  <anc:Statut>en_service</anc:Statut>
+  <anc:Geometrie><gml:Point srsName="EPSG:2154" srsDimension="2" gml:id="id60f25cf7-79aa-5d43-bdca-589fb0b15f32.geom"><gml:pos>700013.0 6600006.0</gml:pos></gml:Point></anc:Geometrie>
+ </anc:Environnement>
 </gml:featureMember>
 <gml:featureMember>
  <anc:Canalisation gml:id="id7e5d6bf0-5a28-5801-aa57-5aa2f4f09b6b">

@@ -4,19 +4,19 @@
 
 **Une proposition pour ouvrir le débat : quel format d'échange pour l'assainissement non collectif (ANC),<br>entre les bureaux d'études, les prestataires et les SPANC ?**
 
-**Version 0.1** · première version, à discuter
+**Version 0.2** · à discuter
 
-![Version](https://img.shields.io/badge/version-0.1-blue)
+![Version](https://img.shields.io/badge/version-0.2-blue)
 ![Licence](https://img.shields.io/badge/licence-Etalab%202.0-green)
 ![Statut](https://img.shields.io/badge/statut-proposition%20en%20discussion-orange)
 ![Formats](https://img.shields.io/badge/formats-GeoPackage%20%7C%20GML%20%7C%20GeoJSON%20%7C%20CSV-blue)
 ![Projection](https://img.shields.io/badge/projection-Lambert%2093-blue)
-![Types](https://img.shields.io/badge/types-78-green)
+![Types](https://img.shields.io/badge/types-101-green)
 
 </div>
 
 > [!IMPORTANT]
-> **Ce dépôt ouvre une discussion. Il ne fixe pas de règle, sauf pour ceux qui voudraient la suivre :)** La version 0.1 est une base concrète, faite pour être essayée, critiquée et corrigée. Rien n'y est définitif : ni les codes, ni les champs, ni les icônes, ni le nom.
+> **Ce dépôt ouvre une discussion. Il ne fixe pas de règle, sauf pour ceux qui voudraient la suivre :)** La version 0.2 est une base concrète, faite pour être essayée, critiquée et corrigée. Rien n'y est définitif : ni les codes, ni les champs, ni les icônes, ni le nom.
 >
 > Flash-ANC n'est **pas un standard du CNIG**.
 
@@ -46,7 +46,7 @@ Le modèle se télécharge en un clic. Pour les autres, utilisez le bouton de t�
 10. [La table de correspondance](#la-table-de-correspondance)
 11. [Les fichiers livrés](#les-fichiers-livrés)
 12. [Comment le modèle a été construit](#comment-le-modèle-a-été-construit)
-13. [Limites de la version 0.1](#limites-de-la-version-01)
+13. [Limites de la version 0.2](#limites-de-la-version-02)
 14. [Ouvrir le débat](#ouvrir-le-débat)
 15. [Les versions](#les-versions)
 16. [Glossaire](#glossaire)
@@ -138,12 +138,14 @@ flowchart LR
     F --> E["<b>anc_evacuation</b><br>rejet, infiltration…"]
     F --> V["<b>anc_ventilation</b><br>primaire, secondaire…"]
     F --> C["<b>anc_canalisation</b><br>relie deux ouvrages"]
-    P & T & A & E -.-> K["<b>anc_contour</b><br>emprise, facultative"]
+    F --> N["<b>anc_environnement</b><br>maison, puits, arbre…"]
+    P & T & A & E & N -.-> K["<b>anc_contour</b><br>emprise, facultative"]
 ```
 
 - **`id_filiere`** rattache chaque ouvrage à sa filière.
 - **`id_debut` et `id_fin`** disent quels ouvrages une canalisation relie. On peut ainsi suivre l'eau, de la maison jusqu'au rejet.
 - **`anc_contour`** donne l'emprise réelle d'un ouvrage, quand on la connaît.
+- **`anc_environnement`** décrit ce qui entoure l'installation : la maison, le puits, les arbres. Ce ne sont pas des ouvrages d'assainissement, mais ils aident à lire le plan. Pour un puits ou une source, `eau_consommation` dit si l'eau est bue.
 - **`anc_liste_valeurs`** contient tous les codes. Le fichier s'explique donc tout seul.
 
 ### Exemple de lecture
@@ -161,7 +163,7 @@ La filière `EX-1` du fichier d'exemple se lit ainsi :
 
 ## Les codes et les icônes
 
-78 types : 67 ouvrages avec une icône et 11 conduites avec un trait. Les icônes sont des plans simplifiés, presque toujours vus de dessus.
+101 types : 67 ouvrages et 23 éléments autour de l'installation avec une icône, et 11 conduites avec un trait. Les icônes sont des plans simplifiés, presque toujours vus de dessus.
 
 La dernière colonne donne la **classe StaR-Elec** la plus proche. Elle sert à structurer les données. Elle ne veut pas dire que l'ouvrage est électrique.
 
@@ -307,11 +309,42 @@ Cliquez sur une famille pour l'ouvrir.
 | <img src="icones/apercu/agree__filtre_plante.png" height="40" alt=""> | Filtre planté | `filtre_plante` | 8,0 m | `Conteneur` + `Materiel` |
 
 </details>
+
+<details>
+<summary><b>Autour de l'installation</b> · <code>anc_environnement</code> · 23 types</summary>
+
+| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |
+|:---:|---|---|---:|---|
+| <img src="icones/apercu/environnement__habitation.png" height="40" alt=""> | Habitation | `habitation` | 17,05 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__mobile_home.png" height="40" alt=""> | Mobil-home | `mobile_home` | 10,64 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__puits.png" height="40" alt=""> | Puits | `puits` | 2,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__source.png" height="40" alt=""> | Source | `source` | 1,7 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__mare.png" height="40" alt=""> | Mare | `mare` | 8,06 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__piscine.png" height="40" alt=""> | Piscine | `piscine` | 10,07 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__citerne_ep.png" height="40" alt=""> | Citerne / récupération d'eau pluviale | `citerne_ep` | 1,73 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__reserve_d_eau.png" height="40" alt=""> | Réserve d'eau | `reserve_d_eau` | 2,39 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__retention_ep.png" height="40" alt=""> | Rétention EP | `retention_ep` | 3,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__fosse_a_purin.png" height="40" alt=""> | Fosse à purin | `fosse_a_purin` | 3,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__aire_compostage.png" height="40" alt=""> | Aire de compostage | `aire_compostage` | 3,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__arbre.png" height="40" alt=""> | Arbre | `arbre` | 4,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__wc.png" height="40" alt=""> | WC | `wc` | 1,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__wc_exterieur_chimique.png" height="40" alt=""> | WC extérieur / chimique | `wc_exterieur_chimique` | 1,5 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__toilette_seche.png" height="40" alt=""> | Toilette sèche | `toilette_seche` | 1,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__douche.png" height="40" alt=""> | Douche | `douche` | 1,5 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__baignoire.png" height="40" alt=""> | Baignoire | `baignoire` | 1,93 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__sanibroyeur.png" height="40" alt=""> | Sanibroyeur | `sanibroyeur` | 1,5 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__evier.png" height="40" alt=""> | Évier | `evier` | 2,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__lave_linge.png" height="40" alt=""> | Lave-linge | `lave_linge` | 2,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__sens_ecoulement.png" height="40" alt=""> | Sens de l'écoulement | `sens_ecoulement` | 0,6 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__traces_eu.png" height="40" alt=""> | Traces EU | `traces_eu` | 2,0 m | propre à l'ANC |
+| <img src="icones/apercu/environnement__priorite.png" height="40" alt=""> | Priorité 1 | `priorite` | 2,0 m | propre à l'ANC |
+
+</details>
 <!-- FIN:CODES -->
 
 ## Exemples de filières
 
-Ces 30 filières fictives montrent les 67 icônes et les 11 conduites, assemblées comme sur un plan. Cliquez sur une image pour l'agrandir.
+Ces 30 filières fictives montrent les 67 icônes des ouvrages et les 11 conduites, assemblées comme sur un plan. Cliquez sur une image pour l'agrandir.
 
 > [!IMPORTANT]
 > Ce sont des **exemples de dessin**, pas des filières conseillées ni conformes. Certaines montrent d'anciens ouvrages, que l'on rencontre encore sur le terrain.
@@ -375,6 +408,7 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | `anc_dispositif_agree` | point | Les micro-stations et les filtres agréés |
 | `anc_evacuation` | point | Les rejets et les infiltrations |
 | `anc_ventilation` | point | Les ventilations |
+| `anc_environnement` | point | Ce qui entoure l'installation : maison, puits, source, arbre, piscine… |
 | `anc_canalisation` | ligne | Les conduites, les drains et les gaines |
 | `anc_contour` | surface | L'emprise réelle d'un ouvrage, facultative |
 | `anc_liste_valeurs` | aucune | Tous les codes, avec leur libellé, leur classe StaR-Elec et leur icône |
@@ -589,6 +623,26 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 </details>
 
 <details>
+<summary><b><code>anc_environnement</code></b> · point · 11 champs</summary>
+
+| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
+|---|---|:---:|---|---|
+| `id` | texte | oui |  | Identifiant unique (GUID) |
+| `id_filiere` | texte | oui |  | Filière de rattachement |
+| `type` | texte | oui | les types de la famille « Autour de l'installation » | Code du type (liste de la table) |
+| `constat` | texte |  | `constat` | Vu ou supposé |
+| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
+| `eau_consommation` | texte |  | `eau_consommation` | Pour un puits ou une source : l'eau est-elle bue ? |
+| `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
+| `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
+| `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
+| `precision_z` | texte |  | `precision` | Classe de précision en altitude, pour un récolement seulement |
+| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
+| `geom` | point | oui |  | Position, en Lambert 93 |
+
+</details>
+
+<details>
 <summary><b><code>anc_contour</code></b> · surface · 3 champs</summary>
 
 | Champ | Type | Obligatoire | Liste de valeurs | Contenu |
@@ -617,6 +671,7 @@ Les listes des types sont dans [Les codes et les icônes](#les-codes-et-les-icô
 | `mode_circulation` | `gravitaire` (Gravitaire), `refoulement` (Refoulement) |
 | `sens` | `trace` (Dans le sens du tracé), `inconnu` (Inconnu) |
 | `milieu` | `fosse` (Fossé), `cours_eau` (Cours d'eau), `reseau_pluvial` (Réseau pluvial), `sol` (Sol (infiltration)), `autre` (Autre) |
+| `eau_consommation` | `oui` (Oui), `non` (Non) |
 | `precision` | `A` (Classe A), `B` (Classe B), `C` (Classe C) |
 <!-- FIN:VALEURS -->
 
@@ -636,7 +691,7 @@ Le GML est le **fichier d'échange**. Il passe d'un logiciel à l'autre. Un sch�
 | Transmis | Jamais transmis |
 |---|---|
 | Les filières, leur commune et le métier de celui qui a dessiné | La parcelle |
-| Les ouvrages, leur type et leurs caractéristiques | Les noms, adresses et téléphones |
+| Les ouvrages, leur type et leurs caractéristiques. La maison, les puits et les arbres dessinés autour | Les noms, adresses et téléphones |
 | Les conduites et leurs liens | Les rapports de contrôle, avis, conformités et dates de visite |
 | Les contours, s'ils existent | Les photos et les documents |
 | La rotation et la taille des icônes, si elles sont renseignées | Les factures et les redevances |
@@ -655,13 +710,13 @@ Un fichier GML contient un bloc de métadonnées, puis un bloc par objet. Voici 
 <gml:FeatureCollection gml:id="Flash-ANC"
     xmlns:gml="http://www.opengis.net/gml/3.2"
     xmlns:xlink="http://www.w3.org/1999/xlink"
-    xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.1">
+    xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.2">
 
   <gml:featureMember>
     <anc:Metadonnees gml:id="Metadonnees">
       <anc:DateCreation>2026-12-27</anc:DateCreation>
       <anc:Producteur>Exemple fictif</anc:Producteur>
-      <anc:VersionModele>0.1</anc:VersionModele>
+      <anc:VersionModele>0.2</anc:VersionModele>
       <anc:SRS>EPSG:2154</anc:SRS>
     </anc:Metadonnees>
   </gml:featureMember>
@@ -710,7 +765,7 @@ Elles décrivent **le fichier**, pas les installations.
 |---|:---:|---|
 | `DateCreation` | oui | Date de création du fichier |
 | `Producteur` |  | Service ou logiciel qui a produit le fichier |
-| `VersionModele` | oui | Version de Flash-ANC : `0.1` |
+| `VersionModele` | oui | Version de Flash-ANC : `0.2` |
 | `SRS` | oui | Système de coordonnées : `EPSG:2154` |
 
 ### Les règles d'écriture
@@ -814,6 +869,7 @@ La première ligne crée un fichier GeoJSON. La seconde crée un dossier de fich
 | `anc_dispositif_agree` | `DispositifAgree` | `Conteneur` et `Materiel` |
 | `anc_evacuation` | `Evacuation` | `Conteneur` ou `NoeudReseau` |
 | `anc_ventilation` | `Ventilation` | `NoeudReseau` |
+| `anc_environnement` | `Environnement` | — |
 | `anc_canalisation` | `Canalisation` | `Cheminement` |
 | `anc_contour` | `GeometrieSupplementaire` | `GeometrieSupplementaire` |
 | `anc_liste_valeurs` | listes du schéma XSD | — |
@@ -1003,6 +1059,26 @@ Les lignes suivent l'ordre du GML. La dernière colonne donne le nom de l'attrib
 </details>
 
 <details>
+<summary><b><code>anc_environnement</code> → <code>Environnement</code></b> · propre à l'ANC</summary>
+
+| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
+|---|---|---|:---:|---|
+| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
+| `id_filiere` | `filiere` | lien `xlink:href` | oui | `reseau` |
+| `type` | `Type` | code de type | oui | — |
+| `constat` | `Constat` | code de la liste `constat` |  | — |
+| `etat_service` | `Statut` | code de la liste `etat_service` |  | `Statut` |
+| `eau_consommation` | `EauConsommation` | code de la liste `eau_consommation` |  | — |
+| `rotation` | `Rotation` | nombre, `uom="deg"` |  | — |
+| `taille_m` | `Taille` | nombre, `uom="m"` |  | — |
+| `precision_xy` | `PrecisionXY` | code de la liste `precision` |  | `PrecisionXY` |
+| `precision_z` | `PrecisionZ` | code de la liste `precision` |  | `PrecisionZ` |
+| `commentaire` | `Commentaire` | texte |  | — |
+| `geom` | `Geometrie` | `gml:Point` | oui | `Geometrie` |
+
+</details>
+
+<details>
 <summary><b><code>anc_contour</code> → <code>GeometrieSupplementaire</code></b> · inspiré de GeometrieSupplementaire</summary>
 
 | GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
@@ -1026,16 +1102,15 @@ Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit 
 | [`telechargement/flash_anc_modele.gpkg`](telechargement/flash_anc_modele.gpkg) | Le modèle vide, à remplir. Les icônes et les listes de choix sont déjà dedans. |
 | [`telechargement/flash_anc_exemple.gpkg`](telechargement/flash_anc_exemple.gpkg) | Trois filières entièrement fictives, pour voir le résultat. |
 | [`telechargement/flash_anc_demonstration.gpkg`](telechargement/flash_anc_demonstration.gpkg) | Les 30 filières fictives de la section [Exemples de filières](#exemples-de-filières). [Vue d'ensemble en une image](images/demonstration.png). |
-| [`telechargement/flash_anc.xsd`](telechargement/flash_anc.xsd) | Le schéma du GML d'échange, version 0.1. |
+| [`telechargement/flash_anc.xsd`](telechargement/flash_anc.xsd) | Le schéma du GML d'échange, version 0.2. |
 | [`telechargement/flash_anc_exemple.gml`](telechargement/flash_anc_exemple.gml) | Les trois mêmes filières fictives, en GML. |
 | [`outils/gpkg_vers_gml.py`](outils/gpkg_vers_gml.py) | Le convertisseur du GeoPackage vers le GML. |
 | [`outils/gml_vers_gpkg.py`](outils/gml_vers_gpkg.py) | L'outil inverse, du GML vers le GeoPackage. |
 | [`outils/gpkg_vers_geojson_csv.py`](outils/gpkg_vers_geojson_csv.py) | Le convertisseur du GeoPackage vers le GeoJSON et le CSV. |
 | [`telechargement/flash_anc_exemple.geojson`](telechargement/flash_anc_exemple.geojson) | Les trois filières fictives, en GeoJSON. |
 | [`telechargement/flash_anc_exemple_csv/`](telechargement/flash_anc_exemple_csv) | Les trois filières fictives, en CSV : un fichier par table. |
-| [`icones/`](icones) | 67 icônes SVG, rangées par famille et nommées par leur code. |
+| [`icones/`](icones) | 90 icônes SVG, rangées par famille et nommées par leur code. |
 | [`icones/catalogue.csv`](icones/catalogue.csv) | La liste des codes : libellé, classe StaR-Elec, taille, points d'entrée et de sortie. |
-| [`icones/contexte/`](icones/contexte) | 23 icônes pour le décor : habitation, puits, arbre… Elles ne font pas partie de l'échange. |
 | [`correspondances_star_elec.html`](correspondances_star_elec.html) | Comparaison détaillée avec StaR-Elec. |
 | [`correspondances.html`](correspondances.html) | Comparaison détaillée avec StaR-Eau. |
 
@@ -1052,10 +1127,10 @@ Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit 
 
 **2. Comparer avec les standards.** Chaque type de Septik a été comparé à StaR-Eau, puis à StaR-Elec :
 
-| Sur 78 types | Correspondance directe | Partielle ou par analogie | Propre à l'ANC | Autre standard |
+| Sur 101 types | Correspondance directe | Partielle ou par analogie | Propre à l'ANC | Autre standard |
 |---|:---:|:---:|:---:|:---:|
-| **StaR-Eau** | 13 | 15 | 48 | 2 |
-| **StaR-Elec** | 8 | 67 | 3 | 0 |
+| **StaR-Eau** | 13 | 15 | 71 | 2 |
+| **StaR-Elec** | 8 | 67 | 26 | 0 |
 
 **3. Prendre le meilleur de chacun.**
 
@@ -1069,9 +1144,9 @@ StaR-Eau connaît les canalisations et les regards, mais pas la fosse toutes eau
 
 **4. Écarter ce qui ne s'échange pas.** Les contrôles, avis, rapports, photos, factures et personnes restent dans le logiciel de chaque service.
 
-**5. Supprimer les redites.** Septik a 80 types dans ces familles. Deux tailles de tranchées d'épandage (5 × 12 m et 6 × 11 m) sont regroupées sous `tranchees_epandage`, car les dimensions ont leurs champs.
+**5. Supprimer les redites.** Septik a 103 types dans ces familles. Deux tailles de tranchées d'épandage (5 × 12 m et 6 × 11 m) sont regroupées sous `tranchees_epandage`, car les dimensions ont leurs champs.
 
-## Limites de la version 0.1
+## Limites de la version 0.2
 
 - **Compatible ne veut pas dire conforme.** Flash-ANC s'inspire de StaR-Eau et de StaR-Elec. Un fichier Flash-ANC n'est conforme ni à l'un ni à l'autre, même en GML.
 - **Pas de suivi des changements.** Un fichier donne un état complet. Il ne dit pas quels ouvrages ont été ajoutés, modifiés ou supprimés.
@@ -1128,9 +1203,10 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 
 | Version | Date | Contenu |
 |---|---|---|
+| **0.2** | 27/12/2026 | Ajout de ce qui entoure l'installation : table `anc_environnement`, 23 types (maison, puits, source, arbre…), champ `eau_consommation`. Le format compte 101 types et 90 icônes. Les fichiers 0.1 restent lisibles. |
 | **0.1** | 27/12/2026 | Première proposition : 78 types, 67 icônes, GeoPackage modèle, schéma GML, convertisseurs dans les deux sens, sorties GeoJSON et CSV |
 
-Tant que la version commence par 0, **tout peut changer**, y compris les codes. Chaque version du GML a sa propre adresse (`…/gml/0.1`) : un logiciel sait donc toujours quelle version il lit.
+Tant que la version commence par 0, **tout peut changer**, y compris les codes. Chaque version du GML a sa propre adresse (`…/gml/0.2`) : un logiciel sait donc toujours quelle version il lit.
 
 ## Glossaire
 
@@ -1165,7 +1241,7 @@ Tant que la version commence par 0, **tout peut changer**, y compris les codes. 
 
 Flash-ANC est publié sous [**Licence Ouverte Etalab 2.0**](LICENSE.md). Vous pouvez le copier, le modifier et l'utiliser, même dans un produit payant, à condition de citer la source :
 
-> Flash-ANC, version 0.1, Yoan Laloux, 27/12/2026
+> Flash-ANC, version 0.2, Yoan Laloux, 27/12/2026
 
 La licence couvre tout le dépôt : le modèle, les codes, les icônes, les exemples et les outils.
 
