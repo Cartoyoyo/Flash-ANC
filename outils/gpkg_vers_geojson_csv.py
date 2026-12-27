@@ -51,5 +51,5 @@ if __name__ == "__main__":
     if len(sys.argv) != 3: sys.exit(__doc__)
     if os.path.exists(sys.argv[2]): sys.exit("%s existe déjà : choisissez un autre nom" % sys.argv[2])
     try: n = (geojson if sys.argv[2].lower().endswith((".geojson", ".json")) else tableur)(*sys.argv[1:3])
-    except AssertionError as x: sys.exit(str(x))
+    except gv.Refus as x: sys.exit(str(x))
     print("%d objets écrits dans %s" % (n, sys.argv[2])); sys.stdout.flush(); os._exit(0)
