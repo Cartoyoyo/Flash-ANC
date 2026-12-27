@@ -62,4 +62,6 @@ def readme():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True); (OUT / gv.XSD).write_text(xsd(), "utf-8")
-    print("%d objets, %d liens, %d parcelle(s) non transmise(s)" % gv.convertir(fm.ICI / "telechargement" / "flash_anc_exemple.gpkg", OUT / "flash_anc_exemple.gml", "Exemple fictif", "2026-12-26")); readme(); sys.stdout.flush(); os._exit(0)
+    print("%d objets, %d liens, %d parcelle(s) non transmise(s)" % gv.convertir(fm.ICI / "telechargement" / "flash_anc_exemple.gpkg", OUT / "flash_anc_exemple.gml", "Exemple fictif", "2026-12-26"))
+    import gpkg_vers_geojson_csv as gc
+    e = fm.ICI / "telechargement" / "flash_anc_exemple.gpkg"; print(gc.geojson(e, OUT / "flash_anc_exemple.geojson"), "objets en GeoJSON,", gc.tableur(e, OUT / "flash_anc_exemple_csv"), "en CSV"); readme(); sys.stdout.flush(); os._exit(0)

@@ -1,0 +1,8 @@
+﻿id;id_filiere;type;constat;etat_service;type_reseau;volume_m3;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
+726fd709-d13d-5d41-81d9-86cbc4a607ac;16a730de-de1c-51da-ac16-0e3f00f49d18;visite;vu;en_service;assaeu;;;;;;;POINT (700000 6600000)
+110928ed-57ac-5352-9ca5-cf3da64ea7ec;16a730de-de1c-51da-ac16-0e3f00f49d18;repartition;vu;en_service;assaeu;;;;;;;POINT (700012 6600000)
+b79fa66c-e3ba-5b6f-bbfd-dbcda9929f4a;16a730de-de1c-51da-ac16-0e3f00f49d18;collecte;vu;en_service;assaeu;;;;;;;POINT (700024 6600000)
+24d6831c-6a08-5a9b-bcf3-0305e3b4ef58;303a5c7b-e9ff-5c97-b1a7-744edfb862eb;visite;vu;en_service;assaeu;;;;;;;POINT (700000 6599986)
+4c2f51a0-149e-5bd3-8e1f-936f31d87a85;303a5c7b-e9ff-5c97-b1a7-744edfb862eb;prelevement;vu;en_service;assaeu;;;;;;;POINT (700014 6599986)
+ea4faf24-400d-5b52-80ac-90a3962ce1d7;b412cd50-ffc8-5889-8ea2-cdd7f32e8238;visite;;projete;assaeu;;;;;;;POINT (700000 6599971)
+801ea6b5-26f5-50f5-bcac-3adf4f7f3853;b412cd50-ffc8-5889-8ea2-cdd7f32e8238;repartition;;projete;assaeu;;;;;;;POINT (700012 6599971)

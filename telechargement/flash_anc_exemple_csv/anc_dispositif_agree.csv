@@ -1,0 +1,2 @@
+﻿id;id_filiere;type;constat;etat_service;fabricant;modele;num_agrement;capacite_eh;annee_pose;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
+64cd491e-901d-54dc-8f7e-f91bc8fc68a0;303a5c7b-e9ff-5c97-b1a7-744edfb862eb;microstation;vu;en_service;EXEMPLE;EXEMPLE 5 EH;EXEMPLE-0001;5;2019;;;;;;POINT (700007 6599986)

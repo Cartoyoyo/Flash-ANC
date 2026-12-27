@@ -9,7 +9,7 @@
 ![Version](https://img.shields.io/badge/version-0.1-blue)
 ![Licence](https://img.shields.io/badge/licence-Etalab%202.0-green)
 ![Statut](https://img.shields.io/badge/statut-proposition%20en%20discussion-orange)
-![Formats](https://img.shields.io/badge/formats-GeoPackage%20%7C%20GML-blue)
+![Formats](https://img.shields.io/badge/formats-GeoPackage%20%7C%20GML%20%7C%20GeoJSON%20%7C%20CSV-blue)
 ![Projection](https://img.shields.io/badge/projection-Lambert%2093-blue)
 ![Types](https://img.shields.io/badge/types-78-green)
 
@@ -27,8 +27,10 @@
 | **[Modèle GeoPackage](https://github.com/Cartoyoyo/Flash-ANC/raw/main/telechargement/flash_anc_modele.gpkg)** | Saisir vos filières dans QGIS |
 | **[Schéma GML](telechargement/flash_anc.xsd)** | Contrôler un fichier d'échange |
 | **[Exemple GML](telechargement/flash_anc_exemple.gml)** | Voir à quoi ressemble un fichier d'échange |
+| **[Exemple GeoJSON](telechargement/flash_anc_exemple.geojson)** | Voir les filières d'exemple sur une carte |
+| **[Exemple CSV](telechargement/flash_anc_exemple_csv)** | Ouvrir les données dans un tableur |
 
-Le modèle se télécharge en un clic. Pour les deux autres, utilisez le bouton de téléchargement de la page. Tous les fichiers sont dans le dossier [`telechargement`](telechargement), avec deux GeoPackage d'exemples.
+Le modèle se télécharge en un clic. Pour les autres, utilisez le bouton de téléchargement de la page. Tous les fichiers sont dans le dossier [`telechargement`](telechargement), avec deux GeoPackage d'exemples.
 
 ## Sommaire
 
@@ -40,13 +42,14 @@ Le modèle se télécharge en un clic. Pour les deux autres, utilisez le bouton 
 6. [Exemples de filières](#exemples-de-filières)
 7. [Le GeoPackage](#le-geopackage)
 8. [Le GML d'échange](#le-gml-déchange)
-9. [La table de correspondance](#la-table-de-correspondance)
-10. [Les fichiers livrés](#les-fichiers-livrés)
-11. [Comment le modèle a été construit](#comment-le-modèle-a-été-construit)
-12. [Limites de la version 0.1](#limites-de-la-version-01)
-13. [Ouvrir le débat](#ouvrir-le-débat)
-14. [Les versions](#les-versions)
-15. [Glossaire](#glossaire)
+9. [Le GeoJSON et le CSV](#le-geojson-et-le-csv)
+10. [La table de correspondance](#la-table-de-correspondance)
+11. [Les fichiers livrés](#les-fichiers-livrés)
+12. [Comment le modèle a été construit](#comment-le-modèle-a-été-construit)
+13. [Limites de la version 0.1](#limites-de-la-version-01)
+14. [Ouvrir le débat](#ouvrir-le-débat)
+15. [Les versions](#les-versions)
+16. [Glossaire](#glossaire)
 
 ---
 
@@ -62,7 +65,7 @@ Flash-ANC met donc trois choses sur la table :
 
 - **une codification** : un code unique pour chaque type d'ouvrage et de conduite ;
 - **un dessin commun** : une icône par ouvrage, un trait par conduite ;
-- **deux fichiers** : un GeoPackage pour travailler dans QGIS, et un GML pour échanger entre logiciels.
+- **deux fichiers principaux** : un GeoPackage pour travailler dans QGIS, et un GML pour échanger entre logiciels. Un GeoJSON et des CSV s'y ajoutent, pour consulter.
 
 **Flash-ANC se place dans la même ligne que StaR-Eau et StaR-Elec** : une description commune, documentée et ouverte, que chacun peut réutiliser. C'est pourquoi il est publié sous [Licence Ouverte Etalab 2.0](LICENSE.md), comme le dépôt de StaR-Eau. Celui de StaR-Elec est aussi sous une licence ouverte (MIT).
 
@@ -771,6 +774,33 @@ Sa structure s'en inspire : un objet par élément, un rattachement au réseau, 
 - **Les conduites.** StaR-Elec relie les ouvrages par les câbles. L'ANC n'en a pas : la canalisation désigne donc directement ses deux ouvrages.
 - **Les coordonnées.** Elles sont en deux dimensions, car un schéma indicatif n'a pas d'altitude.
 
+## Le GeoJSON et le CSV
+
+Deux formats plus simples accompagnent le GML. Ils servent à **consulter** les données, sans logiciel de cartographie.
+
+| | GeoJSON | CSV |
+|---|---|---|
+| **Pour qui** | Une carte sur Internet, un développeur | Un tableur, comme Excel ou LibreOffice |
+| **Fichiers** | Un seul, avec tous les objets | Un par table |
+| **Coordonnées** | WGS 84, longitude puis latitude, au centimètre près | Lambert 93, dans la colonne `wkt` |
+| **Noms des champs** | Ceux du GeoPackage | Ceux du GeoPackage |
+| **Table d'origine** | Dans la propriété `table` | Dans le nom du fichier |
+| **Nombres** | Point décimal | Virgule décimale, colonnes séparées par un point-virgule |
+
+Avec le Python de QGIS :
+
+```
+python-qgis-ltr.bat outils\gpkg_vers_geojson_csv.py mes_filieres.gpkg mes_filieres.geojson
+python-qgis-ltr.bat outils\gpkg_vers_geojson_csv.py mes_filieres.gpkg mes_filieres_csv
+```
+
+La première ligne crée un fichier GeoJSON. La seconde crée un dossier de fichiers CSV. L'outil ne remplace jamais une sortie existante.
+
+**Dans Excel, attention aux codes INSEE.** Un double-clic sur le CSV transforme `03001` en `3001`. Passez par **Données > À partir d'un fichier texte/CSV** et déclarez la colonne `insee_commune` en texte.
+
+> [!NOTE]
+> **Le GML reste le format d'échange.** Lui seul est contrôlé par un schéma et peut être reconverti en GeoPackage. Comme dans le GML, la parcelle n'est jamais transmise, et les coordonnées situent l'installation.
+
 ## La table de correspondance
 
 ### Des tables aux classes
@@ -1000,6 +1030,9 @@ Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit 
 | [`telechargement/flash_anc_exemple.gml`](telechargement/flash_anc_exemple.gml) | Les trois mêmes filières fictives, en GML. |
 | [`outils/gpkg_vers_gml.py`](outils/gpkg_vers_gml.py) | Le convertisseur du GeoPackage vers le GML. |
 | [`outils/gml_vers_gpkg.py`](outils/gml_vers_gpkg.py) | L'outil inverse, du GML vers le GeoPackage. |
+| [`outils/gpkg_vers_geojson_csv.py`](outils/gpkg_vers_geojson_csv.py) | Le convertisseur du GeoPackage vers le GeoJSON et le CSV. |
+| [`telechargement/flash_anc_exemple.geojson`](telechargement/flash_anc_exemple.geojson) | Les trois filières fictives, en GeoJSON. |
+| [`telechargement/flash_anc_exemple_csv/`](telechargement/flash_anc_exemple_csv) | Les trois filières fictives, en CSV : un fichier par table. |
 | [`icones/`](icones) | 67 icônes SVG, rangées par famille et nommées par leur code. |
 | [`icones/catalogue.csv`](icones/catalogue.csv) | La liste des codes : libellé, classe StaR-Elec, taille, points d'entrée et de sortie. |
 | [`icones/contexte/`](icones/contexte) | 23 icônes pour le décor : habitation, puits, arbre… Elles ne font pas partie de l'échange. |
@@ -1074,7 +1107,7 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 **Pour les éditeurs de logiciels**
 
 10. Le schéma XSD est-il assez clair pour écrire un import et un export ?
-11. Un format plus simple, comme le GeoJSON ou le CSV, serait-il utile en plus ?
+11. Le GeoJSON et le CSV sont fournis pour consulter. Faut-il aussi pouvoir les relire, pour importer ?
 
 **Pour tous**
 
@@ -1095,7 +1128,7 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 
 | Version | Date | Contenu |
 |---|---|---|
-| **0.1** | 27/12/2026 | Première proposition : 78 types, 67 icônes, GeoPackage modèle, schéma GML, convertisseurs dans les deux sens |
+| **0.1** | 27/12/2026 | Première proposition : 78 types, 67 icônes, GeoPackage modèle, schéma GML, convertisseurs dans les deux sens, sorties GeoJSON et CSV |
 
 Tant que la version commence par 0, **tout peut changer**, y compris les codes. Chaque version du GML a sa propre adresse (`…/gml/0.1`) : un logiciel sait donc toujours quelle version il lit.
 
@@ -1112,6 +1145,9 @@ Tant que la version commence par 0, **tout peut changer**, y compris les codes. 
 | **EH** | Équivalent-habitant, l'unité de capacité d'une installation |
 | **GeoPackage** | Fichier de données géographiques, lisible par QGIS (`.gpkg`) |
 | **GML** | Format d'échange géographique, écrit en XML |
+| **GeoJSON** | Format géographique simple, courant sur Internet |
+| **CSV** | Tableau en texte, lisible par un tableur |
+| **WKT** | Façon d'écrire une géométrie en texte, par exemple `POINT (700000 6600000)` |
 | **XSD** | Schéma qui décrit ce qu'un fichier XML doit contenir |
 | **GUID** | Identifiant unique, créé par l'ordinateur |
 | **Récolement** | Plan relevé après les travaux, avec des positions mesurées |
@@ -1141,7 +1177,5 @@ La licence couvre tout le dépôt : le modèle, les codes, les icônes, les exem
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ylaloux-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ylaloux/)
 [![GitHub](https://img.shields.io/badge/GitHub-Cartoyoyo-black?logo=github)](https://github.com/Cartoyoyo)
-
-*Concept et idée originale par Yoan Laloux, développé avec l'assistance d'outils d'IA générative.*
 
 </div>
