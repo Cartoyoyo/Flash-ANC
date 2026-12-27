@@ -1,2 +1,2 @@
-﻿id;id_filiere;type;constat;etat_service;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
-1144eff1-d7b7-53a2-ac6c-2cfcb3b53d5c;16a730de-de1c-51da-ac16-0e3f00f49d18;secondaire;vu;en_service;;;;;;POINT (700006 6600005)
+﻿id;id_filiere;type;constat;etat_service;organisme;date_dessin;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
+1144eff1-d7b7-53a2-ac6c-2cfcb3b53d5c;16a730de-de1c-51da-ac16-0e3f00f49d18;secondaire;vu;en_service;SPANC fictif;2026-03-10;;;;;;POINT (700006 6600005)

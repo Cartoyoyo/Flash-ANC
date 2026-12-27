@@ -50,7 +50,8 @@ FILIERE = [("id", T, 1, "Identifiant unique (GUID)"), ("numero", T, 0, "Numéro 
  ("insee_commune", T, 1, "Code INSEE de la commune, sur 5 caractères"), ("idu", T, 0, "Parcelle, facultative (identifiant cadastral de 14 caractères)"),
  ("capacite_eh", N, 0, "Capacité de la filière, en équivalents-habitants"), ("commentaire", T, 0, "Texte libre, sans nom ni adresse")]
 COMMUN = [("id", T, 1, "Identifiant unique (GUID)"), ("id_filiere", T, 1, "Filière de rattachement"), ("type", T, 1, "Code du type (liste de la table)"),
- ("constat", T, 0, "Vu ou supposé"), ("etat_service", T, 0, "Projeté, en service ou hors service")]
+ ("constat", T, 0, "Vu ou supposé"), ("etat_service", T, 0, "Projeté, en service ou hors service"),
+ ("organisme", T, 0, "Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien"), ("date_dessin", T, 0, "Date de ce dernier dessin, écrite AAAA-MM-JJ")]
 FIN = [("precision_xy", T, 0, "Classe de précision, pour un récolement seulement"), ("precision_z", T, 0, "Classe de précision en altitude, pour un récolement seulement"),
  ("commentaire", T, 0, "Texte libre, sans nom ni adresse")]
 DESSIN = [("rotation", R, 0, "Rotation de l'icône, en degrés, sens horaire"), ("taille_m", R, 0, "Côté de l'icône, en mètres ; vide = taille du catalogue")]
@@ -171,10 +172,12 @@ def exemple():
     pt = lambda x, y: "POINT (%s %s)" % (X0 + x, Y0 + y)
     pos = {}
     etat = lambda fi: dict(etat_service="projete") if fi == "EX-3" else dict(constat="vu", etat_service="en_service")   # EX-3 : projet d'un bureau d'études, rien à constater
-    def fil(n, x, y, eh, com): out.append(("anc_filiere", pt(x, y), dict(id=gid(n), numero=n, nature_plan="schema_indicatif", dessine_par={"EX-1": "spanc", "EX-2": "prestataire", "EX-3": "bureau_etudes"}[n], organisme={"EX-1": "SPANC fictif", "EX-2": "Entreprise fictive", "EX-3": "Bureau d'études fictif"}[n], date_dessin={"EX-1": "2026-03-10", "EX-2": "2026-04-21", "EX-3": "2026-05-05"}[n], insee_commune="00000", capacite_eh=eh, commentaire=com)))
-    def ouv(fi, n, table, ty, x, y, **k): pos[n] = (x, y); out.append((table, pt(x, y), dict(id=gid(n), id_filiere=gid(fi), type=ty, **etat(fi), **k)))
+    ORG = {"EX-1": "SPANC fictif", "EX-2": "Entreprise fictive", "EX-3": "Bureau d'études fictif"}; JOUR = {"EX-1": "2026-03-10", "EX-2": "2026-04-21", "EX-3": "2026-05-05"}
+    signe = lambda fi, n="": dict(organisme=ORG["EX-2"], date_dessin="2026-06-02") if n == "1f" else dict(organisme=ORG[fi], date_dessin=JOUR[fi])   # EX-1 : regard ajouté plus tard par une entreprise
+    def fil(n, x, y, eh, com): out.append(("anc_filiere", pt(x, y), dict(id=gid(n), numero=n, nature_plan="schema_indicatif", dessine_par={"EX-1": "spanc", "EX-2": "prestataire", "EX-3": "bureau_etudes"}[n], **signe(n), insee_commune="00000", capacite_eh=eh, commentaire=com)))
+    def ouv(fi, n, table, ty, x, y, **k): pos[n] = (x, y); out.append((table, pt(x, y), dict(id=gid(n), id_filiere=gid(fi), type=ty, **etat(fi), **signe(fi, n), **k)))
     def con(fi, a, b, ty="eaux_usees", res="assaeu"):
-        (x1, y1), (x2, y2) = pos[a], pos[b]; v = dict(id=gid(a + ">" + b), id_filiere=gid(fi), type=ty, **etat(fi), sens="trace", id_debut=gid(a), id_fin=gid(b))
+        (x1, y1), (x2, y2) = pos[a], pos[b]; v = dict(id=gid(a + ">" + b), id_filiere=gid(fi), type=ty, **etat(fi), **signe(fi), sens="trace", id_debut=gid(a), id_fin=gid(b))
         if res: v["type_reseau"] = res
         out.append(("anc_canalisation", "LINESTRING (%s %s, %s %s)" % (X0 + x1, Y0 + y1, X0 + x2, Y0 + y2), v))
     rg, pr, tr, ev, ve = "anc_regard", "anc_pretraitement", "anc_traitement", "anc_evacuation", "anc_ventilation"

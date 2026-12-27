@@ -9,7 +9,7 @@ from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
 VERSION = "0.3"
-LISIBLES = ("0.2", "0.1")   # versions plus anciennes que l'on sait encore lire : la 0.2 ajoute anc_environnement, la 0.3 ajoute organisme et date_dessin
+LISIBLES = ("0.2", "0.1")   # versions plus anciennes que l'on sait encore lire : la 0.2 ajoute anc_environnement, la 0.3 ajoute organisme et date_dessin, sur la filière et sur chaque objet
 NS = "https://github.com/Cartoyoyo/Flash-ANC/gml/" + VERSION
 XSD = "flash_anc.xsd"
 # table du GeoPackage -> (classe GML, classe StaR-Elec dont elle s'inspire)

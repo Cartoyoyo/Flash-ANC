@@ -95,6 +95,8 @@
  <element name="ouvragedebut" type="gml:ReferenceType" minOccurs="0"><annotation><documentation>Ouvrage de départ</documentation></annotation></element>
  <element name="ouvragefin" type="gml:ReferenceType" minOccurs="0"><annotation><documentation>Ouvrage d'arrivée</documentation></annotation></element>
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
+ <element name="Organisme" type="string" minOccurs="0"><annotation><documentation>Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien</documentation></annotation></element>
+ <element name="DateDessin" type="date" minOccurs="0"><annotation><documentation>Date de ce dernier dessin, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="Type" type="anc:CanalisationTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
@@ -132,6 +134,8 @@
 <complexType name="RegardType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>
  <element name="filiere" type="gml:ReferenceType"><annotation><documentation>Filière de rattachement</documentation></annotation></element>
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
+ <element name="Organisme" type="string" minOccurs="0"><annotation><documentation>Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien</documentation></annotation></element>
+ <element name="DateDessin" type="date" minOccurs="0"><annotation><documentation>Date de ce dernier dessin, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="Type" type="anc:RegardTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
@@ -159,6 +163,8 @@
 <complexType name="EvacuationType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>
  <element name="filiere" type="gml:ReferenceType"><annotation><documentation>Filière de rattachement</documentation></annotation></element>
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
+ <element name="Organisme" type="string" minOccurs="0"><annotation><documentation>Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien</documentation></annotation></element>
+ <element name="DateDessin" type="date" minOccurs="0"><annotation><documentation>Date de ce dernier dessin, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="Type" type="anc:EvacuationTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
@@ -181,6 +187,8 @@
 <complexType name="VentilationType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>
  <element name="filiere" type="gml:ReferenceType"><annotation><documentation>Filière de rattachement</documentation></annotation></element>
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
+ <element name="Organisme" type="string" minOccurs="0"><annotation><documentation>Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien</documentation></annotation></element>
+ <element name="DateDessin" type="date" minOccurs="0"><annotation><documentation>Date de ce dernier dessin, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="Type" type="anc:VentilationTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
@@ -212,6 +220,8 @@
 <complexType name="PretraitementType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>
  <element name="filiere" type="gml:ReferenceType"><annotation><documentation>Filière de rattachement</documentation></annotation></element>
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
+ <element name="Organisme" type="string" minOccurs="0"><annotation><documentation>Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien</documentation></annotation></element>
+ <element name="DateDessin" type="date" minOccurs="0"><annotation><documentation>Date de ce dernier dessin, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="Type" type="anc:PretraitementTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
@@ -251,6 +261,8 @@
 <complexType name="TraitementType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>
  <element name="filiere" type="gml:ReferenceType"><annotation><documentation>Filière de rattachement</documentation></annotation></element>
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
+ <element name="Organisme" type="string" minOccurs="0"><annotation><documentation>Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien</documentation></annotation></element>
+ <element name="DateDessin" type="date" minOccurs="0"><annotation><documentation>Date de ce dernier dessin, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="Type" type="anc:TraitementTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
@@ -278,6 +290,8 @@
 <complexType name="DispositifAgreeType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>
  <element name="filiere" type="gml:ReferenceType"><annotation><documentation>Filière de rattachement</documentation></annotation></element>
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
+ <element name="Organisme" type="string" minOccurs="0"><annotation><documentation>Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien</documentation></annotation></element>
+ <element name="DateDessin" type="date" minOccurs="0"><annotation><documentation>Date de ce dernier dessin, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="CapaciteEH" type="integer" minOccurs="0"><annotation><documentation>Capacité, en équivalents-habitants</documentation></annotation></element>
  <element name="Type" type="anc:DispositifAgreeTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
@@ -322,6 +336,8 @@
 <complexType name="EnvironnementType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>
  <element name="filiere" type="gml:ReferenceType"><annotation><documentation>Filière de rattachement</documentation></annotation></element>
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
+ <element name="Organisme" type="string" minOccurs="0"><annotation><documentation>Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien</documentation></annotation></element>
+ <element name="DateDessin" type="date" minOccurs="0"><annotation><documentation>Date de ce dernier dessin, écrite AAAA-MM-JJ</documentation></annotation></element>
  <element name="Type" type="anc:EnvironnementTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>

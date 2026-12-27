@@ -1,3 +1,3 @@
-﻿id;id_filiere;type;constat;etat_service;eau_consommation;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
-88d10c95-6a29-58d9-b189-1919dd6c1d7e;16a730de-de1c-51da-ac16-0e3f00f49d18;puits;vu;en_service;non;;;;;;POINT (700031 6600006)
-60f25cf7-79aa-5d43-bdca-589fb0b15f32;16a730de-de1c-51da-ac16-0e3f00f49d18;arbre;vu;en_service;;;;;;;POINT (700013 6600006)
+﻿id;id_filiere;type;constat;etat_service;organisme;date_dessin;eau_consommation;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
+88d10c95-6a29-58d9-b189-1919dd6c1d7e;16a730de-de1c-51da-ac16-0e3f00f49d18;puits;vu;en_service;SPANC fictif;2026-03-10;non;;;;;;POINT (700031 6600006)
+60f25cf7-79aa-5d43-bdca-589fb0b15f32;16a730de-de1c-51da-ac16-0e3f00f49d18;arbre;vu;en_service;SPANC fictif;2026-03-10;;;;;;;POINT (700013 6600006)

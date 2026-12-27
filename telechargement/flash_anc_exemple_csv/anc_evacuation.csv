@@ -1,3 +1,3 @@
-﻿id;id_filiere;type;constat;etat_service;milieu;surface_m2;nb_tranchees;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
-745cae40-e6a0-572e-b095-1498f6d687fa;16a730de-de1c-51da-ac16-0e3f00f49d18;rejet;vu;en_service;fosse;;;;;;;;POINT (700030 6600000)
-76341066-c5f1-5066-b10b-144df6774be5;303a5c7b-e9ff-5c97-b1a7-744edfb862eb;zone_infiltration;vu;en_service;sol;20,0;;;5,0;;;;POINT (700022 6599986)
+﻿id;id_filiere;type;constat;etat_service;organisme;date_dessin;milieu;surface_m2;nb_tranchees;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
+745cae40-e6a0-572e-b095-1498f6d687fa;16a730de-de1c-51da-ac16-0e3f00f49d18;rejet;vu;en_service;SPANC fictif;2026-03-10;fosse;;;;;;;;POINT (700030 6600000)
+76341066-c5f1-5066-b10b-144df6774be5;303a5c7b-e9ff-5c97-b1a7-744edfb862eb;zone_infiltration;vu;en_service;Entreprise fictive;2026-04-21;sol;20,0;;;5,0;;;;POINT (700022 6599986)

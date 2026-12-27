@@ -50,6 +50,8 @@
 <gml:featureMember>
  <anc:Regard gml:id="id726fd709-d13d-5d41-81d9-86cbc4a607ac">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>visite</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -60,6 +62,8 @@
 <gml:featureMember>
  <anc:Regard gml:id="id110928ed-57ac-5352-9ca5-cf3da64ea7ec">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>repartition</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -70,6 +74,8 @@
 <gml:featureMember>
  <anc:Regard gml:id="idb79fa66c-e3ba-5b6f-bbfd-dbcda9929f4a">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Organisme>Entreprise fictive</anc:Organisme>
+  <anc:DateDessin>2026-06-02</anc:DateDessin>
   <anc:Type>collecte</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -80,6 +86,8 @@
 <gml:featureMember>
  <anc:Regard gml:id="id24d6831c-6a08-5a9b-bcf3-0305e3b4ef58">
   <anc:filiere xlink:href="#id303a5c7b-e9ff-5c97-b1a7-744edfb862eb"/>
+  <anc:Organisme>Entreprise fictive</anc:Organisme>
+  <anc:DateDessin>2026-04-21</anc:DateDessin>
   <anc:Type>visite</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -90,6 +98,8 @@
 <gml:featureMember>
  <anc:Regard gml:id="id4c2f51a0-149e-5bd3-8e1f-936f31d87a85">
   <anc:filiere xlink:href="#id303a5c7b-e9ff-5c97-b1a7-744edfb862eb"/>
+  <anc:Organisme>Entreprise fictive</anc:Organisme>
+  <anc:DateDessin>2026-04-21</anc:DateDessin>
   <anc:Type>prelevement</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -100,6 +110,8 @@
 <gml:featureMember>
  <anc:Regard gml:id="idea4faf24-400d-5b52-80ac-90a3962ce1d7">
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
+  <anc:Organisme>Bureau d'études fictif</anc:Organisme>
+  <anc:DateDessin>2026-05-05</anc:DateDessin>
   <anc:Type>visite</anc:Type>
   <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
@@ -109,6 +121,8 @@
 <gml:featureMember>
  <anc:Regard gml:id="id801ea6b5-26f5-50f5-bcac-3adf4f7f3853">
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
+  <anc:Organisme>Bureau d'études fictif</anc:Organisme>
+  <anc:DateDessin>2026-05-05</anc:DateDessin>
   <anc:Type>repartition</anc:Type>
   <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
@@ -118,6 +132,8 @@
 <gml:featureMember>
  <anc:Pretraitement gml:id="id7078ea2a-dcd0-5904-98cc-e78ac572bd26">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>bac_a_graisse</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -129,6 +145,8 @@
 <gml:featureMember>
  <anc:Pretraitement gml:id="id2326b5ff-2306-5f32-8593-30859cac7d54">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>fosse_toutes_eaux</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -141,6 +159,8 @@
 <gml:featureMember>
  <anc:Pretraitement gml:id="id403548aa-c05b-5df0-9e2d-a2bae327b19e">
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
+  <anc:Organisme>Bureau d'études fictif</anc:Organisme>
+  <anc:DateDessin>2026-05-05</anc:DateDessin>
   <anc:Type>fosse_toutes_eaux_prefiltre</anc:Type>
   <anc:Statut>projete</anc:Statut>
   <anc:Materiau>beton</anc:Materiau>
@@ -153,6 +173,8 @@
  <anc:Traitement gml:id="idd97722d2-13d8-506f-9c3c-1a28c905535e">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
   <anc:geometriesupplementaire xlink:href="#idacbc987c-5600-5df4-b62c-b7927e994c06"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>filtre_sable_vertical_draine</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -168,6 +190,8 @@
  <anc:Traitement gml:id="id4390658a-2d6d-517d-9751-ba58c563108e">
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
   <anc:geometriesupplementaire xlink:href="#id43dd26f4-ddfd-59c9-a438-be3146a3963e"/>
+  <anc:Organisme>Bureau d'études fictif</anc:Organisme>
+  <anc:DateDessin>2026-05-05</anc:DateDessin>
   <anc:Type>tranchees_epandage</anc:Type>
   <anc:Statut>projete</anc:Statut>
   <anc:AnneePose>2008</anc:AnneePose>
@@ -180,6 +204,8 @@
 <gml:featureMember>
  <anc:DispositifAgree gml:id="id64cd491e-901d-54dc-8f7e-f91bc8fc68a0">
   <anc:filiere xlink:href="#id303a5c7b-e9ff-5c97-b1a7-744edfb862eb"/>
+  <anc:Organisme>Entreprise fictive</anc:Organisme>
+  <anc:DateDessin>2026-04-21</anc:DateDessin>
   <anc:CapaciteEH>5</anc:CapaciteEH>
   <anc:Type>microstation</anc:Type>
   <anc:Constat>vu</anc:Constat>
@@ -194,6 +220,8 @@
 <gml:featureMember>
  <anc:Evacuation gml:id="id745cae40-e6a0-572e-b095-1498f6d687fa">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>rejet</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -204,6 +232,8 @@
 <gml:featureMember>
  <anc:Evacuation gml:id="id76341066-c5f1-5066-b10b-144df6774be5">
   <anc:filiere xlink:href="#id303a5c7b-e9ff-5c97-b1a7-744edfb862eb"/>
+  <anc:Organisme>Entreprise fictive</anc:Organisme>
+  <anc:DateDessin>2026-04-21</anc:DateDessin>
   <anc:Type>zone_infiltration</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -216,6 +246,8 @@
 <gml:featureMember>
  <anc:Ventilation gml:id="id1144eff1-d7b7-53a2-ac6c-2cfcb3b53d5c">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>secondaire</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -225,6 +257,8 @@
 <gml:featureMember>
  <anc:Environnement gml:id="id88d10c95-6a29-58d9-b189-1919dd6c1d7e">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>puits</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -235,6 +269,8 @@
 <gml:featureMember>
  <anc:Environnement gml:id="id60f25cf7-79aa-5d43-bdca-589fb0b15f32">
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>arbre</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -246,6 +282,8 @@
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
   <anc:ouvragedebut xlink:href="#id7078ea2a-dcd0-5904-98cc-e78ac572bd26"/>
   <anc:ouvragefin xlink:href="#id726fd709-d13d-5d41-81d9-86cbc4a607ac"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -259,6 +297,8 @@
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
   <anc:ouvragedebut xlink:href="#id726fd709-d13d-5d41-81d9-86cbc4a607ac"/>
   <anc:ouvragefin xlink:href="#id2326b5ff-2306-5f32-8593-30859cac7d54"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -272,6 +312,8 @@
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
   <anc:ouvragedebut xlink:href="#id2326b5ff-2306-5f32-8593-30859cac7d54"/>
   <anc:ouvragefin xlink:href="#id110928ed-57ac-5352-9ca5-cf3da64ea7ec"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -285,6 +327,8 @@
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
   <anc:ouvragedebut xlink:href="#id110928ed-57ac-5352-9ca5-cf3da64ea7ec"/>
   <anc:ouvragefin xlink:href="#idd97722d2-13d8-506f-9c3c-1a28c905535e"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -298,6 +342,8 @@
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
   <anc:ouvragedebut xlink:href="#idd97722d2-13d8-506f-9c3c-1a28c905535e"/>
   <anc:ouvragefin xlink:href="#idb79fa66c-e3ba-5b6f-bbfd-dbcda9929f4a"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -311,6 +357,8 @@
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
   <anc:ouvragedebut xlink:href="#idb79fa66c-e3ba-5b6f-bbfd-dbcda9929f4a"/>
   <anc:ouvragefin xlink:href="#id745cae40-e6a0-572e-b095-1498f6d687fa"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -324,6 +372,8 @@
   <anc:filiere xlink:href="#id16a730de-de1c-51da-ac16-0e3f00f49d18"/>
   <anc:ouvragedebut xlink:href="#id2326b5ff-2306-5f32-8593-30859cac7d54"/>
   <anc:ouvragefin xlink:href="#id1144eff1-d7b7-53a2-ac6c-2cfcb3b53d5c"/>
+  <anc:Organisme>SPANC fictif</anc:Organisme>
+  <anc:DateDessin>2026-03-10</anc:DateDessin>
   <anc:Type>ventilation</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -336,6 +386,8 @@
   <anc:filiere xlink:href="#id303a5c7b-e9ff-5c97-b1a7-744edfb862eb"/>
   <anc:ouvragedebut xlink:href="#id24d6831c-6a08-5a9b-bcf3-0305e3b4ef58"/>
   <anc:ouvragefin xlink:href="#id64cd491e-901d-54dc-8f7e-f91bc8fc68a0"/>
+  <anc:Organisme>Entreprise fictive</anc:Organisme>
+  <anc:DateDessin>2026-04-21</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -349,6 +401,8 @@
   <anc:filiere xlink:href="#id303a5c7b-e9ff-5c97-b1a7-744edfb862eb"/>
   <anc:ouvragedebut xlink:href="#id64cd491e-901d-54dc-8f7e-f91bc8fc68a0"/>
   <anc:ouvragefin xlink:href="#id4c2f51a0-149e-5bd3-8e1f-936f31d87a85"/>
+  <anc:Organisme>Entreprise fictive</anc:Organisme>
+  <anc:DateDessin>2026-04-21</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -362,6 +416,8 @@
   <anc:filiere xlink:href="#id303a5c7b-e9ff-5c97-b1a7-744edfb862eb"/>
   <anc:ouvragedebut xlink:href="#id4c2f51a0-149e-5bd3-8e1f-936f31d87a85"/>
   <anc:ouvragefin xlink:href="#id76341066-c5f1-5066-b10b-144df6774be5"/>
+  <anc:Organisme>Entreprise fictive</anc:Organisme>
+  <anc:DateDessin>2026-04-21</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
@@ -375,6 +431,8 @@
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
   <anc:ouvragedebut xlink:href="#idea4faf24-400d-5b52-80ac-90a3962ce1d7"/>
   <anc:ouvragefin xlink:href="#id403548aa-c05b-5df0-9e2d-a2bae327b19e"/>
+  <anc:Organisme>Bureau d'études fictif</anc:Organisme>
+  <anc:DateDessin>2026-05-05</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
@@ -387,6 +445,8 @@
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
   <anc:ouvragedebut xlink:href="#id403548aa-c05b-5df0-9e2d-a2bae327b19e"/>
   <anc:ouvragefin xlink:href="#id801ea6b5-26f5-50f5-bcac-3adf4f7f3853"/>
+  <anc:Organisme>Bureau d'études fictif</anc:Organisme>
+  <anc:DateDessin>2026-05-05</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
@@ -399,6 +459,8 @@
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
   <anc:ouvragedebut xlink:href="#id801ea6b5-26f5-50f5-bcac-3adf4f7f3853"/>
   <anc:ouvragefin xlink:href="#id4390658a-2d6d-517d-9751-ba58c563108e"/>
+  <anc:Organisme>Bureau d'études fictif</anc:Organisme>
+  <anc:DateDessin>2026-05-05</anc:DateDessin>
   <anc:Type>eaux_usees</anc:Type>
   <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
