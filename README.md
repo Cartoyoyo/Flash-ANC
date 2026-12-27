@@ -104,6 +104,8 @@ Ces échanges sont **visés**, pas encore en service : aucun logiciel métier ne
 |---|---|
 | **Garder les identifiants reçus** | Le destinataire retrouve ses objets, même déplacés ou corrigés. |
 | **Donner un nouvel identifiant à chaque nouvel ouvrage** | Deux ouvrages ne se confondent jamais. |
+| **Indiquer qui a dessiné le schéma** | Le destinataire sait s'il vient d'un bureau d'études, d'un prestataire ou d'un SPANC. |
+| **Noter `projete` pour une filière à l'étude** | Personne ne la prend pour une installation construite. |
 | **Noter `vu` ou `suppose`** | Le destinataire sait ce qui a été constaté sur place. |
 | **Indiquer le producteur du fichier** | On sait à qui poser une question. |
 | **Relire les commentaires avant l'envoi** | Ils partent tels quels et ne doivent contenir aucune donnée personnelle. |
@@ -383,6 +385,8 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | **Identifiants** | Chaque objet a un `id` unique, de type GUID. Il ne change jamais, même si l'objet est déplacé. |
 | **Rattachement** | Chaque ouvrage et chaque conduite porte l'`id` de sa filière dans `id_filiere`. |
 | **Champs obligatoires** | `id`, `id_filiere`, `type`, `nature_plan`, `insee_commune`, et `id_ouvrage` pour un contour. Si l'un d'eux est vide, QGIS affiche une erreur et n'enregistre pas l'objet. Tous les autres champs peuvent rester vides. |
+| **Qui a dessiné** | Choisir le métier dans `dessine_par`, sur la filière. Ne pas écrire de nom de personne. |
+| **Filière à l'étude** | Mettre `etat_service` = `projete` sur chaque ouvrage et chaque conduite, et laisser `constat` vide : il n'y a encore rien à voir. |
 | **Valeur inconnue** | Laisser le champ vide. Ne pas écrire 0 ni « inconnu », sauf si la liste le prévoit. |
 | **Précision** | Pour un `schema_indicatif`, laisser `precision_xy` et `precision_z` vides. Elles servent aux plans de récolement. |
 | **Sens de l'eau** | Dessiner la conduite de l'amont vers l'aval, puis choisir `sens` = `trace`. `id_debut` est l'ouvrage amont, `id_fin` l'ouvrage aval. |
@@ -405,13 +409,14 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 
 <!-- AUTO:CHAMPS -->
 <details>
-<summary><b><code>anc_filiere</code></b> · point · 7 champs</summary>
+<summary><b><code>anc_filiere</code></b> · point · 8 champs</summary>
 
 | Champ | Type | Obligatoire | Liste de valeurs | Contenu |
 |---|---|:---:|---|---|
 | `id` | texte | oui |  | Identifiant unique (GUID) |
 | `numero` | texte |  |  | Numéro interne du service |
 | `nature_plan` | texte | oui | `nature_plan` | Schéma indicatif ou récolement |
+| `dessine_par` | texte |  | `dessine_par` | Qui a dessiné le schéma : le métier, jamais un nom de personne |
 | `insee_commune` | texte | oui |  | Code INSEE de la commune, sur 5 caractères |
 | `idu` | texte |  |  | Parcelle, facultative (identifiant cadastral de 14 caractères) |
 | `capacite_eh` | entier |  |  | Capacité de la filière, en équivalents-habitants |
@@ -429,7 +434,7 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `id_filiere` | texte | oui |  | Filière de rattachement |
 | `type` | texte | oui | les types de la famille « Conduites » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | En service ou hors service |
+| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
 | `type_reseau` | texte |  | `type_reseau` | Eaux usées, pluviales ou mixte |
 | `sens` | texte |  | `sens` | Sens de l'eau |
 | `id_debut` | texte |  |  | Ouvrage de départ |
@@ -455,7 +460,7 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `id_filiere` | texte | oui |  | Filière de rattachement |
 | `type` | texte | oui | les types de la famille « Regards et relevage » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | En service ou hors service |
+| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
 | `type_reseau` | texte |  | `type_reseau` | Eaux usées, pluviales ou mixte |
 | `volume_m3` | décimal |  |  | Volume, pour le relevage |
 | `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
@@ -476,7 +481,7 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `id_filiere` | texte | oui |  | Filière de rattachement |
 | `type` | texte | oui | les types de la famille « Évacuation » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | En service ou hors service |
+| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
 | `milieu` | texte |  | `milieu` | Milieu qui reçoit l'eau |
 | `surface_m2` | décimal |  |  | Surface |
 | `nb_tranchees` | entier |  |  | Nombre de tranchées |
@@ -498,7 +503,7 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `id_filiere` | texte | oui |  | Filière de rattachement |
 | `type` | texte | oui | les types de la famille « Ventilation » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | En service ou hors service |
+| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
 | `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
 | `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
 | `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
@@ -517,7 +522,7 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `id_filiere` | texte | oui |  | Filière de rattachement |
 | `type` | texte | oui | les types de la famille « Prétraitement » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | En service ou hors service |
+| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
 | `volume_m3` | décimal |  |  | Volume, en m³ |
 | `materiau` | texte |  | `materiau` | Matériau |
 | `annee_pose` | entier |  |  | Année de pose |
@@ -539,7 +544,7 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `id_filiere` | texte | oui |  | Filière de rattachement |
 | `type` | texte | oui | les types de la famille « Traitement » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | En service ou hors service |
+| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
 | `surface_m2` | décimal |  |  | Surface |
 | `longueur_m` | décimal |  |  | Longueur |
 | `largeur_m` | décimal |  |  | Largeur |
@@ -565,7 +570,7 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `id_filiere` | texte | oui |  | Filière de rattachement |
 | `type` | texte | oui | les types de la famille « Dispositifs agréés » | Code du type (liste de la table) |
 | `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | En service ou hors service |
+| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
 | `fabricant` | texte |  |  | Fabricant |
 | `modele` | texte |  |  | Modèle |
 | `num_agrement` | texte |  |  | Numéro d'agrément |
@@ -601,8 +606,9 @@ Les listes des types sont dans [Les codes et les icônes](#les-codes-et-les-icô
 | Liste | Valeurs |
 |---|---|
 | `nature_plan` | `schema_indicatif` (Schéma indicatif), `recolement` (Plan de récolement) |
+| `dessine_par` | `bureau_etudes` (Bureau d'études), `prestataire` (Prestataire), `spanc` (SPANC), `autre` (Autre) |
 | `constat` | `vu` (Vu sur place), `suppose` (Supposé) |
-| `etat_service` | `en_service` (En service), `abandon` (Hors service) |
+| `etat_service` | `projete` (Projeté), `en_service` (En service), `abandon` (Hors service) |
 | `type_reseau` | `assaeu` (Eaux usées), `assaep` (Eaux pluviales), `assaru` (Mixte) |
 | `materiau` | `beton` (Béton), `pe` (Polyéthylène), `prv` (Polyester (PRV)), `mac` (Maçonné), `inc` (Inconnu) |
 | `mode_circulation` | `gravitaire` (Gravitaire), `refoulement` (Refoulement) |
@@ -626,7 +632,7 @@ Le GML est le **fichier d'échange**. Il passe d'un logiciel à l'autre. Un sch�
 
 | Transmis | Jamais transmis |
 |---|---|
-| Les filières et leur commune | La parcelle |
+| Les filières, leur commune et le métier de celui qui a dessiné | La parcelle |
 | Les ouvrages, leur type et leurs caractéristiques | Les noms, adresses et téléphones |
 | Les conduites et leurs liens | Les rapports de contrôle, avis, conformités et dates de visite |
 | Les contours, s'ils existent | Les photos et les documents |
@@ -661,6 +667,7 @@ Un fichier GML contient un bloc de métadonnées, puis un bloc par objet. Voici 
     <anc:Filiere gml:id="id-filiere">
       <anc:Numero>EX-1</anc:Numero>
       <anc:NaturePlan>schema_indicatif</anc:NaturePlan>
+      <anc:DessinePar>spanc</anc:DessinePar>
       <anc:CodeInsee>00000</anc:CodeInsee>
       <anc:CapaciteEH>5</anc:CapaciteEH>
       <anc:Geometrie>
@@ -796,6 +803,7 @@ Les lignes suivent l'ordre du GML. La dernière colonne donne le nom de l'attrib
 | `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
 | `numero` | `Numero` | texte |  | `Nom` |
 | `nature_plan` | `NaturePlan` | code de la liste `nature_plan` | oui | — |
+| `dessine_par` | `DessinePar` | code de la liste `dessine_par` |  | — |
 | `insee_commune` | `CodeInsee` | texte | oui | — |
 | `capacite_eh` | `CapaciteEH` | nombre entier |  | — |
 | `commentaire` | `Commentaire` | texte |  | — |
@@ -1035,7 +1043,6 @@ StaR-Eau connaît les canalisations et les regards, mais pas la fosse toutes eau
 ## Limites de la version 0.1
 
 - **Compatible ne veut pas dire conforme.** Flash-ANC s'inspire de StaR-Eau et de StaR-Elec. Un fichier Flash-ANC n'est conforme ni à l'un ni à l'autre, même en GML.
-- **Le projet d'un bureau d'études ne se distingue pas encore.** `etat_service` connaît « en service » et « hors service », mais pas « projeté ». C'est un manque important pour ces échanges.
 - **Pas de suivi des changements.** Un fichier donne un état complet. Il ne dit pas quels ouvrages ont été ajoutés, modifiés ou supprimés.
 - **Pas de données d'étude.** La perméabilité du sol, le dimensionnement et la nappe n'ont pas de champ.
 - **Pas encore d'échange direct avec un logiciel métier**, Septik compris. Les outils livrés convertissent le GeoPackage en GML, et inversement.
@@ -1050,7 +1057,7 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 
 **Pour les bureaux d'études**
 
-1. Faut-il un état « projeté », pour distinguer la filière étudiée de celle en place ?
+1. L'état « projeté » suffit-il, ou faut-il suivre toutes les étapes : étude, travaux, mise en service ?
 2. Quelles données de l'étude doivent voyager avec le schéma, et lesquelles doivent rester dans le rapport ?
 3. Le GeoPackage convient-il, ou faut-il aussi un export DXF ou DWG ?
 
@@ -1132,7 +1139,7 @@ La licence couvre tout le dépôt : le modèle, les codes, les icônes, les exem
 
 <div align="center">
 
-**Yoan Laloux** · Technicien SIG
+**Yoan Laloux**
 
 [![LinkedIn](https://img.shields.io/badge/LinkedIn-ylaloux-0A66C2?logo=linkedin&logoColor=white)](https://www.linkedin.com/in/ylaloux/)
 [![GitHub](https://img.shields.io/badge/GitHub-Cartoyoyo-black?logo=github)](https://github.com/Cartoyoyo)

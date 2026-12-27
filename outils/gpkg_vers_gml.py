@@ -16,7 +16,7 @@ CLASSES = {"anc_filiere": ("Filiere", "ReseauUtilite"), "anc_regard": ("Regard",
  "anc_dispositif_agree": ("DispositifAgree", "Conteneur et Materiel"), "anc_evacuation": ("Evacuation", "Conteneur ou NoeudReseau"), "anc_ventilation": ("Ventilation", "NoeudReseau"),
  "anc_canalisation": ("Canalisation", "Cheminement"), "anc_contour": ("GeometrieSupplementaire", "GeometrieSupplementaire")}
 # champ -> (élément GML, unité ou None)
-ELEMENTS = {"numero": ("Numero", None), "nature_plan": ("NaturePlan", None), "insee_commune": ("CodeInsee", None), "capacite_eh": ("CapaciteEH", None), "type": ("Type", None),
+ELEMENTS = {"numero": ("Numero", None), "nature_plan": ("NaturePlan", None), "dessine_par": ("DessinePar", None), "insee_commune": ("CodeInsee", None), "capacite_eh": ("CapaciteEH", None), "type": ("Type", None),
  "constat": ("Constat", None), "etat_service": ("Statut", None), "type_reseau": ("TypeReseau", None), "sens": ("Sens", None), "materiau": ("Materiau", None), "diametre_mm": ("Diametre", "mm"),
  "mode_circulation": ("ModeCirculation", None), "fil_eau_amont": ("FilEauAmont", "m"), "fil_eau_aval": ("FilEauAval", "m"), "volume_m3": ("Volume", "m3"), "annee_pose": ("AnneePose", None),
  "surface_m2": ("Superficie", "m2"), "longueur_m": ("Longueur", "m"), "largeur_m": ("Largeur", "m"), "nb_tranchees": ("NombreTranchees", None), "tranchee_long_m": ("LongueurTranchee", "m"),

@@ -12,6 +12,7 @@
  <anc:Filiere gml:id="id16a730de-de1c-51da-ac16-0e3f00f49d18">
   <anc:Numero>EX-1</anc:Numero>
   <anc:NaturePlan>schema_indicatif</anc:NaturePlan>
+  <anc:DessinePar>spanc</anc:DessinePar>
   <anc:CodeInsee>00000</anc:CodeInsee>
   <anc:CapaciteEH>5</anc:CapaciteEH>
   <anc:Commentaire>Exemple fictif : fosse toutes eaux et filtre à sable vertical drainé</anc:Commentaire>
@@ -22,6 +23,7 @@
  <anc:Filiere gml:id="id303a5c7b-e9ff-5c97-b1a7-744edfb862eb">
   <anc:Numero>EX-2</anc:Numero>
   <anc:NaturePlan>schema_indicatif</anc:NaturePlan>
+  <anc:DessinePar>prestataire</anc:DessinePar>
   <anc:CodeInsee>00000</anc:CodeInsee>
   <anc:CapaciteEH>5</anc:CapaciteEH>
   <anc:Commentaire>Exemple fictif : micro-station et zone d'infiltration</anc:Commentaire>
@@ -32,6 +34,7 @@
  <anc:Filiere gml:id="idb412cd50-ffc8-5889-8ea2-cdd7f32e8238">
   <anc:Numero>EX-3</anc:Numero>
   <anc:NaturePlan>schema_indicatif</anc:NaturePlan>
+  <anc:DessinePar>bureau_etudes</anc:DessinePar>
   <anc:CodeInsee>00000</anc:CodeInsee>
   <anc:CapaciteEH>5</anc:CapaciteEH>
   <anc:Commentaire>Exemple fictif : fosse toutes eaux et tranchées d'épandage</anc:Commentaire>
@@ -92,8 +95,7 @@
  <anc:Regard gml:id="idea4faf24-400d-5b52-80ac-90a3962ce1d7">
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
   <anc:Type>visite</anc:Type>
-  <anc:Constat>vu</anc:Constat>
-  <anc:Statut>en_service</anc:Statut>
+  <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Geometrie><gml:Point srsName="EPSG:2154" srsDimension="2" gml:id="idea4faf24-400d-5b52-80ac-90a3962ce1d7.geom"><gml:pos>700000.0 6599971.0</gml:pos></gml:Point></anc:Geometrie>
  </anc:Regard>
@@ -102,8 +104,7 @@
  <anc:Regard gml:id="id801ea6b5-26f5-50f5-bcac-3adf4f7f3853">
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
   <anc:Type>repartition</anc:Type>
-  <anc:Constat>vu</anc:Constat>
-  <anc:Statut>en_service</anc:Statut>
+  <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Geometrie><gml:Point srsName="EPSG:2154" srsDimension="2" gml:id="id801ea6b5-26f5-50f5-bcac-3adf4f7f3853.geom"><gml:pos>700012.0 6599971.0</gml:pos></gml:Point></anc:Geometrie>
  </anc:Regard>
@@ -135,8 +136,7 @@
  <anc:Pretraitement gml:id="id403548aa-c05b-5df0-9e2d-a2bae327b19e">
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
   <anc:Type>fosse_toutes_eaux_prefiltre</anc:Type>
-  <anc:Constat>vu</anc:Constat>
-  <anc:Statut>en_service</anc:Statut>
+  <anc:Statut>projete</anc:Statut>
   <anc:Materiau>beton</anc:Materiau>
   <anc:Volume uom="m3">3.0</anc:Volume>
   <anc:AnneePose>2008</anc:AnneePose>
@@ -163,8 +163,7 @@
   <anc:filiere xlink:href="#idb412cd50-ffc8-5889-8ea2-cdd7f32e8238"/>
   <anc:geometriesupplementaire xlink:href="#id43dd26f4-ddfd-59c9-a438-be3146a3963e"/>
   <anc:Type>tranchees_epandage</anc:Type>
-  <anc:Constat>vu</anc:Constat>
-  <anc:Statut>en_service</anc:Statut>
+  <anc:Statut>projete</anc:Statut>
   <anc:AnneePose>2008</anc:AnneePose>
   <anc:NombreTranchees>3</anc:NombreTranchees>
   <anc:LongueurTranchee uom="m">15.0</anc:LongueurTranchee>
@@ -352,8 +351,7 @@
   <anc:ouvragedebut xlink:href="#idea4faf24-400d-5b52-80ac-90a3962ce1d7"/>
   <anc:ouvragefin xlink:href="#id403548aa-c05b-5df0-9e2d-a2bae327b19e"/>
   <anc:Type>eaux_usees</anc:Type>
-  <anc:Constat>vu</anc:Constat>
-  <anc:Statut>en_service</anc:Statut>
+  <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
   <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="ideec70e5c-049a-5643-a436-a91ba8ec935e.geom"><gml:posList>700000.0 6599971.0 700006.0 6599971.0</gml:posList></gml:LineString></anc:Geometrie>
@@ -365,8 +363,7 @@
   <anc:ouvragedebut xlink:href="#id403548aa-c05b-5df0-9e2d-a2bae327b19e"/>
   <anc:ouvragefin xlink:href="#id801ea6b5-26f5-50f5-bcac-3adf4f7f3853"/>
   <anc:Type>eaux_usees</anc:Type>
-  <anc:Constat>vu</anc:Constat>
-  <anc:Statut>en_service</anc:Statut>
+  <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
   <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id21531fae-91a3-5c83-b47b-6238c40796ef.geom"><gml:posList>700006.0 6599971.0 700012.0 6599971.0</gml:posList></gml:LineString></anc:Geometrie>
@@ -378,8 +375,7 @@
   <anc:ouvragedebut xlink:href="#id801ea6b5-26f5-50f5-bcac-3adf4f7f3853"/>
   <anc:ouvragefin xlink:href="#id4390658a-2d6d-517d-9751-ba58c563108e"/>
   <anc:Type>eaux_usees</anc:Type>
-  <anc:Constat>vu</anc:Constat>
-  <anc:Statut>en_service</anc:Statut>
+  <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
   <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id3e2a5c2e-0e3f-5291-bbc3-6a5784a37485.geom"><gml:posList>700012.0 6599971.0 700022.0 6599971.0</gml:posList></gml:LineString></anc:Geometrie>

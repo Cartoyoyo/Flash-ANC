@@ -6,11 +6,18 @@
  <enumeration value="schema_indicatif"><annotation><documentation>Schéma indicatif</documentation></annotation></enumeration>
  <enumeration value="recolement"><annotation><documentation>Plan de récolement</documentation></annotation></enumeration>
 </restriction></simpleType>
+<simpleType name="DessineParValue"><restriction base="string">
+ <enumeration value="bureau_etudes"><annotation><documentation>Bureau d'études</documentation></annotation></enumeration>
+ <enumeration value="prestataire"><annotation><documentation>Prestataire</documentation></annotation></enumeration>
+ <enumeration value="spanc"><annotation><documentation>SPANC</documentation></annotation></enumeration>
+ <enumeration value="autre"><annotation><documentation>Autre</documentation></annotation></enumeration>
+</restriction></simpleType>
 <simpleType name="ConstatValue"><restriction base="string">
  <enumeration value="vu"><annotation><documentation>Vu sur place</documentation></annotation></enumeration>
  <enumeration value="suppose"><annotation><documentation>Supposé</documentation></annotation></enumeration>
 </restriction></simpleType>
 <simpleType name="EtatServiceValue"><restriction base="string">
+ <enumeration value="projete"><annotation><documentation>Projeté</documentation></annotation></enumeration>
  <enumeration value="en_service"><annotation><documentation>En service</documentation></annotation></enumeration>
  <enumeration value="abandon"><annotation><documentation>Hors service</documentation></annotation></enumeration>
 </restriction></simpleType>
@@ -57,6 +64,7 @@
 <complexType name="FiliereType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>
  <element name="Numero" type="string" minOccurs="0"><annotation><documentation>Numéro interne du service</documentation></annotation></element>
  <element name="NaturePlan" type="anc:NaturePlanValue"><annotation><documentation>Schéma indicatif ou récolement</documentation></annotation></element>
+ <element name="DessinePar" type="anc:DessineParValue" minOccurs="0"><annotation><documentation>Qui a dessiné le schéma : le métier, jamais un nom de personne</documentation></annotation></element>
  <element name="CodeInsee" type="string"><annotation><documentation>Code INSEE de la commune, sur 5 caractères</documentation></annotation></element>
  <element name="CapaciteEH" type="integer" minOccurs="0"><annotation><documentation>Capacité de la filière, en équivalents-habitants</documentation></annotation></element>
  <element name="Commentaire" type="string" minOccurs="0"><annotation><documentation>Texte libre, sans nom ni adresse</documentation></annotation></element>
@@ -83,7 +91,7 @@
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
  <element name="Type" type="anc:CanalisationTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
- <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>En service ou hors service</documentation></annotation></element>
+ <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="TypeReseau" type="anc:TypeReseauValue" minOccurs="0"><annotation><documentation>Eaux usées, pluviales ou mixte</documentation></annotation></element>
  <element name="Sens" type="anc:SensValue" minOccurs="0"><annotation><documentation>Sens de l'eau</documentation></annotation></element>
  <element name="Materiau" type="anc:MateriauValue" minOccurs="0"><annotation><documentation>Matériau</documentation></annotation></element>
@@ -120,7 +128,7 @@
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
  <element name="Type" type="anc:RegardTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
- <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>En service ou hors service</documentation></annotation></element>
+ <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="TypeReseau" type="anc:TypeReseauValue" minOccurs="0"><annotation><documentation>Eaux usées, pluviales ou mixte</documentation></annotation></element>
  <element name="Volume" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Volume, pour le relevage (uom : m3)</documentation></annotation></element>
  <element name="Rotation" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
@@ -147,7 +155,7 @@
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
  <element name="Type" type="anc:EvacuationTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
- <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>En service ou hors service</documentation></annotation></element>
+ <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="Superficie" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Surface (uom : m2)</documentation></annotation></element>
  <element name="NombreTranchees" type="integer" minOccurs="0"><annotation><documentation>Nombre de tranchées</documentation></annotation></element>
  <element name="Milieu" type="anc:MilieuValue" minOccurs="0"><annotation><documentation>Milieu qui reçoit l'eau</documentation></annotation></element>
@@ -169,7 +177,7 @@
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
  <element name="Type" type="anc:VentilationTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
- <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>En service ou hors service</documentation></annotation></element>
+ <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="Rotation" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Rotation de l'icône, en degrés, sens horaire (uom : deg)</documentation></annotation></element>
  <element name="Taille" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Côté de l'icône, en mètres ; vide = taille du catalogue (uom : m)</documentation></annotation></element>
  <element name="PrecisionXY" type="anc:PrecisionValue" minOccurs="0"><annotation><documentation>Classe de précision, pour un récolement seulement</documentation></annotation></element>
@@ -200,7 +208,7 @@
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
  <element name="Type" type="anc:PretraitementTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
- <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>En service ou hors service</documentation></annotation></element>
+ <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="Materiau" type="anc:MateriauValue" minOccurs="0"><annotation><documentation>Matériau</documentation></annotation></element>
  <element name="Volume" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Volume, en m³ (uom : m3)</documentation></annotation></element>
  <element name="AnneePose" type="integer" minOccurs="0"><annotation><documentation>Année de pose</documentation></annotation></element>
@@ -239,7 +247,7 @@
  <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded"><annotation><documentation>Contour de l'ouvrage</documentation></annotation></element>
  <element name="Type" type="anc:TraitementTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
- <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>En service ou hors service</documentation></annotation></element>
+ <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="AnneePose" type="integer" minOccurs="0"><annotation><documentation>Année de pose</documentation></annotation></element>
  <element name="Superficie" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Surface (uom : m2)</documentation></annotation></element>
  <element name="Longueur" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Longueur (uom : m)</documentation></annotation></element>
@@ -267,7 +275,7 @@
  <element name="CapaciteEH" type="integer" minOccurs="0"><annotation><documentation>Capacité, en équivalents-habitants</documentation></annotation></element>
  <element name="Type" type="anc:DispositifAgreeTypeValue"><annotation><documentation>Code du type (liste de la table)</documentation></annotation></element>
  <element name="Constat" type="anc:ConstatValue" minOccurs="0"><annotation><documentation>Vu ou supposé</documentation></annotation></element>
- <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>En service ou hors service</documentation></annotation></element>
+ <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="AnneePose" type="integer" minOccurs="0"><annotation><documentation>Année de pose</documentation></annotation></element>
  <element name="Fabricant" type="string" minOccurs="0"><annotation><documentation>Fabricant</documentation></annotation></element>
  <element name="Modele" type="string" minOccurs="0"><annotation><documentation>Modèle</documentation></annotation></element>
