@@ -16,7 +16,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Ce dépôt ouvre un espace de travail. Il ne fixe pas de règle, sauf pour ceux qui voudraient la suivre :)** La version 0.3 est une base fonctionnelle et concrète, faite pour évoluer en fonction des besoins remontés par les utilisateurs qui voudraient contribuer. Rien n'y est définitif : ni les codes, ni les champs, ni les icônes, ni le nom.
+> **Ce dépôt est un espace de travail ouvert à tous les acteurs de l'assainissement non collectif.** Flash-ANC est d'application volontaire. La version 0.3 constitue une base fonctionnelle, appelée à évoluer selon les besoins exprimés par les utilisateurs qui souhaitent contribuer. Les codes, les champs, les icônes et le nom peuvent encore changer.
 >
 > Flash-ANC n'est **pas un standard du CNIG**.
 
