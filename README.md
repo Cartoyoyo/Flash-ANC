@@ -437,6 +437,7 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | **Valeur inconnue** | Laisser le champ vide. Ne pas écrire 0 ni « inconnu », sauf si la liste le prévoit. |
 | **Précision** | Pour un `schema_indicatif`, laisser `precision_xy` et `precision_z` vides. Elles servent aux plans de récolement. |
 | **Sens de l'eau** | Dessiner la conduite de l'amont vers l'aval, puis choisir `sens` = `trace`. `id_debut` est l'ouvrage amont, `id_fin` l'ouvrage aval. |
+| **Matériaux** | Deux listes : une pour les conduites (PVC, PVC annelé, fonte, terre cuite…), une pour les fosses et les bacs (béton, polyester…). Elles sont dans [CHAMPS.md](CHAMPS.md#toutes-les-listes-de-valeurs). |
 | **Textes libres** | Aucun nom, aucune adresse, aucun téléphone dans `commentaire`. |
 
 > [!NOTE]
