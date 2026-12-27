@@ -34,6 +34,13 @@ ordre = lambda champs: [c for c in LIENS if c in champs] + [c for c in ELEMENTS 
 # ------------------------------------------------------------------ règles communes à l'export et à la lecture (gml_vers_gpkg les importe d'ici)
 INSEE = re.compile(r"[0-9]{5}|2[AB][0-9]{3}")   # 03066, 2A004 ; 00000 reste accepté pour les exemples fictifs
 LISTE_DU_CHAMP = {"precision_xy": "precision", "precision_z": "precision"}
+
+def liste_du_champ(table, champ):
+    """Nom de la liste de valeurs d'un champ. Une conduite et une fosse n'ont pas les mêmes matériaux."""
+    if champ == "type": return table + ".type"
+    if (table, champ) == ("anc_canalisation", "materiau"): return "materiau_conduite"
+    return LISTE_DU_CHAMP.get(champ, champ)
+
 GEOMETRIES = {"anc_canalisation": ("LINESTRING", 2), "anc_contour": ("POLYGON", 4)}   # les autres tables : un point
 PAS_UN_OUVRAGE = ("anc_filiere", "anc_contour", "anc_canalisation")
 INTERDITS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")   # impossibles dans un fichier XML
@@ -65,7 +72,8 @@ def fautes(table, vals, champs, listes, ancienne=False):
             if obligatoire and not (ancienne and table == "anc_filiere" and c in SIGNATURE): res.append((c, "manque"))
             continue
         if c in NON_ECHANGES: continue
-        codes = listes.get(table + ".type" if c == "type" else LISTE_DU_CHAMP.get(c, c))
+        codes = listes.get(liste_du_champ(table, c))
+        if codes and ancienne and c == "materiau": codes = codes | listes["materiau"]   # avant la 0.3, une seule liste de matériaux
         if codes and str(v) not in codes: res.append((c, "code"))
         elif c in DATES:
             try: jour(str(v))

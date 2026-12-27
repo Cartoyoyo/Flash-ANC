@@ -28,10 +28,22 @@
 </restriction></simpleType>
 <simpleType name="MateriauValue"><restriction base="string">
  <enumeration value="beton"><annotation><documentation>Béton</documentation></annotation></enumeration>
- <enumeration value="pvc"><annotation><documentation>PVC</documentation></annotation></enumeration>
  <enumeration value="pe"><annotation><documentation>Polyéthylène</documentation></annotation></enumeration>
  <enumeration value="prv"><annotation><documentation>Polyester (PRV)</documentation></annotation></enumeration>
  <enumeration value="mac"><annotation><documentation>Maçonné</documentation></annotation></enumeration>
+ <enumeration value="inc"><annotation><documentation>Inconnu</documentation></annotation></enumeration>
+</restriction></simpleType>
+<simpleType name="MateriauConduiteValue"><restriction base="string">
+ <enumeration value="pvc"><annotation><documentation>PVC</documentation></annotation></enumeration>
+ <enumeration value="pvc_annele"><annotation><documentation>PVC annelé</documentation></annotation></enumeration>
+ <enumeration value="pe"><annotation><documentation>Polyéthylène (PE)</documentation></annotation></enumeration>
+ <enumeration value="pp"><annotation><documentation>Polypropylène (PP)</documentation></annotation></enumeration>
+ <enumeration value="fonte"><annotation><documentation>Fonte</documentation></annotation></enumeration>
+ <enumeration value="acier"><annotation><documentation>Acier</documentation></annotation></enumeration>
+ <enumeration value="gres"><annotation><documentation>Grès</documentation></annotation></enumeration>
+ <enumeration value="terre_cuite"><annotation><documentation>Terre cuite</documentation></annotation></enumeration>
+ <enumeration value="beton"><annotation><documentation>Béton</documentation></annotation></enumeration>
+ <enumeration value="fibrociment"><annotation><documentation>Fibrociment</documentation></annotation></enumeration>
  <enumeration value="inc"><annotation><documentation>Inconnu</documentation></annotation></enumeration>
 </restriction></simpleType>
 <simpleType name="ModeCirculationValue"><restriction base="string">
@@ -112,7 +124,7 @@
  <element name="Statut" type="anc:EtatServiceValue" minOccurs="0"><annotation><documentation>Projeté, en service ou hors service</documentation></annotation></element>
  <element name="TypeReseau" type="anc:TypeReseauValue" minOccurs="0"><annotation><documentation>Eaux usées, pluviales ou mixte</documentation></annotation></element>
  <element name="Sens" type="anc:SensValue" minOccurs="0"><annotation><documentation>Sens de l'eau</documentation></annotation></element>
- <element name="Materiau" type="anc:MateriauValue" minOccurs="0"><annotation><documentation>Matériau</documentation></annotation></element>
+ <element name="Materiau" type="anc:MateriauConduiteValue" minOccurs="0"><annotation><documentation>Matériau</documentation></annotation></element>
  <element name="Diametre" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Diamètre, en mm (uom : mm)</documentation></annotation></element>
  <element name="ModeCirculation" type="anc:ModeCirculationValue" minOccurs="0"><annotation><documentation>Gravitaire ou refoulement</documentation></annotation></element>
  <element name="FilEauAmont" type="gml:MeasureType" minOccurs="0"><annotation><documentation>Altitude, pour un récolement (uom : m)</documentation></annotation></element>

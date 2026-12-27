@@ -29,7 +29,7 @@ def xsd():
         if table not in ("anc_filiere", "anc_contour"): x.append(' <element name="geometriesupplementaire" type="gml:ReferenceType" minOccurs="0" maxOccurs="unbounded">%s</element>' % doc("Contour de l'ouvrage"))
         for c in gv.ordre(info):
             if c in L: continue
-            n, u = gv.ELEMENTS[c]; liste = fm.LISTE_DU_CHAMP.get(c, c)
+            n, u = gv.ELEMENTS[c]; liste = gv.liste_du_champ(table, c)
             ty = "anc:%sTypeValue" % cl if c == "type" else "anc:%sValue" % liste.title().replace("_", "") if liste in fm.LISTES else "gml:MeasureType" if u else "anc:JourSansFuseauValue" if c in fm.DATES else "anc:CodeInseeValue" if c == "insee_commune" else "anc:TexteNonVideValue" if c == "organisme" else TYPE[info[c][1]]
             x.append(' <element name="%s" type="%s"%s>%s</element>' % (n, ty, "" if info[c][2] else ' minOccurs="0"', doc(info[c][3] + (" (uom : %s)" % u if u else ""))))
         x += [' <element name="%s" type="gml:%s"/>' % (("Surface2D", "SurfacePropertyType") if table == "anc_contour" else ("Geometrie", "CurvePropertyType" if table == "anc_canalisation" else "PointPropertyType")), "</sequence></extension></complexContent></complexType>"]
@@ -49,7 +49,7 @@ def readme():
         lig = ["id"] + k + (["id_ouvrage"] if "id_ouvrage" in info else []) + [c for c in o if c not in k] + ["geom"] + [c for c in info if c in gv.NON_ECHANGES]; assert set(lig) == set(info) | {"geom"}, table
         L += ["<details>", "<summary><b><code>%s</code> → <code>%s</code></b> · %s</summary>" % (table, cl, "propre à l'ANC" if el == "aucune" else "inspiré de " + el), "", "| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |", "|---|---|---|:---:|---|"]
         for c in lig:
-            nc += 1; ob = "oui" if c == "geom" or info[c][2] else ""; liste = fm.LISTE_DU_CHAMP.get(c, c); a = "@"
+            nc += 1; ob = "oui" if c == "geom" or info[c][2] else ""; liste = gv.liste_du_champ(table, c); a = "@"
             if c == "id": g, f = "gml:id", "attribut : `id` suivi du GUID"
             elif c == "geom": g, f = ("Surface2D", "`gml:Polygon`") if table == "anc_contour" else ("Geometrie", "`gml:LineString`" if table == "anc_canalisation" else "`gml:Point`")
             elif c == "id_ouvrage": g, f = "geometriesupplementaire", "lien inversé : écrit dans l'ouvrage, vers son contour"

@@ -36,14 +36,15 @@ LISTES = {
  "constat": [("vu", "Vu sur place"), ("suppose", "Supposé")],
  "etat_service": [("projete", "Projeté"), ("en_service", "En service"), ("abandon", "Hors service")],
  "type_reseau": [("assaeu", "Eaux usées"), ("assaep", "Eaux pluviales"), ("assaru", "Mixte")],
- "materiau": [("beton", "Béton"), ("pvc", "PVC"), ("pe", "Polyéthylène"), ("prv", "Polyester (PRV)"), ("mac", "Maçonné"), ("inc", "Inconnu")],
+ "materiau": [("beton", "Béton"), ("pe", "Polyéthylène"), ("prv", "Polyester (PRV)"), ("mac", "Maçonné"), ("inc", "Inconnu")],
+ "materiau_conduite": [("pvc", "PVC"), ("pvc_annele", "PVC annelé"), ("pe", "Polyéthylène (PE)"), ("pp", "Polypropylène (PP)"), ("fonte", "Fonte"), ("acier", "Acier"), ("gres", "Grès"), ("terre_cuite", "Terre cuite"), ("beton", "Béton"), ("fibrociment", "Fibrociment"), ("inc", "Inconnu")],
  "mode_circulation": [("gravitaire", "Gravitaire"), ("refoulement", "Refoulement")],
  "sens": [("trace", "Dans le sens du tracé"), ("inconnu", "Inconnu")],
  "milieu": [("fosse", "Fossé"), ("cours_eau", "Cours d'eau"), ("reseau_pluvial", "Réseau pluvial"), ("sol", "Sol (infiltration)"), ("autre", "Autre")],
  "eau_consommation": [("oui", "Oui"), ("non", "Non")],
  "precision": [("A", "Classe A"), ("B", "Classe B"), ("C", "Classe C")],
 }
-LISTE_DU_CHAMP = {"precision_xy": "precision", "precision_z": "precision"}
+from gpkg_vers_gml import liste_du_champ
 # (champ, type, obligatoire, sens)
 FILIERE = [("id", T, 1, "Identifiant unique (GUID)"), ("numero", T, 0, "Numéro interne du service"), ("nature_plan", T, 1, "Schéma indicatif ou récolement"),
  ("dessine_par", T, 0, "Qui a dessiné le schéma : le métier, jamais un nom de personne"),
@@ -183,7 +184,7 @@ def formulaire(v, table, tt):
     obligatoires = {n for t, _g, champs in SCHEMA if t == table for n, _y, o, _d in champs if o}; config = v.editFormConfig()
     for i, f in enumerate(v.fields()):
         nom = f.name(); v.setFieldAlias(i, (table != "anc_filiere" and ALIAS_OBJET.get(nom)) or ALIAS[nom])
-        val = [(t["code"], t["libelle"]) for t in tt if t["table"] == table] if nom == "type" else LISTES.get(LISTE_DU_CHAMP.get(nom, nom))
+        val = [(t["code"], t["libelle"]) for t in tt if t["table"] == table] if nom == "type" else LISTES.get(liste_du_champ(table, nom))
         if val:
             vide = [] if nom in obligatoires else [{"(vide)": QgsValueMapFieldFormatter.NULL_VALUE}]   # revenir à « rien »
             v.setEditorWidgetSetup(i, QgsEditorWidgetSetup("ValueMap", {"map": vide + [{b: a} for a, b in val]}))
@@ -252,7 +253,7 @@ def readme(tt):
     for t, g, l in SCHEMA:
         champs += ["<details>", "<summary><b><code>%s</code></b> · %s · %d champs</summary>" % (t, geo[g], len(l)), "", "| Champ | Type | Obligatoire | Liste de valeurs | Contenu |", "|---|---|:---:|---|---|"]
         for n, y, o, d in l:
-            li = LISTE_DU_CHAMP.get(n, n); champs.append("| `%s` | %s | %s | %s | %s |" % (n, {R: "décimal"}.get(y, y), "oui" if o else "", "les types de la famille « %s »" % titre[t] if n == "type" else "`%s`" % li if li in LISTES else "", d))
+            li = liste_du_champ(t, n); champs.append("| `%s` | %s | %s | %s | %s |" % (n, {R: "décimal"}.get(y, y), "oui" if o else "", "les types de la famille « %s »" % titre[t] if n == "type" else "`%s`" % li if li in LISTES else "", d))
         champs += ["| `geom` | %s | oui |  | Position, en Lambert 93 |" % geo[g], "", "</details>", ""]
     vals = ["| Liste | Valeurs |", "|---|---|"] + ["| `%s` | %s |" % (k, ", ".join("`%s` (%s)" % x for x in v)) for k, v in LISTES.items()]
     for fichier, blocs in (("README.md", (("CODES", codes),)), ("CHAMPS.md", (("CHAMPS", champs), ("VALEURS", vals)))):
@@ -275,7 +276,7 @@ def controles(tt, vide, ex):
             liens += [v[k] for k in ("id_debut", "id_fin", "id_ouvrage") if v.get(k)]; assert "id_filiere" not in v or v["id_filiere"] in fils
             for k, x in v.items():
                 if k in DATES and x: datetime.date.fromisoformat(x)
-                li = LISTES.get(LISTE_DU_CHAMP.get(k, k)); assert not li or x is None or x in dict(li), (k, x)
+                li = LISTES.get(liste_du_champ(table, k)); assert not li or x is None or x in dict(li), (k, x)
     assert set(liens) <= ids
     for f in (vide, ex):
         o = f.read_bytes(); assert not any(m in o for m in (b"Users", b"abonne")), f

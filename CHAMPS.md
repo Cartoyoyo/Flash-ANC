@@ -46,7 +46,7 @@ Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un
 | `sens` | texte |  | `sens` | Sens de l'eau |
 | `id_debut` | texte |  |  | Ouvrage de départ |
 | `id_fin` | texte |  |  | Ouvrage d'arrivée |
-| `materiau` | texte |  | `materiau` | Matériau |
+| `materiau` | texte |  | `materiau_conduite` | Matériau |
 | `diametre_mm` | entier |  |  | Diamètre, en mm |
 | `mode_circulation` | texte |  | `mode_circulation` | Gravitaire ou refoulement |
 | `fil_eau_amont` | décimal |  |  | Altitude, pour un récolement |
@@ -251,7 +251,8 @@ Les listes des types sont dans [Les codes et les icônes](README.md#les-codes-et
 | `constat` | `vu` (Vu sur place), `suppose` (Supposé) |
 | `etat_service` | `projete` (Projeté), `en_service` (En service), `abandon` (Hors service) |
 | `type_reseau` | `assaeu` (Eaux usées), `assaep` (Eaux pluviales), `assaru` (Mixte) |
-| `materiau` | `beton` (Béton), `pvc` (PVC), `pe` (Polyéthylène), `prv` (Polyester (PRV)), `mac` (Maçonné), `inc` (Inconnu) |
+| `materiau` | `beton` (Béton), `pe` (Polyéthylène), `prv` (Polyester (PRV)), `mac` (Maçonné), `inc` (Inconnu) |
+| `materiau_conduite` | `pvc` (PVC), `pvc_annele` (PVC annelé), `pe` (Polyéthylène (PE)), `pp` (Polypropylène (PP)), `fonte` (Fonte), `acier` (Acier), `gres` (Grès), `terre_cuite` (Terre cuite), `beton` (Béton), `fibrociment` (Fibrociment), `inc` (Inconnu) |
 | `mode_circulation` | `gravitaire` (Gravitaire), `refoulement` (Refoulement) |
 | `sens` | `trace` (Dans le sens du tracé), `inconnu` (Inconnu) |
 | `milieu` | `fosse` (Fossé), `cours_eau` (Cours d'eau), `reseau_pluvial` (Réseau pluvial), `sol` (Sol (infiltration)), `autre` (Autre) |
@@ -299,7 +300,7 @@ Les lignes suivent l'ordre du GML. La dernière colonne donne le nom de l'attrib
 | `etat_service` | `Statut` | code de la liste `etat_service` |  | — |
 | `type_reseau` | `TypeReseau` | code de la liste `type_reseau` |  | — |
 | `sens` | `Sens` | code de la liste `sens` |  | — |
-| `materiau` | `Materiau` | code de la liste `materiau` |  | `Materiau` |
+| `materiau` | `Materiau` | code de la liste `materiau_conduite` |  | `Materiau` |
 | `diametre_mm` | `Diametre` | nombre, `uom="mm"` |  | `DiametreDuFourreau` |
 | `mode_circulation` | `ModeCirculation` | code de la liste `mode_circulation` |  | — |
 | `fil_eau_amont` | `FilEauAmont` | nombre, `uom="m"` |  | — |
