@@ -16,6 +16,9 @@ def xsd():
      "<annotation><documentation>Flash-ANC %s : schéma GML d'échange de l'assainissement non collectif. Proposition en discussion, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG).</documentation></annotation>" % gv.VERSION,
      '<import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>']
     for k, v in fm.LISTES.items(): x += enum(k.title().replace("_", "") + "Value", v)
+    # ce que la lecture refuse, le schéma le refuse aussi : texte vide, code INSEE mal formé, date avec fuseau
+    for nom, base, motif in (("TexteNonVide", "string", r"[\s\S]*\S[\s\S]*"), ("CodeInsee", "string", gv.INSEE.pattern), ("JourSansFuseau", "date", r"[0-9]{4}-[0-9]{2}-[0-9]{2}")):
+        x += ['<simpleType name="%sValue"><restriction base="%s">' % (nom, base), ' <pattern value=%s/>' % quoteattr(motif), "</restriction></simpleType>"]
     x += ['<complexType name="MetadonneesType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>', ' <element name="DateCreation" type="date"/>', ' <element name="Producteur" type="string" minOccurs="0"/>', ' <element name="VersionModele" type="string"/>', ' <element name="SRS" type="string"/>', "</sequence></extension></complexContent></complexType>", '<element name="Metadonnees" type="anc:MetadonneesType" substitutionGroup="gml:AbstractFeature"/>']
     for table, geom, champs in fm.SCHEMA:
         cl, elec = gv.CLASSES[table]; info = {c[0]: c for c in champs}; t = [y for y in tt if y["table"] == table]
@@ -27,7 +30,7 @@ def xsd():
         for c in gv.ordre(info):
             if c in L: continue
             n, u = gv.ELEMENTS[c]; liste = fm.LISTE_DU_CHAMP.get(c, c)
-            ty = "anc:%sTypeValue" % cl if c == "type" else "anc:%sValue" % liste.title().replace("_", "") if liste in fm.LISTES else "gml:MeasureType" if u else "date" if c in fm.DATES else TYPE[info[c][1]]
+            ty = "anc:%sTypeValue" % cl if c == "type" else "anc:%sValue" % liste.title().replace("_", "") if liste in fm.LISTES else "gml:MeasureType" if u else "anc:JourSansFuseauValue" if c in fm.DATES else "anc:CodeInseeValue" if c == "insee_commune" else "anc:TexteNonVideValue" if c == "organisme" else TYPE[info[c][1]]
             x.append(' <element name="%s" type="%s"%s>%s</element>' % (n, ty, "" if info[c][2] else ' minOccurs="0"', doc(info[c][3] + (" (uom : %s)" % u if u else ""))))
         x += [' <element name="%s" type="gml:%s"/>' % (("Surface2D", "SurfacePropertyType") if table == "anc_contour" else ("Geometrie", "CurvePropertyType" if table == "anc_canalisation" else "PointPropertyType")), "</sequence></extension></complexContent></complexType>"]
     oublies = {c[0] for s in fm.SCHEMA for c in s[2]} - set(gv.ELEMENTS) - set(gv.LIENS) - gv.NON_ECHANGES - {"id", "id_ouvrage"}; assert not oublies, oublies
@@ -39,8 +42,8 @@ ELEC_TABLE = {"anc_filiere": {"numero": "Nom"}, "anc_regard": {"type": "Fonction
  "anc_dispositif_agree": {"fabricant": "Materiel.Fabricant", "modele": "Materiel.Modele"}, "anc_contour": {"id_ouvrage": "geometriesupplementaire", "geom": "Surface2.5D", "commentaire": "Commentaire"}}
 
 def readme():
-    """Écrit dans le README la table de correspondance, champ par champ, dans l'ordre imposé par le schéma."""
-    p = fm.ICI / "README.md"; s = p.read_text("utf-8"); L = []; nc = 0
+    """Écrit dans CHAMPS.md la table de correspondance, champ par champ, dans l'ordre imposé par le schéma."""
+    p = fm.ICI / "CHAMPS.md"; s = p.read_text("utf-8"); L = []; nc = 0
     for table, geom, champs in fm.SCHEMA:
         cl, el = gv.CLASSES[table]; info = {c[0]: c for c in champs}; o = gv.ordre(info); k = [c for c in gv.LIENS if c in info]
         lig = ["id"] + k + (["id_ouvrage"] if "id_ouvrage" in info else []) + [c for c in o if c not in k] + ["geom"] + [c for c in info if c in gv.NON_ECHANGES]; assert set(lig) == set(info) | {"geom"}, table
@@ -62,6 +65,6 @@ def readme():
 
 if __name__ == "__main__":
     OUT.mkdir(exist_ok=True); (OUT / gv.XSD).write_text(xsd(), "utf-8")
-    print("%d objets, %d liens, %d parcelle(s) non transmise(s)" % gv.convertir(fm.ICI / "telechargement" / "flash_anc_exemple.gpkg", OUT / "flash_anc_exemple.gml", "Exemple fictif", "2026-12-26"))
+    print("%d objets, %d liens, %d parcelle(s) non transmise(s)" % gv.convertir(fm.ICI / "telechargement" / "flash_anc_exemple.gpkg", OUT / "flash_anc_exemple.gml", "Exemple fictif", "2026-12-27"))
     import gpkg_vers_geojson_csv as gc
     e = fm.ICI / "telechargement" / "flash_anc_exemple.gpkg"; print(gc.geojson(e, OUT / "flash_anc_exemple.geojson"), "objets en GeoJSON,", gc.tableur(e, OUT / "flash_anc_exemple_csv"), "en CSV"); readme(); sys.stdout.flush(); os._exit(0)

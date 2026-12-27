@@ -4,7 +4,8 @@
   telechargement/flash_anc_modele.gpkg   tables vides, listes de valeurs et styles
   telechargement/flash_anc_exemple.gpkg  trois filières entièrement fictives
   images/exemple.png             rendu de l'exemple
-  README.md                      tables des codes et des champs, entre les repères AUTO
+  README.md                      tables des codes, entre les repères AUTO
+  CHAMPS.md                      champs et listes de valeurs, entre les repères AUTO
 Codes et classes StaR-Elec : fabrique_correspondances.py. Icônes et noms : catalogue de Septik ANC, lecture seule.
 La base de Septik n'est jamais ouverte.
 
@@ -16,7 +17,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
 import fabrique_correspondances as fc
 from osgeo import ogr, osr
-from qgis.core import (QgsApplication, QgsCategorizedSymbolRenderer, QgsCoordinateReferenceSystem, QgsEditorWidgetSetup, QgsFillSymbol,
+from qgis.core import (QgsApplication, QgsCategorizedSymbolRenderer, QgsCoordinateReferenceSystem, QgsEditorWidgetSetup, QgsDefaultValue, QgsFieldConstraints, QgsFillSymbol, QgsValueMapFieldFormatter,
     QgsLineSymbol, QgsMapRendererParallelJob, QgsMapSettings, QgsMarkerSymbol, QgsProperty, QgsRectangle, QgsRendererCategory,
     QgsSimpleLineSymbolLayer, QgsSingleSymbolRenderer, QgsSvgMarkerSymbolLayer, QgsSymbolLayer, QgsUnitTypes, QgsVectorLayer)
 from qgis.PyQt.QtCore import QRectF, QSize, Qt
@@ -35,7 +36,7 @@ LISTES = {
  "constat": [("vu", "Vu sur place"), ("suppose", "Supposé")],
  "etat_service": [("projete", "Projeté"), ("en_service", "En service"), ("abandon", "Hors service")],
  "type_reseau": [("assaeu", "Eaux usées"), ("assaep", "Eaux pluviales"), ("assaru", "Mixte")],
- "materiau": [("beton", "Béton"), ("pe", "Polyéthylène"), ("prv", "Polyester (PRV)"), ("mac", "Maçonné"), ("inc", "Inconnu")],
+ "materiau": [("beton", "Béton"), ("pvc", "PVC"), ("pe", "Polyéthylène"), ("prv", "Polyester (PRV)"), ("mac", "Maçonné"), ("inc", "Inconnu")],
  "mode_circulation": [("gravitaire", "Gravitaire"), ("refoulement", "Refoulement")],
  "sens": [("trace", "Dans le sens du tracé"), ("inconnu", "Inconnu")],
  "milieu": [("fosse", "Fossé"), ("cours_eau", "Cours d'eau"), ("reseau_pluvial", "Réseau pluvial"), ("sol", "Sol (infiltration)"), ("autre", "Autre")],
@@ -82,6 +83,20 @@ for _k, _t in (("micro_station", 5.0), ("filtre_compact", TAILLES["filtre_compac
 
 PORTS = {"filtre_plante": [{"t": "E", "x": 6.0, "y": 50.0}, {"t": "S", "x": 94.0, "y": 50.0}]}   # icône tournée de 90° (26/12/2026)
 
+LIBELLES = {"chasse_a_auger": "Chasse à auget"}   # faute du catalogue de Septik, corrigée ici sans le modifier
+
+# nom affiché dans le formulaire ; « champ » : phrase montrée si le champ obligatoire est vide
+ALIAS = {"fid": "N° interne", "id": "Identifiant (rempli tout seul)", "numero": "Numéro de la filière", "nature_plan": "Nature du plan", "dessine_par": "Dessiné par (métier)", "organisme": "Organisme qui a dessiné",
+ "date_dessin": "Date du dessin", "insee_commune": "Code INSEE de la commune", "idu": "Parcelle (jamais transmise)", "capacite_eh": "Capacité (équivalents-habitants)", "commentaire": "Commentaire (sans nom ni adresse)",
+ "id_filiere": "Identifiant de la filière (à coller)", "type": "Type", "constat": "Vu ou supposé", "etat_service": "État", "type_reseau": "Type de réseau", "sens": "Sens de l'eau", "id_debut": "Identifiant de l'ouvrage de départ", "id_fin": "Identifiant de l'ouvrage d'arrivée",
+ "id_ouvrage": "Identifiant de l'ouvrage entouré", "materiau": "Matériau", "diametre_mm": "Diamètre (mm)", "mode_circulation": "Écoulement", "fil_eau_amont": "Fil d'eau amont (m)", "fil_eau_aval": "Fil d'eau aval (m)", "volume_m3": "Volume (m³)",
+ "annee_pose": "Année de pose", "surface_m2": "Surface (m²)", "longueur_m": "Longueur (m)", "largeur_m": "Largeur (m)", "nb_tranchees": "Nombre de tranchées", "tranchee_long_m": "Longueur d'une tranchée (m)",
+ "tranchee_larg_m": "Largeur d'une tranchée (m)", "fabricant": "Fabricant", "modele": "Modèle", "num_agrement": "Numéro d'agrément", "milieu": "Milieu qui reçoit l'eau", "eau_consommation": "Eau bue ? (puits, source)",
+ "rotation": "Rotation de l'icône (°)", "taille_m": "Taille de l'icône (m)", "precision_xy": "Précision en plan (récolement)", "precision_z": "Précision en altitude (récolement)"}
+ALIAS_OBJET = {"organisme": "Organisme (vide = celui de la filière)", "date_dessin": "Date du dessin (vide = celle de la filière)"}
+PHRASES = {"id": "L'identifiant est obligatoire.", "id_filiere": "Collez ici l'identifiant de la filière (copié dans la table anc_filiere).", "type": "Choisissez le type.", "id_ouvrage": "Collez ici l'identifiant de l'ouvrage entouré.",
+ "nature_plan": "Choisissez la nature du plan.", "organisme": "L'organisme qui a dessiné est obligatoire : écrivez le nom du service ou de l'entreprise.", "date_dessin": "La date du dessin est obligatoire.",
+ "insee_commune": "Le code INSEE de la commune est obligatoire : 5 caractères, comme 03066 ou 2A004."}
 def source_svg(cle):
     """Dessin propre à Flash-ANC (icones_sources/<clé Septik>.svg) s'il existe, sinon celui de Septik."""
     p = ICI / "icones_sources" / (cle + ".svg"); return p if p.exists() else fc.WEB / fc.CAT["symboles"][cle]["svg"]
@@ -91,7 +106,7 @@ def types():
     for cle, titre, table, lignes, _i in fc.GROUPES:
         for l in lignes:
             cl, att, *_ = fc.ELEC[cle][l[0]]
-            yield dict(groupe=cle, titre=titre, famille=FAMILLE.get(cle, cle), table=table, code=l[3], libelle=fc.nom(l[0], cle == "conduites"), septik=l[0], classe=cl, attributs=", ".join(att),
+            yield dict(groupe=cle, titre=titre, famille=FAMILLE.get(cle, cle), table=table, code=l[3], libelle=LIBELLES.get(l[0]) or fc.nom(l[0], cle == "conduites"), septik=l[0], classe=cl, attributs=", ".join(att),
                 traits=next((c["traits"] for c in fc.CAT["conduites"] if c["cle"] == l[0]), None) if cle == "conduites" else None, symb=None if cle == "conduites" else dict(fc.CAT["symboles"][l[0]], **({"taille_cadre_m": TAILLES[l[0]]} if l[0] in TAILLES else {}), **({"ports": PORTS[l[0]]} if l[0] in PORTS else {})))
 
 # ------------------------------------------------------------------ icônes
@@ -159,11 +174,29 @@ def style(chemin, table, tt):
     if cats: v.setRenderer(QgsCategorizedSymbolRenderer("type", cats))
     elif table == "anc_filiere": v.setRenderer(QgsSingleSymbolRenderer(QgsMarkerSymbol.createSimple({"name": "circle", "color": "255,255,255,0", "outline_color": "#17424d", "outline_width": "0.6", "size": "3.5"})))
     else: v.setRenderer(QgsSingleSymbolRenderer(QgsFillSymbol.createSimple({"color": "98,194,74,40", "outline_color": "#0d5c1f", "outline_style": "dash", "outline_width": "0.3"})))
-    for i, f in enumerate(v.fields()):
-        val = [(t["code"], t["libelle"]) for t in tt if t["table"] == table] if f.name() == "type" else LISTES.get(LISTE_DU_CHAMP.get(f.name(), f.name()))
-        if val: v.setEditorWidgetSetup(i, QgsEditorWidgetSetup("ValueMap", {"map": [{b: a} for a, b in val]}))
+    formulaire(v, table, tt)
     if AVANT_STYLE: AVANT_STYLE(v, table)
     e = v.saveStyleToDatabase("Flash-ANC", "Icones et listes de Flash-ANC", True, ""); assert not (e or "").strip(), e
+
+def formulaire(v, table, tt):
+    """Noms en français, listes, valeurs par défaut et champs obligatoires : tout est enregistré avec le style dans le GeoPackage."""
+    obligatoires = {n for t, _g, champs in SCHEMA if t == table for n, _y, o, _d in champs if o}; config = v.editFormConfig()
+    for i, f in enumerate(v.fields()):
+        nom = f.name(); v.setFieldAlias(i, (table != "anc_filiere" and ALIAS_OBJET.get(nom)) or ALIAS[nom])
+        val = [(t["code"], t["libelle"]) for t in tt if t["table"] == table] if nom == "type" else LISTES.get(LISTE_DU_CHAMP.get(nom, nom))
+        if val:
+            vide = [] if nom in obligatoires else [{"(vide)": QgsValueMapFieldFormatter.NULL_VALUE}]   # revenir à « rien »
+            v.setEditorWidgetSetup(i, QgsEditorWidgetSetup("ValueMap", {"map": vide + [{b: a} for a, b in val]}))
+        elif nom in DATES:
+            v.setEditorWidgetSetup(i, QgsEditorWidgetSetup("DateTime", {"field_format": "yyyy-MM-dd", "display_format": "yyyy-MM-dd", "field_format_overwrite": True, "calendar_popup": True, "allow_null": True}))
+        if nom == "id_filiere": config.setReuseLastValue(i, True)   # collé une fois, proposé aux saisies suivantes de la même couche
+        if nom == "id": v.setDefaultValueDefinition(i, QgsDefaultValue("uuid('WithoutBraces')")); config.setReadOnly(i, True)
+        if nom == "date_dessin" and table == "anc_filiere": v.setDefaultValueDefinition(i, QgsDefaultValue("format_date(now(), 'yyyy-MM-dd')"))
+        if nom == "nature_plan": v.setDefaultValueDefinition(i, QgsDefaultValue("'schema_indicatif'"))
+        if nom in obligatoires:
+            regle = "regexp_match(\"%s\", '^([0-9]{5}|2[AB][0-9]{3})$') > 0" % nom if nom == "insee_commune" else "length(trim(coalesce(\"%s\", ''))) > 0" % nom
+            v.setConstraintExpression(i, regle, PHRASES[nom]); v.setFieldConstraint(i, QgsFieldConstraints.Constraint.ConstraintExpression, QgsFieldConstraints.ConstraintStrength.ConstraintStrengthHard)
+    v.setEditFormConfig(config)
 
 # ------------------------------------------------------------------ exemple fictif (origine ronde, aucun lieu réel visé)
 def exemple():
@@ -194,8 +227,8 @@ def exemple():
     ouv("EX-2", "2c", rg, "prelevement", 14, -14, type_reseau="assaeu"); ouv("EX-2", "2d", ev, "zone_infiltration", 22, -14, milieu="sol", surface_m2=20, taille_m=5)
     for c in ("2a 2b", "2b 2c", "2c 2d"): con("EX-2", *c.split())
     fil("EX-3", -4, -29, 5, "Exemple fictif : fosse toutes eaux et tranchées d'épandage")
-    ouv("EX-3", "3a", rg, "visite", 0, -29, type_reseau="assaeu"); ouv("EX-3", "3b", pr, "fosse_toutes_eaux_prefiltre", 6, -29, volume_m3=3, materiau="beton", annee_pose=2008)
-    ouv("EX-3", "3c", rg, "repartition", 12, -29, type_reseau="assaeu"); ouv("EX-3", "3d", tr, "tranchees_epandage", 22, -29, nb_tranchees=3, tranchee_long_m=15, tranchee_larg_m=0.5, annee_pose=2008)
+    ouv("EX-3", "3a", rg, "visite", 0, -29, type_reseau="assaeu"); ouv("EX-3", "3b", pr, "fosse_toutes_eaux_prefiltre", 6, -29, volume_m3=3, materiau="beton")
+    ouv("EX-3", "3c", rg, "repartition", 12, -29, type_reseau="assaeu"); ouv("EX-3", "3d", tr, "tranchees_epandage", 22, -29, nb_tranchees=3, tranchee_long_m=15, tranchee_larg_m=0.5)
     for c in ("3a 3b", "3b 3c", "3c 3d"): con("EX-3", *c.split())
     carre = lambda x, y, a, b: "POLYGON ((%s))" % ", ".join("%s %s" % (X0 + x + i * a / 2, Y0 + y + j * b / 2) for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1), (-1, -1)))
     out.append(("anc_contour", carre(18, 0, 6.4, 6.4), dict(id=gid("1e-contour"), id_ouvrage=gid("1e")))); out.append(("anc_contour", carre(22, -29, 18, 9), dict(id=gid("3d-contour"), id_ouvrage=gid("3d"))))
@@ -208,11 +241,8 @@ def rendu(chemin):
     assert len({im.pixel(x, y) for x in range(0, 1300, 7) for y in range(0, 1500, 7)}) > 5, "rendu vide"
     assert im.save(str(ICI / "images" / "exemple.png"))
 
-# ------------------------------------------------------------------ README et contrôles
+# ------------------------------------------------------------------ README, CHAMPS.md et contrôles
 def readme(tt):
-    p = ICI / "README.md"
-    if not p.exists(): return print("README.md absent : tables non écrites")
-    s = p.read_text("utf-8")
     codes = []
     for _c, titre, table, _l, _i in fc.GROUPES:
         l = [t for t in tt if t["table"] == table]
@@ -225,11 +255,15 @@ def readme(tt):
             li = LISTE_DU_CHAMP.get(n, n); champs.append("| `%s` | %s | %s | %s | %s |" % (n, {R: "décimal"}.get(y, y), "oui" if o else "", "les types de la famille « %s »" % titre[t] if n == "type" else "`%s`" % li if li in LISTES else "", d))
         champs += ["| `geom` | %s | oui |  | Position, en Lambert 93 |" % geo[g], "", "</details>", ""]
     vals = ["| Liste | Valeurs |", "|---|---|"] + ["| `%s` | %s |" % (k, ", ".join("`%s` (%s)" % x for x in v)) for k, v in LISTES.items()]
-    for nom, bloc in (("CODES", codes), ("CHAMPS", champs), ("VALEURS", vals)):
-        a, z = "<!-- AUTO:%s -->" % nom, "<!-- FIN:%s -->" % nom; assert s.count(a) == s.count(z) == 1, nom
-        s = s[:s.index(a) + len(a)] + "\n" + "\n".join(bloc).rstrip() + "\n" + s[s.index(z):]
-    p.write_text(s, "utf-8")
-    ko = [x for x in re.findall(r'\]\((?!http|#)([^)#]+)\)|src="(?!http)([^"]+)"', s) if not (ICI / (x[0] or x[1])).exists()]; assert not ko, ko
+    for fichier, blocs in (("README.md", (("CODES", codes),)), ("CHAMPS.md", (("CHAMPS", champs), ("VALEURS", vals)))):
+        p = ICI / fichier
+        if not p.exists(): print(fichier, "absent : tables non écrites"); continue
+        s = p.read_text("utf-8")
+        for nom, bloc in blocs:
+            a, z = "<!-- AUTO:%s -->" % nom, "<!-- FIN:%s -->" % nom; assert s.count(a) == s.count(z) == 1, nom
+            s = s[:s.index(a) + len(a)] + "\n" + "\n".join(bloc).rstrip() + "\n" + s[s.index(z):]
+        p.write_text(s, "utf-8")
+        ko = [x for x in re.findall(r'\]\((?!http|#)([^)#]+)\)|src="(?!http)([^"]+)"', s) if not (ICI / (x[0] or x[1])).exists()]; assert not ko, ko
 
 def controles(tt, vide, ex):
     assert len(tt) == 101 and len({(t["table"], t["code"]) for t in tt}) == 101 and all(re.fullmatch("[a-z_]+", t["code"]) for t in tt)
@@ -250,6 +284,6 @@ def controles(tt, vide, ex):
 if __name__ == "__main__":
     app = QgsApplication([], True); app.initQgis()
     tt = list(types()); V, E = ICI / "telechargement" / "flash_anc_modele.gpkg", ICI / "telechargement" / "flash_anc_exemple.gpkg"
-    if "readme" not in sys.argv: icones(tt); gpkg(V, tt); gpkg(E, tt, exemple()); rendu(E)   # « readme » : refait seulement les tableaux du README
+    if "readme" not in sys.argv: icones(tt); gpkg(V, tt); gpkg(E, tt, exemple()); rendu(E)   # « readme » : refait seulement les tableaux du README et de CHAMPS.md
     readme(tt); controles(tt, V, E)
     sys.stdout.flush(); os._exit(0)

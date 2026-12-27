@@ -2,9 +2,9 @@
 """Convertit un GeoPackage Flash-ANC en GML d'échange Flash-ANC (structure inspirée de StaR-Elec).
 
 Usage, avec le Python de QGIS :  python-qgis-ltr.bat gpkg_vers_gml.py entree.gpkg sortie.gml [producteur]
-Le GeoPackage est lu sans être modifié. La conversion s'arrête si un lien interne ne mène à rien.
+Le GeoPackage est lu sans être modifié. La conversion refuse tout ce que la lecture du GML refuserait : toutes les erreurs sont affichées et aucun fichier n'est écrit.
 """
-import datetime, sys
+import datetime, math, re, sys
 from pathlib import Path
 from xml.sax.saxutils import escape, quoteattr
 
@@ -31,6 +31,63 @@ NON_ECHANGES = {"idu"}   # la parcelle reste dans le GeoPackage : elle permet de
 LIENS = {"id_filiere": "filiere", "id_debut": "ouvragedebut", "id_fin": "ouvragefin"}   # liens internes : xlink:href="#..."
 ordre = lambda champs: [c for c in LIENS if c in champs] + [c for c in ELEMENTS if c in champs]
 
+# ------------------------------------------------------------------ règles communes à l'export et à la lecture (gml_vers_gpkg les importe d'ici)
+INSEE = re.compile(r"[0-9]{5}|2[AB][0-9]{3}")   # 03066, 2A004 ; 00000 reste accepté pour les exemples fictifs
+LISTE_DU_CHAMP = {"precision_xy": "precision", "precision_z": "precision"}
+GEOMETRIES = {"anc_canalisation": ("LINESTRING", 2), "anc_contour": ("POLYGON", 4)}   # les autres tables : un point
+PAS_UN_OUVRAGE = ("anc_filiere", "anc_contour", "anc_canalisation")
+INTERDITS = re.compile("[\x00-\x08\x0b\x0c\x0e-\x1f\ud800-\udfff\ufffe\uffff]")   # impossibles dans un fichier XML
+NOMS = {"anc_filiere": "filière", "anc_regard": "regard", "anc_pretraitement": "prétraitement", "anc_traitement": "traitement", "anc_dispositif_agree": "dispositif agréé", "anc_evacuation": "évacuation",
+ "anc_ventilation": "ventilation", "anc_environnement": "environnement", "anc_canalisation": "conduite", "anc_contour": "contour"}
+
+def modele_lu(modele=None):
+    """(champs, listes) du GeoPackage modèle : champs[table] = {nom: (type, obligatoire)} ; listes[liste] = codes. Cherché à côté des outils."""
+    from osgeo import gdal, ogr
+    if modele is None:
+        ici = Path(__file__).resolve().parent
+        modele = next((p for p in (ici.parent / "telechargement" / "flash_anc_modele.gpkg", ici / "flash_anc_modele.gpkg") if p.exists()), None)
+        assert modele, "modèle flash_anc_modele.gpkg introuvable"
+    ds = gdal.OpenEx(str(modele), gdal.OF_VECTOR | gdal.OF_READONLY); genre = {ogr.OFTInteger: int, ogr.OFTReal: float}; champs, listes = {}, {}
+    for table in CLASSES:
+        d = ds.GetLayerByName(table).GetLayerDefn(); champs[table] = {f.GetName(): (genre.get(f.GetType(), str), not f.IsNullable()) for f in (d.GetFieldDefn(k) for k in range(d.GetFieldCount()))}
+    for f in ds.GetLayerByName("anc_liste_valeurs"): listes.setdefault(f["liste"], set()).add(f["code"])
+    return champs, listes
+
+def vide(v):
+    return v is None or not str(v).strip()
+
+def fautes(table, vals, champs, listes, ancienne=False):
+    """[(champ, motif)] : « manque », « code », « date » ou « insee ». champs = ceux de la table ; ancienne : fichier 0.1 ou 0.2."""
+    res = []
+    for c, (_t, obligatoire) in champs.items():
+        v = vals.get(c)
+        if vide(v):
+            if obligatoire and not (ancienne and table == "anc_filiere" and c in SIGNATURE): res.append((c, "manque"))
+            continue
+        if c in NON_ECHANGES: continue
+        codes = listes.get(table + ".type" if c == "type" else LISTE_DU_CHAMP.get(c, c))
+        if codes and str(v) not in codes: res.append((c, "code"))
+        elif c in DATES:
+            try: jour(str(v))
+            except ValueError: res.append((c, "date"))
+        elif c == "insee_commune" and not ancienne and not INSEE.fullmatch(str(v)): res.append((c, "insee"))
+    return res
+
+def lien_faux(champ, cible):
+    """None si le lien convient ; « absent » ou « type ». champ : id_filiere, id_debut, id_fin ou id_ouvrage ; cible : table de l'objet désigné."""
+    if cible is None: return "absent"
+    mauvais = cible != "anc_filiere" if champ == "id_filiere" else cible in ("anc_filiere", "anc_contour") if champ == "id_ouvrage" else cible in PAS_UN_OUVRAGE
+    return "type" if mauvais else None
+
+def faute_geometrie(table, g):
+    """Ce qui empêche d'écrire la position, ou None."""
+    forme, mini = GEOMETRIES.get(table, ("POINT", 1))
+    if g is None or g.IsEmpty(): return "pas de position (géométrie vide)"
+    if g.GetGeometryName() != forme: return "géométrie %s au lieu de %s" % (g.GetGeometryName(), forme)
+    for p in ([g.GetGeometryRef(k) for k in range(g.GetGeometryCount())] if forme == "POLYGON" else [g]):
+        pts = p.GetPoints() or []
+        if len(pts) < mini or not all(math.isfinite(x) for q in pts for x in q[:2]): return "géométrie incomplète"
+
 def jour(v):
     """La date telle quelle si elle est écrite AAAA-MM-JJ et qu'elle existe ; ValueError sinon."""
     if len(v) != 10 or datetime.date.fromisoformat(v).isoformat() != v: raise ValueError(v)
@@ -45,35 +102,73 @@ def geometrie(g, gid):
         return "<gml:Polygon %s><gml:exterior>%s</gml:exterior>%s</gml:Polygon>" % (a, an[0], "".join("<gml:interior>%s</gml:interior>" % x for x in an[1:]))
     raise ValueError("géométrie non prévue : " + n)
 
-def convertir(entree, sortie, producteur=None, date=None):
+def controler(objets, champs, listes):
+    """Toutes les erreurs qui feraient refuser le GML, en phrases simples. objets = [(table, identifiant, valeurs, géométrie, projection)]."""
+    tables, numeros, filiere_de, ko = {}, {}, {}, []
+    for table, i, v, _g, _p in objets:
+        if i in tables: ko.append("identifiant en double : %s" % i)
+        tables[i] = table
+        if table == "anc_filiere": numeros[i] = str(v.get("numero") or "").strip() or "sans numéro (%s)" % i[:8]; filiere_de[i] = i
+        elif table != "anc_contour": filiere_de[i] = str(v.get("id_filiere") or "")
+    if not objets: ko.append("aucune filière ni ouvrage à exporter")
+    anciens, signer = False, False
+    for table, i, v, g, projection in objets:
+        f = filiere_de.get(str(v.get("id_ouvrage") or "") if table == "anc_contour" else i)
+        ou = "filière %s" % numeros.get(f, "inconnue") + ("" if table == "anc_filiere" else ", %s%s (%s)" % (NOMS[table], " " + str(v["type"]) if v.get("type") else "", i[:8] or "sans identifiant"))
+        sans_colonnes = table == "anc_filiere" and any(c not in v for c in SIGNATURE)
+        anciens |= sans_colonnes
+        for c, motif in fautes(table, v, champs[table], listes):
+            if sans_colonnes and c in SIGNATURE: continue
+            signer |= motif == "manque" and c in SIGNATURE
+            ko.append("%s : %s" % (ou, {"manque": "%s manque" % c, "code": "%s : « %s » n'est pas dans la liste" % (c, v.get(c)), "date": "%s n'est pas une date écrite AAAA-MM-JJ (%s)" % (c, v.get(c)),
+                "insee": "%s : « %s » n'est pas un code INSEE de 5 caractères (comme 03066 ou 2A004)" % (c, v.get(c))}[motif]))
+        for c in ("id_filiere", "id_debut", "id_fin", "id_ouvrage"):
+            if c not in champs[table] or vide(v.get(c)): continue
+            motif = lien_faux(c, tables.get(str(v[c])))
+            if motif: ko.append("%s : %s désigne un objet %s" % (ou, c, "absent du fichier" if motif == "absent" else "du mauvais type (%s)" % NOMS[tables[str(v[c])]]))
+        ko += ["%s : %s contient un caractère interdit" % (ou, c) for c in champs[table] if isinstance(v.get(c), str) and INTERDITS.search(v[c])]
+        x = faute_geometrie(table, g)
+        if x: ko.append("%s : %s" % (ou, x))
+        elif projection != "2154": ko.append("%s : la couche n'est pas en Lambert 93 (EPSG:2154)" % ou)
+    if anciens: ko.insert(0, "ce GeoPackage date d'avant Flash-ANC 0.3 : la table anc_filiere n'a pas les champs organisme et date_dessin. Dans QGIS, ajoutez-lui ces deux champs texte, remplissez-les (date écrite AAAA-MM-JJ), puis relancez.")
+    if signer: ko.append("à faire : dans QGIS, ouvrez la table anc_filiere et remplissez organisme et date_dessin, puis relancez.")
+    return ko
+
+def convertir(entree, sortie, producteur=None, date=None, modele=None):
     from osgeo import gdal, ogr
-    ogr.UseExceptions(); ds = gdal.OpenEx(str(entree), gdal.OF_VECTOR | gdal.OF_READONLY); objets, contours, liens, ids, retires = [], {}, [], set(), 0
+    ogr.UseExceptions(); champs, listes = modele_lu(modele)
+    ds = gdal.OpenEx(str(entree), gdal.OF_VECTOR | gdal.OF_READONLY); objets, classes, contours, retires = [], [], {}, 0
     nid = lambda v: "id" + v
     for table, (classe, _c) in CLASSES.items():
-        if table in RECENTES and ds.GetLayerByName(table) is None: continue
-        for f in ds.GetLayerByName(table):
-            v = f.items(); i = nid(v["id"]); retires += sum(1 for c in NON_ECHANGES if v.get(c)); assert i not in ids, "identifiant en double : " + i; ids.add(i); objets.append((table, classe, i, v, f.GetGeometryRef().Clone() if f.GetGeometryRef() else None))
-            if table == "anc_contour": contours.setdefault(v["id_ouvrage"], []).append(i); liens.append((i, nid(v["id_ouvrage"])))
+        couche = ds.GetLayerByName(table)
+        if couche is None:
+            assert table in RECENTES, "ce fichier n'est pas un GeoPackage Flash-ANC : la table %s manque" % table
+            continue
+        srs = couche.GetSpatialRef(); projection = srs.GetAuthorityCode(None) if srs else None
+        for f in couche:
+            v = f.items(); i = str(v.get("id") or ""); retires += sum(1 for c in NON_ECHANGES if v.get(c)); g = f.GetGeometryRef()
+            objets.append((table, i, v, g.Clone() if g else None, projection)); classes.append(classe)
+            if table == "anc_contour": contours.setdefault(v.get("id_ouvrage"), []).append(nid(i))
+    ko = controler(objets, champs, listes)
+    assert not ko, "export refusé, rien n'a été écrit :\n - " + "\n - ".join(ko)
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:anc="%s" xsi:schemaLocation="%s %s" gml:id="Flash-ANC">' % (NS, NS, XSD)]
     def ajoute(classe, i, corps): x.append('<gml:featureMember>\n <anc:%s gml:id="%s">\n%s\n </anc:%s>\n</gml:featureMember>' % (classe, i, "\n".join("  " + c for c in corps), classe))
     ajoute("Metadonnees", "Metadonnees", ["<anc:DateCreation>%s</anc:DateCreation>" % (date or datetime.date.today().isoformat())] + (["<anc:Producteur>%s</anc:Producteur>" % escape(producteur)] if producteur else []) + ["<anc:VersionModele>%s</anc:VersionModele>" % VERSION, "<anc:SRS>EPSG:2154</anc:SRS>"])
-    muets = ["%s : %s manque" % (v.get("numero") or i, c) for table, _c, i, v, _g in objets if table == "anc_filiere" for c in SIGNATURE if not str(v.get(c) or "").strip()]
-    assert not muets, "filière sans auteur ou sans date : " + ", ".join(muets)
-    for table, classe, i, v, g in objets:
-        c = []
-        for champ in ordre(v):
+    liens = len(contours and [j for l in contours.values() for j in l])
+    for (table, ident, v, g, _p), classe in zip(objets, classes):
+        i, c, k = nid(ident), [], 0
+        for champ in ordre([n for n in champs[table] if n in v]):   # seulement les champs du modèle : une colonne ajoutée par un logiciel ne sort jamais
             val = v[champ]
-            if val is None or val == "": continue
-            if champ in LIENS: liens.append((i, nid(val))); c.append("<anc:%s xlink:href=%s/>" % (LIENS[champ], quoteattr("#" + nid(val)))); continue
-            if champ in DATES:
-                try: jour(str(val))
-                except ValueError: raise AssertionError("%s : %s n'est pas une date écrite AAAA-MM-JJ (%s)" % (i, champ, val))
+            if vide(val): continue
+            if champ in LIENS: liens += 1; k += 1; c.append("<anc:%s xlink:href=%s/>" % (LIENS[champ], quoteattr("#" + nid(str(val))))); continue
             n, u = ELEMENTS[champ]; c.append("<anc:%s%s>%s</anc:%s>" % (n, ' uom="%s"' % u if u else "", escape(repr(val) if isinstance(val, float) else str(val)), n))
-        k = sum(1 for champ in LIENS if v.get(champ)); c[k:k] = ['<anc:geometriesupplementaire xlink:href="#%s"/>' % j for j in contours.get(v["id"], [])]
-        if g is not None: c.append("<anc:%s>%s</anc:%s>" % (("Surface2D" if table == "anc_contour" else "Geometrie",) + (geometrie(g, i + ".geom"),) + ("Surface2D" if table == "anc_contour" else "Geometrie",)))
+        c[k:k] = ['<anc:geometriesupplementaire xlink:href="#%s"/>' % j for j in contours.get(ident, [])]
+        nom = "Surface2D" if table == "anc_contour" else "Geometrie"
+        c.append("<anc:%s>%s</anc:%s>" % (nom, geometrie(g, i + ".geom"), nom))
         ajoute(classe, i, c)
-    perdus = sorted({b for _a, b in liens if b not in ids}); assert not perdus, "liens vers un objet absent : %s" % perdus
-    Path(sortie).write_text("\n".join(x + ["</gml:FeatureCollection>", ""]), "utf-8"); return len(objets), len(liens), retires
+    Path(sortie).write_text("\n".join(x + ["</gml:FeatureCollection>", ""]), "utf-8"); return len(objets), liens, retires
 
 if __name__ == "__main__":
-    print("%d objets, %d liens, %d parcelle(s) non transmise(s)" % convertir(*sys.argv[1:4]))
+    if len(sys.argv) not in (3, 4): sys.exit(__doc__)
+    try: print("%d objets, %d liens, %d parcelle(s) non transmise(s)" % convertir(*sys.argv[1:4]))
+    except AssertionError as x: sys.exit(str(x))

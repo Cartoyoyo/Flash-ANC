@@ -1,3 +1,3 @@
 ﻿id;id_filiere;type;constat;etat_service;organisme;date_dessin;surface_m2;longueur_m;largeur_m;nb_tranchees;tranchee_long_m;tranchee_larg_m;annee_pose;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
 d97722d2-13d8-506f-9c3c-1a28c905535e;16a730de-de1c-51da-ac16-0e3f00f49d18;filtre_sable_vertical_draine;vu;en_service;SPANC fictif;2026-03-10;25,0;5,0;5,0;;;;2012;;6,41;;;;POINT (700018 6600000)
-4390658a-2d6d-517d-9751-ba58c563108e;b412cd50-ffc8-5889-8ea2-cdd7f32e8238;tranchees_epandage;;projete;Bureau d'études fictif;2026-05-05;;;;3;15,0;0,5;2008;;;;;;POINT (700022 6599971)
+4390658a-2d6d-517d-9751-ba58c563108e;b412cd50-ffc8-5889-8ea2-cdd7f32e8238;tranchees_epandage;;projete;Bureau d'études fictif;2026-05-05;;;;3;15,0;0,5;;;;;;;POINT (700022 6599971)

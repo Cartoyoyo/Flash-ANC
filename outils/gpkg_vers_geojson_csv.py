@@ -12,16 +12,16 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import gpkg_vers_gml as gv
 
 def lire(entree):
-    """{table: (champs, [(valeurs, géométrie)])}, sans la parcelle. Les liens et les identifiants sont contrôlés comme pour le GML."""
+    """{table: (champs, [(valeurs, géométrie)])} : les seuls champs du modèle, sans la parcelle. Mêmes contrôles que pour le GML."""
     from osgeo import gdal, ogr
     ogr.UseExceptions()
     with tempfile.TemporaryDirectory() as d: gv.convertir(entree, Path(d) / "controle.gml")
-    ds = gdal.OpenEx(str(entree), gdal.OF_VECTOR | gdal.OF_READONLY); r = {}
+    ds = gdal.OpenEx(str(entree), gdal.OF_VECTOR | gdal.OF_READONLY); modele = gv.modele_lu()[0]; r = {}
     for table in gv.CLASSES:
         c = ds.GetLayerByName(table)
         if c is None and table in gv.RECENTES: continue
-        f = c.GetLayerDefn(); champs = [n for n in (f.GetFieldDefn(k).GetName() for k in range(f.GetFieldCount())) if n not in gv.NON_ECHANGES]
-        r[table] = (champs, [({n: x[n] for n in champs}, x.GetGeometryRef().Clone() if x.GetGeometryRef() else None) for x in c])
+        champs = [n for n in modele[table] if n not in gv.NON_ECHANGES]   # une colonne ajoutée par un logiciel ne sort jamais
+        r[table] = (champs, [({n: v.get(n) for n in champs}, x.GetGeometryRef().Clone()) for x in c for v in (x.items(),)])
     return r
 
 def geojson(entree, sortie):
@@ -50,4 +50,6 @@ def tableur(entree, dossier):
 if __name__ == "__main__":
     if len(sys.argv) != 3: sys.exit(__doc__)
     if os.path.exists(sys.argv[2]): sys.exit("%s existe déjà : choisissez un autre nom" % sys.argv[2])
-    print("%d objets écrits dans %s" % ((geojson if sys.argv[2].lower().endswith((".geojson", ".json")) else tableur)(*sys.argv[1:3]), sys.argv[2])); sys.stdout.flush(); os._exit(0)
+    try: n = (geojson if sys.argv[2].lower().endswith((".geojson", ".json")) else tableur)(*sys.argv[1:3])
+    except AssertionError as x: sys.exit(str(x))
+    print("%d objets écrits dans %s" % (n, sys.argv[2])); sys.stdout.flush(); os._exit(0)

@@ -2,7 +2,7 @@
 <gml:FeatureCollection xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:anc="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3" xsi:schemaLocation="https://github.com/Cartoyoyo/Flash-ANC/gml/0.3 flash_anc.xsd" gml:id="Flash-ANC">
 <gml:featureMember>
  <anc:Metadonnees gml:id="Metadonnees">
-  <anc:DateCreation>2026-12-26</anc:DateCreation>
+  <anc:DateCreation>2026-12-27</anc:DateCreation>
   <anc:Producteur>Exemple fictif</anc:Producteur>
   <anc:VersionModele>0.3</anc:VersionModele>
   <anc:SRS>EPSG:2154</anc:SRS>
@@ -165,7 +165,6 @@
   <anc:Statut>projete</anc:Statut>
   <anc:Materiau>beton</anc:Materiau>
   <anc:Volume uom="m3">3.0</anc:Volume>
-  <anc:AnneePose>2008</anc:AnneePose>
   <anc:Geometrie><gml:Point srsName="EPSG:2154" srsDimension="2" gml:id="id403548aa-c05b-5df0-9e2d-a2bae327b19e.geom"><gml:pos>700006.0 6599971.0</gml:pos></gml:Point></anc:Geometrie>
  </anc:Pretraitement>
 </gml:featureMember>
@@ -194,7 +193,6 @@
   <anc:DateDessin>2026-05-05</anc:DateDessin>
   <anc:Type>tranchees_epandage</anc:Type>
   <anc:Statut>projete</anc:Statut>
-  <anc:AnneePose>2008</anc:AnneePose>
   <anc:NombreTranchees>3</anc:NombreTranchees>
   <anc:LongueurTranchee uom="m">15.0</anc:LongueurTranchee>
   <anc:LargeurTranchee uom="m">0.5</anc:LargeurTranchee>

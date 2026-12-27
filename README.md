@@ -30,7 +30,7 @@
 | **[Exemple GeoJSON](telechargement/flash_anc_exemple.geojson)** | Voir les filières d'exemple sur une carte |
 | **[Exemple CSV](telechargement/flash_anc_exemple_csv)** | Ouvrir les données dans un tableur |
 
-Le modèle se télécharge en un clic. Pour les autres, utilisez le bouton de téléchargement de la page. Tous les fichiers sont dans le dossier [`telechargement`](telechargement), avec deux GeoPackage d'exemples.
+Le modèle se télécharge en un clic. Pour les autres fichiers, utilisez le bouton de téléchargement de leur page. Pour le dossier CSV, téléchargez le dépôt entier : bouton « Code », puis « Download ZIP ». Tous les fichiers sont dans le dossier [`telechargement`](telechargement), avec deux GeoPackage d'exemples.
 
 ## Sommaire
 
@@ -98,8 +98,11 @@ Ces échanges sont **visés**, pas encore en service : aucun logiciel métier ne
 1. Le SPANC envoie au prestataire le GML des installations à visiter.
 2. Le prestataire l'ouvre dans QGIS, après conversion en GeoPackage.
 3. Sur place, il corrige le schéma : un regard oublié, un épandage mal placé.
-4. Il renvoie un GML. Le SPANC vérifie avec le schéma XSD que le fichier est bien rempli.
-5. Le SPANC compare avec ses données, puis décide de ce qu'il garde.
+4. Sur chaque ouvrage ou conduite qu'il change, il note **son organisme et la date**.
+5. Il renvoie un GML. Le SPANC vérifie avec le schéma XSD que le fichier est bien rempli.
+6. Le SPANC compare avec ses données, puis décide de ce qu'il garde.
+
+Ainsi, on sait toujours qui a dessiné, et quand. Dans le fichier d'exemple, le « SPANC fictif » a dessiné la filière `EX-1` le 10/03/2026. Une « Entreprise fictive » a ajouté le regard de collecte le 02/06/2026 : ce regard porte son nom et sa date.
 
 ### Les règles proposées pour bien échanger
 
@@ -108,8 +111,8 @@ Ces échanges sont **visés**, pas encore en service : aucun logiciel métier ne
 | **Garder les identifiants reçus** | Le destinataire retrouve ses objets, même déplacés ou corrigés. |
 | **Donner un nouvel identifiant à chaque nouvel ouvrage** | Deux ouvrages ne se confondent jamais. |
 | **Indiquer qui a dessiné le schéma** | Le métier et l'organisme : le destinataire sait à qui poser une question. |
-| **Signer seulement ce que l'on change** | Un regard ajouté par une entreprise porte son organisme et sa date. Le reste du schéma garde ceux du premier dessin. |
-| **Indiquer la date du dessin** | Il sait de quand date le schéma. La date du fichier, elle, change à chaque envoi. |
+| **Indiquer la date du dessin** | Le destinataire sait de quand date le schéma. La date du fichier, elle, change à chaque envoi. |
+| **Signer seulement ce que l'on change** | L'ouvrage ou la conduite changé porte le nouvel organisme et la nouvelle date. Le reste garde ceux du premier dessin. |
 | **Noter `projete` pour une filière à l'étude** | Personne ne la prend pour une installation construite. |
 | **Noter `vu` ou `suppose`** | Le destinataire sait ce qui a été constaté sur place. |
 | **Indiquer le producteur du fichier** | On sait quel service ou quel logiciel l'a fabriqué. |
@@ -152,7 +155,7 @@ flowchart LR
 
 ### Exemple de lecture
 
-La filière `EX-1` du fichier d'exemple se lit ainsi :
+Dans la filière `EX-1` du fichier d'exemple, le chemin principal de l'eau se lit ainsi. La filière contient aussi un bac à graisse avant le regard de visite, une ventilation, un puits et un arbre.
 
 | Étape | Table | Code |
 |---|---|---|
@@ -217,7 +220,7 @@ Cliquez sur une famille pour l'ouvrir.
 | <img src="icones/apercu/regard__collecteur_pluvial.png" height="40" alt=""> | Collecteur / caniveau pluvial | `collecteur_pluvial` | 2,0 m | `Cheminement` |
 | <img src="icones/apercu/regard__vanne.png" height="40" alt=""> | Vanne bidirectionnelle | `vanne` | 1,5 m | `NoeudReseau` |
 | <img src="icones/apercu/regard__pompe_relevage.png" height="40" alt=""> | Pompe de relevage | `pompe_relevage` | 2,0 m | `NoeudReseau` |
-| <img src="icones/apercu/regard__chasse_auget.png" height="40" alt=""> | Chasse à auger | `chasse_auget` | 2,66 m | `Conteneur` |
+| <img src="icones/apercu/regard__chasse_auget.png" height="40" alt=""> | Chasse à auget | `chasse_auget` | 2,66 m | `Conteneur` |
 
 </details>
 
@@ -386,10 +389,13 @@ Ces 30 filières fictives montrent les 67 icônes des ouvrages et les 11 conduit
 | Dessin | Ce qu'il représente |
 |---|---|
 | Carré avec des lettres | Un regard : `R` visite, `RR` répartition, `RC` collecte, `RB` bouclage, `RP` prélèvement, `RCt` contrôle. Le siphon (`SI`) suit le même principe. |
-| Trait rouge | Eaux usées |
-| Trait bleu | Eaux pluviales |
+| Trait rouge plein | Eaux usées |
+| Trait rouge fin avec des marques | Gaines électrique ou d'alimentation |
+| Trait bleu plein | Eaux pluviales |
+| Tirets ou points bleus | Tranchée drainante, drain EP, épandage EP |
 | Trait gris | Ventilation |
-| Trait vert | Tranchée filtrante |
+| Trait vert, double ou en tirets | Tranchées filtrantes |
+| Double trait noir | Canalisation sans précision |
 
 Les icônes sont des **symboles** : leur taille n'est pas l'emprise au sol. Chaque type a une taille par défaut, que le champ `taille_m` peut remplacer. Dans ces schémas, quelques petits ouvrages sont agrandis et quelques grands sont réduits, pour rester lisibles. L'emprise réelle se dessine dans `anc_contour`.
 
@@ -421,9 +427,9 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | Règle | Détail |
 |---|---|
 | **Projection** | Lambert 93 (EPSG:2154), en deux dimensions |
-| **Identifiants** | Chaque objet a un `id` unique, de type GUID. Il ne change jamais, même si l'objet est déplacé. |
+| **Identifiants** | Chaque objet a un `id` unique, de type GUID. QGIS le remplit tout seul. Il ne change jamais, même si l'objet est déplacé. |
 | **Rattachement** | Chaque ouvrage et chaque conduite porte l'`id` de sa filière dans `id_filiere`. |
-| **Champs obligatoires** | `id`, `id_filiere`, `type`, `nature_plan`, `insee_commune`, `id_ouvrage` pour un contour, et sur la filière `organisme` et `date_dessin`. Si l'un d'eux est vide, QGIS affiche une erreur et n'enregistre pas l'objet. Tous les autres champs peuvent rester vides. |
+| **Champs obligatoires** | `id`, `id_filiere`, `type`, `nature_plan`, `insee_commune`, `id_ouvrage` pour un contour, et sur la filière `organisme` et `date_dessin`. Si l'un d'eux est vide, QGIS affiche une phrase et refuse l'objet. Il refuse aussi un code INSEE mal écrit. Tous les autres champs peuvent rester vides. |
 | **Qui a dessiné** | Sur la filière : le métier dans `dessine_par`, le nom du service ou de l'entreprise dans `organisme` (**obligatoire**). Ne pas écrire le nom du technicien. Si le propriétaire a dessiné lui-même, écrire « Particulier ». |
 | **Date du dessin** | **Obligatoire.** Dans `date_dessin`, écrite AAAA-MM-JJ : `2026-12-27`. C'est le jour où le schéma a été dessiné, pas celui de l'envoi. |
 | **Schéma repris par un autre** | La filière garde l'organisme et la date du premier dessin. L'ouvrage ou la conduite ajouté ou modifié prend l'organisme et la date de celui qui l'a changé. Le reste garde les siens. Sur un ouvrage ou une conduite, ces deux champs peuvent rester vides : ce sont alors ceux de la filière. |
@@ -434,268 +440,24 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | **Textes libres** | Aucun nom, aucune adresse, aucun téléphone dans `commentaire`. |
 
 > [!NOTE]
-> Le GeoPackage ne vérifie pas tout. Les listes déroulantes de QGIS guident la saisie, mais le fichier accepte un code inconnu écrit par un autre logiciel. Il ne vérifie pas non plus que `id_filiere`, `id_debut` et `id_fin` désignent des objets présents, ni que chaque objet a une position. Les outils de conversion et le schéma XSD font ces contrôles.
+> Le GeoPackage ne vérifie pas tout : un autre logiciel peut y écrire un code inconnu ou un lien vers un objet absent. Les outils de conversion refusent alors le fichier.
 
 ### Saisir une filière
 
-1. Copiez `flash_anc_modele.gpkg` et ouvrez la copie dans QGIS.
-2. Créez le point de la filière dans `anc_filiere`. Donnez-lui un `id` avec l'expression `uuid('WithoutBraces')`.
-3. Placez les ouvrages, chacun dans sa table. Choisissez le type dans la liste : l'icône s'affiche.
-4. Tracez les conduites d'un ouvrage à l'autre, dans le sens de l'eau.
-5. Recopiez l'`id` de la filière dans `id_filiere`, et les `id` des deux ouvrages dans `id_debut` et `id_fin`.
+Les formulaires de QGIS sont en français. QGIS remplit seul chaque identifiant : on peut le copier, pas le changer.
 
-### Tous les champs, table par table
+1. Copiez `flash_anc_modele.gpkg`, puis ouvrez la copie dans QGIS avec toutes les couches.
+2. Créez le point de la filière dans `anc_filiere`. Remplissez l'organisme qui a dessiné, la date du dessin, le code INSEE de la commune et la nature du plan. QGIS propose la date du jour et « Schéma indicatif » : corrigez-les si besoin.
+3. Copiez l'identifiant de la filière, depuis sa table attributaire.
+4. Placez les ouvrages, chacun dans sa table. Collez l'identifiant de la filière et choisissez le type : l'icône s'affiche. Dans chaque table, QGIS repropose ensuite cet identifiant. Pour une autre filière, collez le nouveau.
+5. Tracez les conduites dans le sens de l'eau. Collez l'identifiant de la filière et choisissez le type.
+6. Pour relier une conduite, copiez l'identifiant de l'ouvrage de départ et collez-le dans son champ. Faites de même pour l'ouvrage d'arrivée.
 
-Cliquez sur une table pour l'ouvrir. La colonne `fid`, présente partout, est un numéro interne de QGIS.
+Un logiciel qui suivrait Flash-ANC pourrait remplir ces liens tout seul, sans copier d'identifiants.
 
-<!-- AUTO:CHAMPS -->
-<details>
-<summary><b><code>anc_filiere</code></b> · point · 10 champs</summary>
+### Les champs et les listes de valeurs
 
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `numero` | texte |  |  | Numéro interne du service |
-| `nature_plan` | texte | oui | `nature_plan` | Schéma indicatif ou récolement |
-| `dessine_par` | texte |  | `dessine_par` | Qui a dessiné le schéma : le métier, jamais un nom de personne |
-| `organisme` | texte | oui |  | Organisme ou entreprise qui a dessiné, jamais un nom de technicien |
-| `date_dessin` | texte | oui |  | Date du dessin sur place ou à l'étude, écrite AAAA-MM-JJ |
-| `insee_commune` | texte | oui |  | Code INSEE de la commune, sur 5 caractères |
-| `idu` | texte |  |  | Parcelle, facultative (identifiant cadastral de 14 caractères) |
-| `capacite_eh` | entier |  |  | Capacité de la filière, en équivalents-habitants |
-| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
-| `geom` | point | oui |  | Position, en Lambert 93 |
-
-</details>
-
-<details>
-<summary><b><code>anc_canalisation</code></b> · ligne · 19 champs</summary>
-
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `id_filiere` | texte | oui |  | Filière de rattachement |
-| `type` | texte | oui | les types de la famille « Conduites » | Code du type (liste de la table) |
-| `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
-| `type_reseau` | texte |  | `type_reseau` | Eaux usées, pluviales ou mixte |
-| `sens` | texte |  | `sens` | Sens de l'eau |
-| `id_debut` | texte |  |  | Ouvrage de départ |
-| `id_fin` | texte |  |  | Ouvrage d'arrivée |
-| `materiau` | texte |  | `materiau` | Matériau |
-| `diametre_mm` | entier |  |  | Diamètre, en mm |
-| `mode_circulation` | texte |  | `mode_circulation` | Gravitaire ou refoulement |
-| `fil_eau_amont` | décimal |  |  | Altitude, pour un récolement |
-| `fil_eau_aval` | décimal |  |  | Altitude, pour un récolement |
-| `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
-| `precision_z` | texte |  | `precision` | Classe de précision en altitude, pour un récolement seulement |
-| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
-| `geom` | ligne | oui |  | Position, en Lambert 93 |
-
-</details>
-
-<details>
-<summary><b><code>anc_regard</code></b> · point · 14 champs</summary>
-
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `id_filiere` | texte | oui |  | Filière de rattachement |
-| `type` | texte | oui | les types de la famille « Regards et relevage » | Code du type (liste de la table) |
-| `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
-| `type_reseau` | texte |  | `type_reseau` | Eaux usées, pluviales ou mixte |
-| `volume_m3` | décimal |  |  | Volume, pour le relevage |
-| `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
-| `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
-| `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
-| `precision_z` | texte |  | `precision` | Classe de précision en altitude, pour un récolement seulement |
-| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
-| `geom` | point | oui |  | Position, en Lambert 93 |
-
-</details>
-
-<details>
-<summary><b><code>anc_evacuation</code></b> · point · 15 champs</summary>
-
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `id_filiere` | texte | oui |  | Filière de rattachement |
-| `type` | texte | oui | les types de la famille « Évacuation » | Code du type (liste de la table) |
-| `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
-| `milieu` | texte |  | `milieu` | Milieu qui reçoit l'eau |
-| `surface_m2` | décimal |  |  | Surface |
-| `nb_tranchees` | entier |  |  | Nombre de tranchées |
-| `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
-| `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
-| `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
-| `precision_z` | texte |  | `precision` | Classe de précision en altitude, pour un récolement seulement |
-| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
-| `geom` | point | oui |  | Position, en Lambert 93 |
-
-</details>
-
-<details>
-<summary><b><code>anc_ventilation</code></b> · point · 12 champs</summary>
-
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `id_filiere` | texte | oui |  | Filière de rattachement |
-| `type` | texte | oui | les types de la famille « Ventilation » | Code du type (liste de la table) |
-| `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
-| `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
-| `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
-| `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
-| `precision_z` | texte |  | `precision` | Classe de précision en altitude, pour un récolement seulement |
-| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
-| `geom` | point | oui |  | Position, en Lambert 93 |
-
-</details>
-
-<details>
-<summary><b><code>anc_pretraitement</code></b> · point · 15 champs</summary>
-
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `id_filiere` | texte | oui |  | Filière de rattachement |
-| `type` | texte | oui | les types de la famille « Prétraitement » | Code du type (liste de la table) |
-| `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
-| `volume_m3` | décimal |  |  | Volume, en m³ |
-| `materiau` | texte |  | `materiau` | Matériau |
-| `annee_pose` | entier |  |  | Année de pose |
-| `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
-| `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
-| `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
-| `precision_z` | texte |  | `precision` | Classe de précision en altitude, pour un récolement seulement |
-| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
-| `geom` | point | oui |  | Position, en Lambert 93 |
-
-</details>
-
-<details>
-<summary><b><code>anc_traitement</code></b> · point · 19 champs</summary>
-
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `id_filiere` | texte | oui |  | Filière de rattachement |
-| `type` | texte | oui | les types de la famille « Traitement » | Code du type (liste de la table) |
-| `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
-| `surface_m2` | décimal |  |  | Surface |
-| `longueur_m` | décimal |  |  | Longueur |
-| `largeur_m` | décimal |  |  | Largeur |
-| `nb_tranchees` | entier |  |  | Nombre de tranchées |
-| `tranchee_long_m` | décimal |  |  | Longueur d'une tranchée |
-| `tranchee_larg_m` | décimal |  |  | Largeur d'une tranchée |
-| `annee_pose` | entier |  |  | Année de pose |
-| `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
-| `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
-| `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
-| `precision_z` | texte |  | `precision` | Classe de précision en altitude, pour un récolement seulement |
-| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
-| `geom` | point | oui |  | Position, en Lambert 93 |
-
-</details>
-
-<details>
-<summary><b><code>anc_dispositif_agree</code></b> · point · 17 champs</summary>
-
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `id_filiere` | texte | oui |  | Filière de rattachement |
-| `type` | texte | oui | les types de la famille « Dispositifs agréés » | Code du type (liste de la table) |
-| `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
-| `fabricant` | texte |  |  | Fabricant |
-| `modele` | texte |  |  | Modèle |
-| `num_agrement` | texte |  |  | Numéro d'agrément |
-| `capacite_eh` | entier |  |  | Capacité, en équivalents-habitants |
-| `annee_pose` | entier |  |  | Année de pose |
-| `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
-| `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
-| `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
-| `precision_z` | texte |  | `precision` | Classe de précision en altitude, pour un récolement seulement |
-| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
-| `geom` | point | oui |  | Position, en Lambert 93 |
-
-</details>
-
-<details>
-<summary><b><code>anc_environnement</code></b> · point · 13 champs</summary>
-
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `id_filiere` | texte | oui |  | Filière de rattachement |
-| `type` | texte | oui | les types de la famille « Autour de l'installation » | Code du type (liste de la table) |
-| `constat` | texte |  | `constat` | Vu ou supposé |
-| `etat_service` | texte |  | `etat_service` | Projeté, en service ou hors service |
-| `organisme` | texte |  |  | Organisme qui a dessiné ou modifié cet objet en dernier, jamais un nom de technicien. Vide : celui de la filière |
-| `date_dessin` | texte |  |  | Date de ce dernier dessin, écrite AAAA-MM-JJ. Vide : celle de la filière |
-| `eau_consommation` | texte |  | `eau_consommation` | Pour un puits ou une source : l'eau est-elle bue ? |
-| `rotation` | décimal |  |  | Rotation de l'icône, en degrés, sens horaire |
-| `taille_m` | décimal |  |  | Côté de l'icône, en mètres ; vide = taille du catalogue |
-| `precision_xy` | texte |  | `precision` | Classe de précision, pour un récolement seulement |
-| `precision_z` | texte |  | `precision` | Classe de précision en altitude, pour un récolement seulement |
-| `commentaire` | texte |  |  | Texte libre, sans nom ni adresse |
-| `geom` | point | oui |  | Position, en Lambert 93 |
-
-</details>
-
-<details>
-<summary><b><code>anc_contour</code></b> · surface · 3 champs</summary>
-
-| Champ | Type | Obligatoire | Liste de valeurs | Contenu |
-|---|---|:---:|---|---|
-| `id` | texte | oui |  | Identifiant unique (GUID) |
-| `id_ouvrage` | texte | oui |  | Ouvrage dont c'est le contour |
-| `commentaire` | texte |  |  | Texte libre |
-| `geom` | surface | oui |  | Position, en Lambert 93 |
-
-</details>
-<!-- FIN:CHAMPS -->
-
-### Toutes les listes de valeurs
-
-Les listes des types sont dans [Les codes et les icônes](#les-codes-et-les-icônes).
-
-<!-- AUTO:VALEURS -->
-| Liste | Valeurs |
-|---|---|
-| `nature_plan` | `schema_indicatif` (Schéma indicatif), `recolement` (Plan de récolement) |
-| `dessine_par` | `bureau_etudes` (Bureau d'études), `prestataire` (Prestataire), `spanc` (SPANC), `autre` (Autre) |
-| `constat` | `vu` (Vu sur place), `suppose` (Supposé) |
-| `etat_service` | `projete` (Projeté), `en_service` (En service), `abandon` (Hors service) |
-| `type_reseau` | `assaeu` (Eaux usées), `assaep` (Eaux pluviales), `assaru` (Mixte) |
-| `materiau` | `beton` (Béton), `pe` (Polyéthylène), `prv` (Polyester (PRV)), `mac` (Maçonné), `inc` (Inconnu) |
-| `mode_circulation` | `gravitaire` (Gravitaire), `refoulement` (Refoulement) |
-| `sens` | `trace` (Dans le sens du tracé), `inconnu` (Inconnu) |
-| `milieu` | `fosse` (Fossé), `cours_eau` (Cours d'eau), `reseau_pluvial` (Réseau pluvial), `sol` (Sol (infiltration)), `autre` (Autre) |
-| `eau_consommation` | `oui` (Oui), `non` (Non) |
-| `precision` | `A` (Classe A), `B` (Classe B), `C` (Classe C) |
-<!-- FIN:VALEURS -->
+[CHAMPS.md](CHAMPS.md) décrit [tous les champs, table par table](CHAMPS.md#tous-les-champs-table-par-table), et [toutes les listes de valeurs](CHAMPS.md#toutes-les-listes-de-valeurs).
 
 ## Le GML d'échange
 
@@ -712,11 +474,11 @@ Le GML est le **fichier d'échange**. Il passe d'un logiciel à l'autre. Un sch�
 
 | Transmis | Jamais transmis |
 |---|---|
-| Les filières, leur commune et le métier de celui qui a dessiné | La parcelle |
-| Les ouvrages, leur type et leurs caractéristiques. La maison, les puits et les arbres dessinés autour | Les noms, adresses et téléphones |
+| Les filières et leur commune | La parcelle |
+| Les ouvrages, leur type et leurs caractéristiques. La maison, les puits et les arbres dessinés autour | Les noms de personnes, adresses et téléphones |
 | Les conduites et leurs liens | Les rapports de contrôle, avis, conformités et dates de visite |
-| Les contours, s'ils existent | Les photos et les documents |
-| La rotation et la taille des icônes, si elles sont renseignées | Les factures et les redevances |
+| Qui a dessiné et quand : métier, organisme, date du dessin, y compris sur les ouvrages et les conduites changés | Les photos et les documents |
+| Les contours, la rotation et la taille des icônes, s'ils sont renseignés | Les factures et les redevances |
 
 **Le GML décrit l'installation, pas son contrôle.** Le modèle n'a aucun champ pour un rapport, un avis ou une personne.
 
@@ -808,17 +570,15 @@ Elles décrivent **le fichier**, pas les installations.
 
 ### Produire un GML
 
-Avec le Python de QGIS :
+Téléchargez tout le dépôt : les outils lisent le modèle et s'appellent entre eux. Ouvrez « OSGeo4W Shell », installé avec QGIS, et placez-vous dans le dossier du dépôt. Selon l'installation, le lanceur s'appelle `python-qgis-ltr.bat` ou `python-qgis.bat`.
 
 ```
 python-qgis-ltr.bat outils\gpkg_vers_gml.py mes_filieres.gpkg mes_filieres.gml "Mon service"
 ```
 
-Le GeoPackage est lu sans être modifié. La conversion :
+Le GeoPackage est lu sans être modifié. La conversion retire les parcelles et affiche leur nombre.
 
-- s'arrête si un ouvrage renvoie à une filière ou à un ouvrage absent ;
-- s'arrête si un identifiant est en double ;
-- retire les parcelles et affiche leur nombre.
+Elle refuse tout ce que la relecture refuserait : champ obligatoire vide, code inconnu, date ou code INSEE mal écrit, lien vers un objet absent, identifiant en double, position manquante. Elle affiche alors la liste complète, avec le numéro de la filière, et n'écrit aucun fichier.
 
 ### Relire un GML
 
@@ -828,7 +588,7 @@ L'outil inverse remplit un nouveau GeoPackage, avec les icônes et les listes de
 python-qgis-ltr.bat outils\gml_vers_gpkg.py mes_filieres.gml mes_filieres.gpkg
 ```
 
-Il contrôle tout le fichier avant d'écrire : champs obligatoires, codes, nombres, unités, projection, liens et identifiants. S'il trouve une erreur, il affiche la liste complète et ne crée aucun fichier. Il ne remplace jamais un fichier existant.
+Il contrôle tout le fichier avant d'écrire : champs obligatoires, codes, nombres, dates, code INSEE, unités, géométries, projection, liens et identifiants. S'il trouve une erreur, il affiche la liste complète et ne crée aucun fichier. Il ne remplace jamais un fichier existant.
 
 Un GeoPackage converti en GML, puis relu, redonne les mêmes objets, sauf la parcelle, qui n'est pas transmise. Les coordonnées sont arrondies au millimètre.
 
@@ -840,9 +600,9 @@ Tout outil qui valide un XML avec un schéma XSD convient. Pour que le fichier s
 
 | Le schéma vérifie | Il ne vérifie pas |
 |---|---|
-| Les champs obligatoires | Que les liens mènent à un objet présent |
-| Les codes des types et des listes | Que le code INSEE existe |
-| Les nombres, les dates et la présence d'une unité | Que l'unité est la bonne |
+| Les champs obligatoires, et un organisme non vide | Que les liens mènent à un objet présent |
+| Les codes des types et des listes, la forme du code INSEE | Que le code INSEE existe |
+| Les nombres, les dates sans fuseau horaire, la présence d'une unité | Que l'unité est la bonne |
 | L'ordre des éléments | La logique de la filière |
 | L'absence d'élément inconnu, dont la parcelle | Le contenu des commentaires |
 
@@ -861,8 +621,8 @@ Deux formats plus simples accompagnent le GML. Ils servent à **consulter** les 
 |---|---|---|
 | **Pour qui** | Une carte sur Internet, un développeur | Un tableur, comme Excel ou LibreOffice |
 | **Fichiers** | Un seul, avec tous les objets | Un par table |
-| **Coordonnées** | WGS 84, longitude puis latitude, au centimètre près | Lambert 93, dans la colonne `wkt` |
-| **Noms des champs** | Ceux du GeoPackage | Ceux du GeoPackage |
+| **Coordonnées** | WGS 84, longitude puis latitude, au millimètre près environ | Lambert 93, dans la colonne `wkt` |
+| **Champs** | Ceux du modèle, sans la parcelle | Ceux du modèle, sans la parcelle |
 | **Table d'origine** | Dans la propriété `table` | Dans le nom du fichier |
 | **Nombres** | Point décimal | Virgule décimale, colonnes séparées par un point-virgule |
 
@@ -873,7 +633,7 @@ python-qgis-ltr.bat outils\gpkg_vers_geojson_csv.py mes_filieres.gpkg mes_filier
 python-qgis-ltr.bat outils\gpkg_vers_geojson_csv.py mes_filieres.gpkg mes_filieres_csv
 ```
 
-La première ligne crée un fichier GeoJSON. La seconde crée un dossier de fichiers CSV. L'outil ne remplace jamais une sortie existante.
+La première ligne crée un fichier GeoJSON. La seconde crée un dossier de fichiers CSV. L'outil fait les mêmes contrôles que pour le GML. Il ne remplace jamais une sortie existante.
 
 **Dans Excel, attention aux codes INSEE.** Un double-clic sur le CSV transforme `03001` en `3001`. Passez par **Données > À partir d'un fichier texte/CSV** et déclarez la colonne `insee_commune` en texte.
 
@@ -902,236 +662,7 @@ La première ligne crée un fichier GeoJSON. La seconde crée un dossier de fich
 
 ### Des champs aux éléments
 
-Les lignes suivent l'ordre du GML. La dernière colonne donne le nom de l'attribut le plus proche dans StaR-Elec. Un tiret veut dire qu'il n'y en a pas.
-
-<!-- AUTO:CORRESPONDANCE -->
-<details>
-<summary><b><code>anc_filiere</code> → <code>Filiere</code></b> · inspiré de ReseauUtilite</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `numero` | `Numero` | texte |  | `Nom` |
-| `nature_plan` | `NaturePlan` | code de la liste `nature_plan` | oui | — |
-| `dessine_par` | `DessinePar` | code de la liste `dessine_par` |  | — |
-| `organisme` | `Organisme` | texte | oui | — |
-| `date_dessin` | `DateDessin` | date | oui | — |
-| `insee_commune` | `CodeInsee` | texte | oui | — |
-| `capacite_eh` | `CapaciteEH` | nombre entier |  | — |
-| `commentaire` | `Commentaire` | texte |  | — |
-| `geom` | `Geometrie` | `gml:Point` | oui | — |
-| `idu` | — | **non transmis** |  | — |
-
-</details>
-
-<details>
-<summary><b><code>anc_canalisation</code> → <code>Canalisation</code></b> · inspiré de Cheminement</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `id_filiere` | `filiere` | lien `xlink:href` | oui | `reseau` |
-| `id_debut` | `ouvragedebut` | lien `xlink:href` |  | `CableElectrique_NoeudReseau` |
-| `id_fin` | `ouvragefin` | lien `xlink:href` |  | `CableElectrique_NoeudReseau` |
-| `organisme` | `Organisme` | texte |  | — |
-| `date_dessin` | `DateDessin` | date |  | — |
-| `type` | `Type` | code de type | oui | — |
-| `constat` | `Constat` | code de la liste `constat` |  | — |
-| `etat_service` | `Statut` | code de la liste `etat_service` |  | — |
-| `type_reseau` | `TypeReseau` | code de la liste `type_reseau` |  | — |
-| `sens` | `Sens` | code de la liste `sens` |  | — |
-| `materiau` | `Materiau` | code de la liste `materiau` |  | `Materiau` |
-| `diametre_mm` | `Diametre` | nombre, `uom="mm"` |  | `DiametreDuFourreau` |
-| `mode_circulation` | `ModeCirculation` | code de la liste `mode_circulation` |  | — |
-| `fil_eau_amont` | `FilEauAmont` | nombre, `uom="m"` |  | — |
-| `fil_eau_aval` | `FilEauAval` | nombre, `uom="m"` |  | — |
-| `precision_xy` | `PrecisionXY` | code de la liste `precision` |  | `PrecisionXY` |
-| `precision_z` | `PrecisionZ` | code de la liste `precision` |  | `PrecisionZ` |
-| `commentaire` | `Commentaire` | texte |  | — |
-| `geom` | `Geometrie` | `gml:LineString` | oui | `Geometrie` |
-
-</details>
-
-<details>
-<summary><b><code>anc_regard</code> → <code>Regard</code></b> · inspiré de Regard</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `id_filiere` | `filiere` | lien `xlink:href` | oui | `reseau` |
-| `organisme` | `Organisme` | texte |  | — |
-| `date_dessin` | `DateDessin` | date |  | — |
-| `type` | `Type` | code de type | oui | `Fonction` |
-| `constat` | `Constat` | code de la liste `constat` |  | — |
-| `etat_service` | `Statut` | code de la liste `etat_service` |  | `Statut` |
-| `type_reseau` | `TypeReseau` | code de la liste `type_reseau` |  | — |
-| `volume_m3` | `Volume` | nombre, `uom="m3"` |  | — |
-| `rotation` | `Rotation` | nombre, `uom="deg"` |  | — |
-| `taille_m` | `Taille` | nombre, `uom="m"` |  | — |
-| `precision_xy` | `PrecisionXY` | code de la liste `precision` |  | `PrecisionXY` |
-| `precision_z` | `PrecisionZ` | code de la liste `precision` |  | `PrecisionZ` |
-| `commentaire` | `Commentaire` | texte |  | `Commentaire` |
-| `geom` | `Geometrie` | `gml:Point` | oui | `Geometrie` |
-
-</details>
-
-<details>
-<summary><b><code>anc_evacuation</code> → <code>Evacuation</code></b> · inspiré de Conteneur ou NoeudReseau</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `id_filiere` | `filiere` | lien `xlink:href` | oui | `reseau` |
-| `organisme` | `Organisme` | texte |  | — |
-| `date_dessin` | `DateDessin` | date |  | — |
-| `type` | `Type` | code de type | oui | — |
-| `constat` | `Constat` | code de la liste `constat` |  | — |
-| `etat_service` | `Statut` | code de la liste `etat_service` |  | `Statut` |
-| `surface_m2` | `Superficie` | nombre, `uom="m2"` |  | — |
-| `nb_tranchees` | `NombreTranchees` | nombre entier |  | — |
-| `milieu` | `Milieu` | code de la liste `milieu` |  | — |
-| `rotation` | `Rotation` | nombre, `uom="deg"` |  | — |
-| `taille_m` | `Taille` | nombre, `uom="m"` |  | — |
-| `precision_xy` | `PrecisionXY` | code de la liste `precision` |  | `PrecisionXY` |
-| `precision_z` | `PrecisionZ` | code de la liste `precision` |  | `PrecisionZ` |
-| `commentaire` | `Commentaire` | texte |  | — |
-| `geom` | `Geometrie` | `gml:Point` | oui | `Geometrie` |
-
-</details>
-
-<details>
-<summary><b><code>anc_ventilation</code> → <code>Ventilation</code></b> · inspiré de NoeudReseau</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `id_filiere` | `filiere` | lien `xlink:href` | oui | `reseau` |
-| `organisme` | `Organisme` | texte |  | — |
-| `date_dessin` | `DateDessin` | date |  | — |
-| `type` | `Type` | code de type | oui | — |
-| `constat` | `Constat` | code de la liste `constat` |  | — |
-| `etat_service` | `Statut` | code de la liste `etat_service` |  | `Statut` |
-| `rotation` | `Rotation` | nombre, `uom="deg"` |  | — |
-| `taille_m` | `Taille` | nombre, `uom="m"` |  | — |
-| `precision_xy` | `PrecisionXY` | code de la liste `precision` |  | `PrecisionXY` |
-| `precision_z` | `PrecisionZ` | code de la liste `precision` |  | `PrecisionZ` |
-| `commentaire` | `Commentaire` | texte |  | — |
-| `geom` | `Geometrie` | `gml:Point` | oui | `Geometrie` |
-
-</details>
-
-<details>
-<summary><b><code>anc_pretraitement</code> → <code>Pretraitement</code></b> · inspiré de Conteneur</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `id_filiere` | `filiere` | lien `xlink:href` | oui | `reseau` |
-| `organisme` | `Organisme` | texte |  | — |
-| `date_dessin` | `DateDessin` | date |  | — |
-| `type` | `Type` | code de type | oui | — |
-| `constat` | `Constat` | code de la liste `constat` |  | — |
-| `etat_service` | `Statut` | code de la liste `etat_service` |  | `Statut` |
-| `materiau` | `Materiau` | code de la liste `materiau` |  | — |
-| `volume_m3` | `Volume` | nombre, `uom="m3"` |  | — |
-| `annee_pose` | `AnneePose` | nombre entier |  | — |
-| `rotation` | `Rotation` | nombre, `uom="deg"` |  | — |
-| `taille_m` | `Taille` | nombre, `uom="m"` |  | — |
-| `precision_xy` | `PrecisionXY` | code de la liste `precision` |  | `PrecisionXY` |
-| `precision_z` | `PrecisionZ` | code de la liste `precision` |  | `PrecisionZ` |
-| `commentaire` | `Commentaire` | texte |  | — |
-| `geom` | `Geometrie` | `gml:Point` | oui | `Geometrie` |
-
-</details>
-
-<details>
-<summary><b><code>anc_traitement</code> → <code>Traitement</code></b> · inspiré de Conteneur</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `id_filiere` | `filiere` | lien `xlink:href` | oui | `reseau` |
-| `organisme` | `Organisme` | texte |  | — |
-| `date_dessin` | `DateDessin` | date |  | — |
-| `type` | `Type` | code de type | oui | — |
-| `constat` | `Constat` | code de la liste `constat` |  | — |
-| `etat_service` | `Statut` | code de la liste `etat_service` |  | `Statut` |
-| `annee_pose` | `AnneePose` | nombre entier |  | — |
-| `surface_m2` | `Superficie` | nombre, `uom="m2"` |  | — |
-| `longueur_m` | `Longueur` | nombre, `uom="m"` |  | — |
-| `largeur_m` | `Largeur` | nombre, `uom="m"` |  | — |
-| `nb_tranchees` | `NombreTranchees` | nombre entier |  | — |
-| `tranchee_long_m` | `LongueurTranchee` | nombre, `uom="m"` |  | — |
-| `tranchee_larg_m` | `LargeurTranchee` | nombre, `uom="m"` |  | — |
-| `rotation` | `Rotation` | nombre, `uom="deg"` |  | — |
-| `taille_m` | `Taille` | nombre, `uom="m"` |  | — |
-| `precision_xy` | `PrecisionXY` | code de la liste `precision` |  | `PrecisionXY` |
-| `precision_z` | `PrecisionZ` | code de la liste `precision` |  | `PrecisionZ` |
-| `commentaire` | `Commentaire` | texte |  | — |
-| `geom` | `Geometrie` | `gml:Point` | oui | `Geometrie` |
-
-</details>
-
-<details>
-<summary><b><code>anc_dispositif_agree</code> → <code>DispositifAgree</code></b> · inspiré de Conteneur et Materiel</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `id_filiere` | `filiere` | lien `xlink:href` | oui | `reseau` |
-| `organisme` | `Organisme` | texte |  | — |
-| `date_dessin` | `DateDessin` | date |  | — |
-| `capacite_eh` | `CapaciteEH` | nombre entier |  | — |
-| `type` | `Type` | code de type | oui | — |
-| `constat` | `Constat` | code de la liste `constat` |  | — |
-| `etat_service` | `Statut` | code de la liste `etat_service` |  | `Statut` |
-| `annee_pose` | `AnneePose` | nombre entier |  | — |
-| `fabricant` | `Fabricant` | texte |  | `Materiel.Fabricant` |
-| `modele` | `Modele` | texte |  | `Materiel.Modele` |
-| `num_agrement` | `NumeroAgrement` | texte |  | — |
-| `rotation` | `Rotation` | nombre, `uom="deg"` |  | — |
-| `taille_m` | `Taille` | nombre, `uom="m"` |  | — |
-| `precision_xy` | `PrecisionXY` | code de la liste `precision` |  | `PrecisionXY` |
-| `precision_z` | `PrecisionZ` | code de la liste `precision` |  | `PrecisionZ` |
-| `commentaire` | `Commentaire` | texte |  | — |
-| `geom` | `Geometrie` | `gml:Point` | oui | `Geometrie` |
-
-</details>
-
-<details>
-<summary><b><code>anc_environnement</code> → <code>Environnement</code></b> · propre à l'ANC</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `id_filiere` | `filiere` | lien `xlink:href` | oui | `reseau` |
-| `organisme` | `Organisme` | texte |  | — |
-| `date_dessin` | `DateDessin` | date |  | — |
-| `type` | `Type` | code de type | oui | — |
-| `constat` | `Constat` | code de la liste `constat` |  | — |
-| `etat_service` | `Statut` | code de la liste `etat_service` |  | `Statut` |
-| `eau_consommation` | `EauConsommation` | code de la liste `eau_consommation` |  | — |
-| `rotation` | `Rotation` | nombre, `uom="deg"` |  | — |
-| `taille_m` | `Taille` | nombre, `uom="m"` |  | — |
-| `precision_xy` | `PrecisionXY` | code de la liste `precision` |  | `PrecisionXY` |
-| `precision_z` | `PrecisionZ` | code de la liste `precision` |  | `PrecisionZ` |
-| `commentaire` | `Commentaire` | texte |  | — |
-| `geom` | `Geometrie` | `gml:Point` | oui | `Geometrie` |
-
-</details>
-
-<details>
-<summary><b><code>anc_contour</code> → <code>GeometrieSupplementaire</code></b> · inspiré de GeometrieSupplementaire</summary>
-
-| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |
-|---|---|---|:---:|---|
-| `id` | `gml:id` | attribut : `id` suivi du GUID | oui | `gml:id` |
-| `id_ouvrage` | `geometriesupplementaire` | lien inversé : écrit dans l'ouvrage, vers son contour | oui | `geometriesupplementaire` |
-| `commentaire` | `Commentaire` | texte |  | `Commentaire` |
-| `geom` | `Surface2D` | `gml:Polygon` | oui | `Surface2.5D` |
-
-</details>
-<!-- FIN:CORRESPONDANCE -->
+[CHAMPS.md](CHAMPS.md#des-champs-aux-éléments) donne la correspondance champ par champ, du GeoPackage au GML et à StaR-Elec.
 
 ### Des types et des valeurs
 
@@ -1144,6 +675,7 @@ Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit 
 | [`telechargement/flash_anc_modele.gpkg`](telechargement/flash_anc_modele.gpkg) | Le modèle vide, à remplir. Les icônes et les listes de choix sont déjà dedans. |
 | [`telechargement/flash_anc_exemple.gpkg`](telechargement/flash_anc_exemple.gpkg) | Trois filières entièrement fictives, pour voir le résultat. |
 | [`telechargement/flash_anc_demonstration.gpkg`](telechargement/flash_anc_demonstration.gpkg) | Les 30 filières fictives de la section [Exemples de filières](#exemples-de-filières). [Vue d'ensemble en une image](images/demonstration.png). |
+| [`CHAMPS.md`](CHAMPS.md) | Tous les champs, les listes de valeurs et la correspondance champ par champ. |
 | [`telechargement/flash_anc.xsd`](telechargement/flash_anc.xsd) | Le schéma du GML d'échange, version 0.3. |
 | [`telechargement/flash_anc_exemple.gml`](telechargement/flash_anc_exemple.gml) | Les trois mêmes filières fictives, en GML. |
 | [`outils/gpkg_vers_gml.py`](outils/gpkg_vers_gml.py) | Le convertisseur du GeoPackage vers le GML. |
@@ -1189,7 +721,7 @@ StaR-Eau connaît les canalisations et les regards, mais pas la fosse toutes eau
 ## Limites de la version 0.3
 
 - **Compatible ne veut pas dire conforme.** Flash-ANC s'inspire de StaR-Eau et de StaR-Elec. Un fichier Flash-ANC n'est conforme ni à l'un ni à l'autre, même en GML.
-- **Pas de suivi des changements.** Un fichier donne un état complet. Il ne dit pas quels ouvrages ont été ajoutés, modifiés ou supprimés.
+- **Pas de suivi des changements.** Un fichier donne un état complet. Un ouvrage ou une conduite peut dire qui l'a changé en dernier et quand, mais pas ce qui a changé. Il n'y a ni historique ni trace des suppressions.
 - **Pas de données d'étude.** La perméabilité du sol, le dimensionnement et la nappe n'ont pas de champ.
 - **Pas encore d'échange direct avec un logiciel métier**, Septik compris. Les outils livrés convertissent le GeoPackage en GML, et inversement.
 - **Le numéro de version est dans le GML, pas dans le GeoPackage.**
@@ -1243,7 +775,7 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 
 | Version | Date | Contenu |
 |---|---|---|
-| **0.3** | 27/12/2026 | La filière, chaque ouvrage et chaque conduite disent quel organisme les a dessinés et à quelle date : champs `organisme` et `date_dessin`, obligatoires sur la filière. Les fichiers 0.1 et 0.2 restent lisibles ; il faut alors compléter ces deux champs avant de renvoyer la filière. |
+| **0.3** | 27/12/2026 | La filière, chaque ouvrage et chaque conduite disent quel organisme les a dessinés et à quelle date : champs `organisme` et `date_dessin`, obligatoires sur la filière. Un GML 0.1 ou 0.2 se lit toujours ; il faut alors remplir ces deux champs avant de renvoyer la filière. Dans un GeoPackage 0.1 ou 0.2, ajoutez-les à `anc_filiere` et remplissez-les avant d'exporter. |
 | **0.2** | 27/12/2026 | Ajout de ce qui entoure l'installation : table `anc_environnement`, 23 types (maison, puits, source, arbre…), champ `eau_consommation`. Le format compte 101 types et 90 icônes. Les fichiers 0.1 restent lisibles. |
 | **0.1** | 27/12/2026 | Première proposition : 78 types, 67 icônes, GeoPackage modèle, schéma GML, convertisseurs dans les deux sens, sorties GeoJSON et CSV |
 
@@ -1267,6 +799,8 @@ Tant que la version commence par 0, **tout peut changer**, y compris les codes. 
 | **WKT** | Façon d'écrire une géométrie en texte, par exemple `POINT (700000 6600000)` |
 | **XSD** | Schéma qui décrit ce qu'un fichier XML doit contenir |
 | **GUID** | Identifiant unique, créé par l'ordinateur |
+| **Code INSEE** | Numéro de la commune, sur 5 caractères. Ce n'est pas le code postal. |
+| **IDU** | Identifiant d'une parcelle au cadastre, sur 14 caractères |
 | **Récolement** | Plan relevé après les travaux, avec des positions mesurées |
 | **Lambert 93** | Système de coordonnées officiel de la France métropolitaine (EPSG:2154) |
 | **CNIG** | Conseil national de l'information géolocalisée |

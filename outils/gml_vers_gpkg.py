@@ -16,7 +16,6 @@ GML, XLINK, ANC = "{http://www.opengis.net/gml/3.2}", "{http://www.w3.org/1999/x
 TABLE = {c: t for t, (c, _e) in gv.CLASSES.items()}
 CHAMP = {n: (c, u) for c, (n, u) in gv.ELEMENTS.items()}
 LIEN = {n: c for c, n in gv.LIENS.items()}
-LISTE = {"precision_xy": "precision", "precision_z": "precision"}
 FORME = {"anc_canalisation": ("LineString", 2), "anc_contour": ("Polygon", 4)}
 
 class Erreurs(Exception): pass
@@ -54,7 +53,7 @@ def lire(entree, champs, listes):
                 if v != (ancienne or gv.VERSION): ko.append("version du modèle : %s, au lieu de %s" % (v, ancienne or gv.VERSION))
                 continue
             if nom not in TABLE: ko.append("%s : classe inconnue" % nom); continue
-            table, i = TABLE[nom], o.get(GML + "id", ""); ou = "%s %s" % (nom, i or "sans identifiant"); vals, wkt, info = {}, None, champs[table]
+            table, i = TABLE[nom], o.get(GML + "id", ""); ou = "%s %s" % (nom, i or "sans identifiant"); vals, wkt, info, illisibles = {}, None, champs[table], set()
             if not i: ko.append(ou)
             elif i in table_de: ko.append("%s : identifiant en double" % ou)
             table_de[i] = table; vals["id"] = i[2:] if re.match("id.", i) else i
@@ -63,7 +62,7 @@ def lire(entree, champs, listes):
                 if n in ("geometriesupplementaire", *LIEN):
                     h = e.get(XLINK + "href", "")
                     if not h.startswith("#"): ko.append("%s : lien %s incorrect" % (ou, n)); continue
-                    liens.append((ou, n, h[1:]))
+                    liens.append((ou, n, h[1:], table))
                     if n == "geometriesupplementaire":
                         if h[1:] in contour_de: ko.append("%s : contour déjà pris par un autre ouvrage" % ou)
                         contour_de[h[1:]] = vals["id"]
@@ -79,24 +78,29 @@ def lire(entree, champs, listes):
                 if c in vals: ko.append("%s : élément %s en double" % (ou, n)); continue
                 if not t: ko.append("%s : élément %s vide" % (ou, n)); continue
                 if u and e.get("uom") != u: ko.append("%s : %s en « %s », unité attendue « %s »" % (ou, n, e.get("uom"), u)); continue
-                codes = listes.get(table + ".type" if c == "type" else LISTE.get(c, c))
-                if codes and t not in codes: ko.append("%s : code inconnu « %s » dans %s" % (ou, t, n)); continue
-                try: vals[c] = gv.jour(t) if c in gv.DATES else info[c][0](t)
-                except ValueError: ko.append("%s : %s n'est pas %s valable (%s)" % (ou, n, "une date" if c in gv.DATES else "un nombre", t))
+                try: vals[c] = info[c][0](t)
+                except ValueError: illisibles.add(c); ko.append("%s : %s n'est pas un nombre valable (%s)" % (ou, n, t))
             if wkt is None and not any(ou in k for k in ko): ko.append("%s : pas de géométrie" % ou)
-            objets.append((table, vals, wkt, i, ou))
-    for ou, n, cible in liens:
+            objets.append((table, vals, wkt, i, ou, illisibles))
+    for ou, n, cible, source in liens:
         attendu = table_de.get(cible)
-        if attendu is None: ko.append("%s : %s mène à un objet absent (%s)" % (ou, n, cible))
-        elif n == "filiere" and attendu != "anc_filiere" or n == "geometriesupplementaire" and attendu != "anc_contour" or n.startswith("ouvrage") and attendu in ("anc_filiere", "anc_contour", "anc_canalisation"): ko.append("%s : %s mène à un objet du mauvais type (%s)" % (ou, n, cible))
-    for table, vals, _w, i, ou in objets:
+        if n == "geometriesupplementaire":   # lien inversé : écrit dans l'ouvrage, il donne id_ouvrage au contour
+            motif = "absent" if attendu is None else "type" if attendu != "anc_contour" or gv.lien_faux("id_ouvrage", source) else None
+        else: motif = gv.lien_faux(LIEN[n], attendu)
+        if motif == "absent": ko.append("%s : %s mène à un objet absent (%s)" % (ou, n, cible))
+        elif motif: ko.append("%s : %s mène à un objet du mauvais type (%s)" % (ou, n, cible))
+    for table, vals, _w, i, ou, illisibles in objets:   # les mêmes règles que l'export
         if table == "anc_contour" and i in contour_de: vals["id_ouvrage"] = contour_de[i]
-        for c, (_t, obl) in champs[table].items():
-            if ancienne and table == "anc_filiere" and c in gv.SIGNATURE: continue   # ces versions ne demandaient pas qui a dessiné
-            if obl and c not in vals and not any(ou in k and "code inconnu" in k for k in ko): ko.append("%s : %s manque" % (ou, "aucun ouvrage ne désigne ce contour, id_ouvrage" if c == "id_ouvrage" else c))
+        for c, motif in gv.fautes(table, vals, champs[table], listes, bool(ancienne)):
+            if c in illisibles: continue
+            n = gv.ELEMENTS.get(c, (c,))[0]
+            if motif == "manque": ko.append("%s : %s manque" % (ou, "aucun ouvrage ne désigne ce contour, id_ouvrage" if c == "id_ouvrage" else c))
+            elif motif == "code": ko.append("%s : code inconnu « %s » dans %s" % (ou, vals[c], n))
+            elif motif == "date": ko.append("%s : %s n'est pas une date valable (%s)" % (ou, n, vals[c]))
+            else: ko.append("%s : %s n'est pas un code INSEE de 5 caractères, comme 03066 ou 2A004 (%s)" % (ou, n, vals[c]))
     if not objets: ko.append("aucune donnée Flash-ANC dans ce fichier")
     if ko: raise Erreurs(ko)
-    return [(t, v, w) for t, v, w, _i, _o in objets]
+    return [(t, v, w) for t, v, w, _i, _o, _x in objets]
 
 def permettre_vides(couche):
     """Fichier 0.1 ou 0.2 : on ne sait pas qui a dessiné ni quand. Les deux champs restent vides, à remplir ensuite ; rien n'est inventé."""
@@ -111,11 +115,7 @@ def convertir(entree, sortie, modele=MODELE):
     from osgeo import gdal, ogr
     ogr.UseExceptions(); sortie = Path(sortie)
     if sortie.exists(): raise Erreurs(["%s existe déjà : choisissez un autre nom" % sortie])
-    ds = gdal.OpenEx(str(modele), gdal.OF_VECTOR | gdal.OF_READONLY); T = {ogr.OFTInteger: int, ogr.OFTReal: float}; champs, listes = {}, {}
-    for table in gv.CLASSES:
-        d = ds.GetLayerByName(table).GetLayerDefn(); champs[table] = {f.GetName(): (T.get(f.GetType(), str), not f.IsNullable()) for f in (d.GetFieldDefn(k) for k in range(d.GetFieldCount()))}
-    for f in ds.GetLayerByName("anc_liste_valeurs"): listes.setdefault(f["liste"], set()).add(f["code"])
-    ds = None; objets = lire(entree, champs, listes)
+    objets = lire(entree, *gv.modele_lu(modele))
     tmp = sortie.with_name(sortie.stem + "_en_cours.gpkg"); shutil.copyfile(modele, tmp)
     try:
         ds = gdal.OpenEx(str(tmp), gdal.OF_VECTOR | gdal.OF_UPDATE)

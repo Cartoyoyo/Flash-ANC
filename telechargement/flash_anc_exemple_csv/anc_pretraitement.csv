@@ -1,4 +1,4 @@
 ﻿id;id_filiere;type;constat;etat_service;organisme;date_dessin;volume_m3;materiau;annee_pose;rotation;taille_m;precision_xy;precision_z;commentaire;wkt
 7078ea2a-dcd0-5904-98cc-e78ac572bd26;16a730de-de1c-51da-ac16-0e3f00f49d18;bac_a_graisse;vu;en_service;SPANC fictif;2026-03-10;0,2;;;90,0;;;;;POINT (700000 6600005)
 2326b5ff-2306-5f32-8593-30859cac7d54;16a730de-de1c-51da-ac16-0e3f00f49d18;fosse_toutes_eaux;vu;en_service;SPANC fictif;2026-03-10;3,0;pe;2012;;;;;;POINT (700006 6600000)
-403548aa-c05b-5df0-9e2d-a2bae327b19e;b412cd50-ffc8-5889-8ea2-cdd7f32e8238;fosse_toutes_eaux_prefiltre;;projete;Bureau d'études fictif;2026-05-05;3,0;beton;2008;;;;;;POINT (700006 6599971)
+403548aa-c05b-5df0-9e2d-a2bae327b19e;b412cd50-ffc8-5889-8ea2-cdd7f32e8238;fosse_toutes_eaux_prefiltre;;projete;Bureau d'études fictif;2026-05-05;3,0;beton;;;;;;;POINT (700006 6599971)

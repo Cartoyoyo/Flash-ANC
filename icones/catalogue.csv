@@ -25,7 +25,7 @@ regard;anc_regard;caniveau;Caniveau (grille à lamelles);Cheminement;caniveau;re
 regard;anc_regard;collecteur_pluvial;Collecteur / caniveau pluvial;Cheminement;collecteur_pluvial;regard/collecteur_pluvial.svg;2.0;E:6.0,50.0 S:94.0,50.0
 regard;anc_regard;vanne;Vanne bidirectionnelle;NoeudReseau;vanne;regard/vanne.svg;1.5;E:6.0,50.0 S:94.0,50.0
 regard;anc_regard;pompe_relevage;Pompe de relevage;NoeudReseau;pompe_relevage;regard/pompe_relevage.svg;2.0;E:6.0,50.0 S:94.0,50.0
-regard;anc_regard;chasse_auget;Chasse à auger;Conteneur;chasse_a_auger;regard/chasse_auget.svg;2.66;E:6.0,50.0 S:94.0,50.0
+regard;anc_regard;chasse_auget;Chasse à auget;Conteneur;chasse_a_auger;regard/chasse_auget.svg;2.66;E:6.0,50.0 S:94.0,50.0
 evacuation;anc_evacuation;rejet;Rejet;NoeudReseau;rejet;evacuation/rejet.svg;2.0;E:5.0,50.0
 evacuation;anc_evacuation;puits_infiltration;Puits d'infiltration;Conteneur;puits_infiltration;evacuation/puits_infiltration.svg;2.0;E:6.5,50.0 S:93.5,50.0
 evacuation;anc_evacuation;puits_perdu;Puits perdu;Conteneur;puits_perdu;evacuation/puits_perdu.svg;2.0;E:6.0,50.0 S:94.0,50.0
