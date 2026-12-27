@@ -1036,9 +1036,7 @@ StaR-Eau connaît les canalisations et les regards, mais pas la fosse toutes eau
 
 **4. Écarter ce qui ne s'échange pas.** Les contrôles, avis, rapports, photos, factures et personnes restent dans le logiciel de chaque service.
 
-**5. Redessiner les icônes.** 46 icônes sur 67 ont été refaites pour Flash-ANC : vues de dessus, trait simple, lettres lisibles. Les filtres à sable, à zéolite et plantés, les lits et les tertres partagent le même carré. Les tranchées d'épandage et d'infiltration ont aussi la même taille.
-
-**6. Supprimer les redites.** Septik a 80 types dans ces familles. Deux tailles de tranchées d'épandage (5 × 12 m et 6 × 11 m) sont regroupées sous `tranchees_epandage`, car les dimensions ont leurs champs.
+**5. Supprimer les redites.** Septik a 80 types dans ces familles. Deux tailles de tranchées d'épandage (5 × 12 m et 6 × 11 m) sont regroupées sous `tranchees_epandage`, car les dimensions ont leurs champs.
 
 ## Limites de la version 0.1
 
