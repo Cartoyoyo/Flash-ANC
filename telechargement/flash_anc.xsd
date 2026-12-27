@@ -7,9 +7,18 @@
  <enumeration value="recolement"><annotation><documentation>Plan de récolement</documentation></annotation></enumeration>
 </restriction></simpleType>
 <simpleType name="DessineParValue"><restriction base="string">
- <enumeration value="bureau_etudes"><annotation><documentation>Bureau d'études</documentation></annotation></enumeration>
- <enumeration value="prestataire"><annotation><documentation>Prestataire</documentation></annotation></enumeration>
  <enumeration value="spanc"><annotation><documentation>SPANC</documentation></annotation></enumeration>
+ <enumeration value="delegataire"><annotation><documentation>Délégataire de service public</documentation></annotation></enumeration>
+ <enumeration value="bureau_etudes"><annotation><documentation>Bureau d'études</documentation></annotation></enumeration>
+ <enumeration value="maitre_oeuvre"><annotation><documentation>Architecte ou maître d'œuvre</documentation></annotation></enumeration>
+ <enumeration value="constructeur"><annotation><documentation>Constructeur</documentation></annotation></enumeration>
+ <enumeration value="installateur"><annotation><documentation>Installateur</documentation></annotation></enumeration>
+ <enumeration value="fabricant"><annotation><documentation>Fabricant</documentation></annotation></enumeration>
+ <enumeration value="entretien"><annotation><documentation>Entretien ou vidange</documentation></annotation></enumeration>
+ <enumeration value="geometre"><annotation><documentation>Géomètre</documentation></annotation></enumeration>
+ <enumeration value="collectivite"><annotation><documentation>Collectivité</documentation></annotation></enumeration>
+ <enumeration value="particulier"><annotation><documentation>Particulier</documentation></annotation></enumeration>
+ <enumeration value="prestataire"><annotation><documentation>Prestataire</documentation></annotation></enumeration>
  <enumeration value="autre"><annotation><documentation>Autre</documentation></annotation></enumeration>
 </restriction></simpleType>
 <simpleType name="ConstatValue"><restriction base="string">

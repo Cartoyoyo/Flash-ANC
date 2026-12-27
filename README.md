@@ -431,7 +431,7 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | **Identifiants** | Chaque objet a un `id` unique, de type GUID. QGIS le remplit tout seul. Il ne change jamais, même si l'objet est déplacé. |
 | **Rattachement** | Chaque ouvrage et chaque conduite porte l'`id` de sa filière dans `id_filiere`. |
 | **Champs obligatoires** | `id`, `id_filiere`, `type`, `nature_plan`, `insee_commune`, `id_ouvrage` pour un contour, et sur la filière `organisme` et `date_dessin`. Si l'un d'eux est vide, QGIS affiche une phrase et refuse l'objet. Il refuse aussi un code INSEE mal écrit. Tous les autres champs peuvent rester vides. |
-| **Qui a dessiné** | Sur la filière : le métier dans `dessine_par`, le nom du service ou de l'entreprise dans `organisme` (**obligatoire**). Ne pas écrire le nom du technicien. Si le propriétaire a dessiné lui-même, écrire « Particulier ». |
+| **Qui a dessiné** | Sur la filière : le métier dans `dessine_par` ([13 choix](CHAMPS.md#les-métiers)), le nom du service ou de l'entreprise dans `organisme` (**obligatoire**). Ne pas écrire le nom du technicien. Si le propriétaire a dessiné lui-même, écrire « Particulier ». |
 | **Date du dessin** | **Obligatoire.** Dans `date_dessin`, écrite AAAA-MM-JJ : `2026-12-27`. C'est le jour où le schéma a été dessiné, pas celui de l'envoi. |
 | **Schéma repris par un autre** | La filière garde l'organisme et la date du premier dessin. L'ouvrage ou la conduite ajouté ou modifié prend l'organisme et la date de celui qui l'a changé. Le reste garde les siens. Sur un ouvrage ou une conduite, ces deux champs peuvent rester vides : ce sont alors ceux de la filière. |
 | **Filière à l'étude** | Mettre `etat_service` = `projete` sur chaque ouvrage et chaque conduite, et laisser `constat` vide : il n'y a encore rien à voir. |
@@ -787,7 +787,7 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 
 | Version | Date | Contenu |
 |---|---|---|
-| **1.0** | 27/12/2026 | Première version stable. Mêmes tables, champs et codes que la 0.3. Les contrôles sont plus stricts : nombres impossibles et positions hors de France métropolitaine sont refusés à la conversion. Les GML 0.1, 0.2 et 0.3 se lisent toujours. |
+| **1.0** | 27/12/2026 | Première version stable. Mêmes tables et champs que la 0.3. La liste des métiers (`dessine_par`) passe de 4 à 13, sans changer les 4 codes d'avant. Les contrôles sont plus stricts : nombres impossibles et positions hors de France métropolitaine sont refusés à la conversion. Les GML 0.1, 0.2 et 0.3 se lisent toujours. |
 | **0.3** | 27/12/2026 | La filière, chaque ouvrage et chaque conduite disent quel organisme les a dessinés et à quelle date : champs `organisme` et `date_dessin`, obligatoires sur la filière. Un GML 0.1 ou 0.2 se lit toujours ; il faut alors remplir ces deux champs avant de renvoyer la filière. Dans un GeoPackage 0.1 ou 0.2, ajoutez-les à `anc_filiere` et remplissez-les avant d'exporter. Les conduites ont leur propre liste de matériaux. |
 | **0.2** | 27/12/2026 | Ajout de ce qui entoure l'installation : table `anc_environnement`, 23 types (maison, puits, source, arbre…), champ `eau_consommation`. Le format compte 101 types et 90 icônes. Les fichiers 0.1 restent lisibles. |
 | **0.1** | 27/12/2026 | Première proposition : 78 types, 67 icônes, GeoPackage modèle, schéma GML, convertisseurs dans les deux sens, sorties GeoJSON et CSV |

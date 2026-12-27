@@ -4,6 +4,7 @@ Version 1.0. [Retour au README](README.md)
 
 - [Tous les champs, table par table](#tous-les-champs-table-par-table)
 - [Toutes les listes de valeurs](#toutes-les-listes-de-valeurs)
+- [Les métiers](#les-métiers)
 - [Des champs aux éléments](#des-champs-aux-éléments)
 
 ## Tous les champs, table par table
@@ -247,7 +248,7 @@ Les listes des types sont dans [Les codes et les icônes](README.md#les-codes-et
 | Liste | Valeurs |
 |---|---|
 | `nature_plan` | `schema_indicatif` (Schéma indicatif), `recolement` (Plan de récolement) |
-| `dessine_par` | `bureau_etudes` (Bureau d'études), `prestataire` (Prestataire), `spanc` (SPANC), `autre` (Autre) |
+| `dessine_par` | `spanc` (SPANC), `delegataire` (Délégataire de service public), `bureau_etudes` (Bureau d'études), `maitre_oeuvre` (Architecte ou maître d'œuvre), `constructeur` (Constructeur), `installateur` (Installateur), `fabricant` (Fabricant), `entretien` (Entretien ou vidange), `geometre` (Géomètre), `collectivite` (Collectivité), `particulier` (Particulier), `prestataire` (Prestataire), `autre` (Autre) |
 | `constat` | `vu` (Vu sur place), `suppose` (Supposé) |
 | `etat_service` | `projete` (Projeté), `en_service` (En service), `abandon` (Hors service) |
 | `type_reseau` | `assaeu` (Eaux usées), `assaep` (Eaux pluviales), `assaru` (Mixte) |
@@ -259,6 +260,26 @@ Les listes des types sont dans [Les codes et les icônes](README.md#les-codes-et
 | `eau_consommation` | `oui` (Oui), `non` (Non) |
 | `precision` | `A` (Classe A), `B` (Classe B), `C` (Classe C) |
 <!-- FIN:VALEURS -->
+
+## Les métiers
+
+`dessine_par` dit le métier de celui qui a dessiné la filière. Le nom du service ou de l'entreprise s'écrit dans `organisme`.
+
+| Code | Métier | Qui c'est |
+|---|---|---|
+| `spanc` | SPANC | Le service public, quand la collectivité le gère elle-même |
+| `delegataire` | Délégataire de service public | L'entreprise qui gère le service à la place de la collectivité, avec un contrat de délégation |
+| `bureau_etudes` | Bureau d'études | Il conçoit la filière |
+| `maitre_oeuvre` | Architecte ou maître d'œuvre | Il dessine le projet de la maison |
+| `constructeur` | Constructeur | Il construit la maison, filière comprise |
+| `installateur` | Installateur | Le terrassier ou l'entreprise qui pose la filière |
+| `fabricant` | Fabricant | Il fabrique la cuve ou le dispositif agréé |
+| `entretien` | Entretien ou vidange | Le vidangeur, l'entreprise de maintenance |
+| `geometre` | Géomètre | Il relève le plan après les travaux |
+| `collectivite` | Collectivité | La commune ou son service SIG, hors SPANC |
+| `particulier` | Particulier | Le propriétaire dessine lui-même. Écrire « Particulier » dans `organisme`, jamais son nom |
+| `prestataire` | Prestataire | Une autre entreprise, par exemple celle qui contrôle pour le SPANC |
+| `autre` | Autre | Aucun métier de cette liste |
 
 ## Des champs aux éléments
 

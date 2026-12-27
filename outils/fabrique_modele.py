@@ -32,7 +32,7 @@ FAMILLE = {"conduites": "conduites", "regards": "regard", "autour": "environneme
 TABLES = {g[0]: g[2] for g in fc.GROUPES}
 LISTES = {
  "nature_plan": [("schema_indicatif", "Schéma indicatif"), ("recolement", "Plan de récolement")],
- "dessine_par": [("bureau_etudes", "Bureau d'études"), ("prestataire", "Prestataire"), ("spanc", "SPANC"), ("autre", "Autre")],
+ "dessine_par": [("spanc", "SPANC"), ("delegataire", "Délégataire de service public"), ("bureau_etudes", "Bureau d'études"), ("maitre_oeuvre", "Architecte ou maître d'œuvre"), ("constructeur", "Constructeur"), ("installateur", "Installateur"), ("fabricant", "Fabricant"), ("entretien", "Entretien ou vidange"), ("geometre", "Géomètre"), ("collectivite", "Collectivité"), ("particulier", "Particulier"), ("prestataire", "Prestataire"), ("autre", "Autre")],
  "constat": [("vu", "Vu sur place"), ("suppose", "Supposé")],
  "etat_service": [("projete", "Projeté"), ("en_service", "En service"), ("abandon", "Hors service")],
  "type_reseau": [("assaeu", "Eaux usées"), ("assaep", "Eaux pluviales"), ("assaru", "Mixte")],
