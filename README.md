@@ -92,7 +92,7 @@ flowchart LR
 | **Prestataire** | Le schéma relevé sur le terrain ou après travaux | Le schéma connu du SPANC, avant sa visite | Savoir où sont les ouvrages, et rendre un travail directement utilisable |
 | **SPANC** | Le schéma qu'il possède | Les schémas des bureaux d'études et des prestataires | Une base homogène, sans ressaisie |
 
-Ces échanges sont **visés**, pas encore en service : aucun logiciel métier publié ne lit le format à ce jour. Un plugin QGIS, SchémANC, le lit et l'écrit : voir [Les logiciels compatibles](#les-logiciels-compatibles).
+Ces échanges sont **visés**, pas encore en service : aucun logiciel métier publié ne lit le format à ce jour. Un plugin QGIS, [SchémANC](https://github.com/Cartoyoyo/SchemANC), le lit et l'écrit : voir [Les logiciels compatibles](#les-logiciels-compatibles).
 
 ### Un exemple d'échange
 
@@ -647,7 +647,7 @@ La première ligne crée un fichier GeoJSON. La seconde crée un dossier de fich
 
 | Logiciel | Ce qu'il fait avec Flash-ANC | Disponibilité |
 |---|---|---|
-| **SchémANC**, plugin gratuit pour QGIS 3.44 et 4 (licence GPL v3) | Dessine une filière avec les icônes du format, lit le GML et le GeoPackage, écrit le GML et le GeoPackage, imprime le plan en PDF | En essai, pas encore publié |
+| [**SchémANC**](https://github.com/Cartoyoyo/SchemANC), plugin gratuit pour QGIS 3.44 et 4 (licence GPL v3) | Dessine une filière avec les icônes du format, lit le GML et le GeoPackage, écrit le GML et le GeoPackage, imprime le plan en PDF | Version 1.0, publiée sur GitHub |
 
 SchémANC a le même auteur que Flash-ANC. Votre logiciel lit ou écrit le format ? Signalez-le dans les [« Issues »](https://github.com/Cartoyoyo/Flash-ANC/issues) pour l'ajouter ici.
 
