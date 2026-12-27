@@ -1028,7 +1028,7 @@ Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit 
 
 | Source | Ce que Flash-ANC reprend |
 |---|---|
-| **Septik ANC** | Les types d'ouvrages, les familles et 21 icônes |
+| **Septik ANC** | Les types d'ouvrages et les familles |
 | **StaR-Elec** | L'organisation : ouvrage en point, rattachement à un réseau, contour et précision facultatifs |
 | **StaR-Eau** | Les mots des réseaux : `assaeu`, `assaep`, matériaux, état de service |
 
