@@ -2,7 +2,7 @@
 
 # Flash-ANC
 
-**Une proposition pour ouvrir le débat : quel format d'échange pour l'assainissement non collectif (ANC),<br>entre les bureaux d'études, les prestataires et les SPANC ?**
+**Une proposition de géostandard pour fichier d'échange pour l'assainissement non collectif (ANC),<br>entre les bureaux d'études, les prestataires et les SPANC.**
 
 **Version 0.3** · à discuter
 
