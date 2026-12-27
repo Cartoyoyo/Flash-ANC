@@ -1,11 +1,10 @@
 # -*- coding: utf-8 -*-
-"""Fabrique deux pages autonomes dans Flash-ANC : correspondances.html (Septik / StaR-Eau / Flash-ANC) et
-correspondances_star_elec.html (Septik / StaR-Elec / Flash-ANC). Les types Flash-ANC sont les mêmes dans les deux.
+"""Table des correspondances Septik / StaR-Eau / StaR-Elec / Flash-ANC, lue par fabrique_modele.py.
 
 Usage : C:\\Python312\\python.exe -X utf8 fabrique_correspondances.py [dossier du dépôt StaR-Eau] [texte du PDF StaR-Elec v1.02]
 Avec ces sources, chaque objet, champ et code cité est vérifié dans les textes officiels. Lecture seule sur Septik.
 """
-import base64, html, json, pathlib, re, sys
+import json, pathlib, re, sys
 
 ICI = pathlib.Path(__file__).resolve().parent.parent
 WEB = ICI.parent / "Septik_ANC" / "appli" / "web"
@@ -254,15 +253,6 @@ def nom(t, conduite):
     if conduite: return next(c["libelle"] for c in CAT["conduites"] if c["cle"] == t)
     return CAT["symboles"][t]["nom"]
 
-def image(t, conduite):
-    if conduite:
-        traits = next(c["traits"] for c in CAT["conduites"] if c["cle"] == t)
-        s = "".join('<line x1="1" y1="8" x2="33" y2="8" stroke="%s" stroke-width="%.1f"%s/>' % (x["couleur"], x["largeur_mm"] * 2.4,
-            ' stroke-dasharray="%s"' % " ".join("%.1f" % (v * 2.4) for v in x["tirets_mm"]) if x["tirets_mm"] else "") for x in traits)
-        return '<svg class="sym" viewBox="0 0 34 16" aria-hidden="true">%s</svg>' % s
-    b = base64.b64encode((WEB / CAT["symboles"][t]["svg"]).read_bytes()).decode()
-    return '<img class="sym" alt="" src="data:image/svg+xml;base64,%s">' % b
-
 def controle(depot):
     md = [p.read_text("utf-8") for p in pathlib.Path(depot).glob("Documentation/*/Star-Eau_v2024/03.9*/*.md")]
     t = "\n".join(md); assert len(md) > 4, "fichiers StaR-Eau introuvables"
@@ -297,109 +287,7 @@ def exhaustif():
     vus |= set(REDITES)
     assert vus == tous and c == tc, (tous ^ vus, c ^ tc)
 
-e = html.escape
-def code(s): return "".join('<code>%s</code>' % e(x) for x in s.split(", ") if x) if s else ""
-def pastille(s, lib=STATUTS): return '<span class="st st-%s">%s</span>' % (s, lib[s])
-
-def page(elec):
-    lib = dict(STATUTS, partiel="Par analogie") if elec else STATUTS
-    n = {s: 0 for s in STATUTS}; corps = []; std = "StaR-Elec" if elec else "StaR-Eau"
-    for cle, titre, table, lignes, intro in GROUPES:
-        if elec: lignes = [(l[0], *ELEC[cle][l[0]][:2], l[3], *ELEC[cle][l[0]][2:]) for l in lignes]; intro = INTROS_ELEC[cle]
-        corps.append('<tbody data-g="%s"><tr class="gr"><th colspan="5" scope="rowgroup"><span class="gt">%s</span> <code>%s</code>%s</th></tr>' % (
-            cle, e(titre), table, ' <span class="gi">%s</span>' % e(intro) if intro else ""))
-        for ty, obj, vals, anc, st, note in lignes:
-            n[st] += 1; c = cle == "conduites"
-            star = ('<code>%s</code>' % obj + "".join('<span class="val">%s</span>' % e(v.replace("=", " = ")) for v in vals)) if obj else '<span class="nul">%s</span>' % ("StaR-Elec" if st == X else "aucun équivalent")
-            corps.append('<tr data-s="%s"><td class="c1"><span class="ob">%s<span>%s</span></span></td><td>%s</td><td><code class="anc">%s</code></td><td>%s</td><td class="note">%s</td></tr>' % (
-                st, image(ty, c), e(nom(ty, c)), star, e(anc), pastille(st, lib), e(note)))
-        corps.append("</tbody>")
-    lch = [(i, a, CHAMPS_ELEC[i][0], c, *CHAMPS_ELEC[i][1:]) for i, a, b, c, st, r in CHAMPS] if elec else CHAMPS
-    champs = "".join('<tr data-s="%s"><td class="c1">%s</td><td>%s</td><td>%s</td><td>%s</td><td>%s</td><td class="note">%s</td></tr>' % (
-        st, e(i), code(a) or '<span class="nul">absent</span>', code(b) or '<span class="nul">aucun équivalent</span>', code(c).replace("<code>", '<code class="anc">'), pastille(st, lib), e(r)) for i, a, b, c, st, r in lch)
-    tot = sum(n.values()); act = [s for s in STATUTS if n[s]]
-    btn = '<button type="button" data-f="" aria-pressed="true">Tout <b>%d</b></button>' % tot + "".join(
-        '<button type="button" data-f="%s" aria-pressed="false"><i class="pt st-%s"></i>%s <b>%d</b></button>' % (s, s, lib[s], n[s]) for s in act)
-    opts = '<option value="">Toutes les familles</option>' + "".join('<option value="%s">%s</option>' % (g[0], e(g[1])) for g in GROUPES)
-    leg = {D: "L'objet et la valeur existent dans StaR-Eau.", P: "L'objet existe, mais il manque la valeur, ou le sens est seulement voisin.",
-           A: "Rien dans StaR-Eau : Flash-ANC le définit.", X: "Ni eau ni assainissement : voir StaR-Elec."}
-    if elec: leg = {D: "La classe de StaR-Elec convient telle quelle.", P: "La structure convient (un point, un tracé, un matériau…), mais le sens est électrique : les mots sont à remplacer.", A: "Rien à reprendre : Flash-ANC le définit."}
-    legende = "".join('<dt>%s</dt><dd>%s</dd>' % (pastille(s, lib), e(leg[s])) for s in act)
-    if elec:
-        chapo = "StaR-Elec apporte une bonne structure, pas les mots de l'assainissement. Sur %d types de Septik, %d y trouvent leur place tels quels, %d par analogie et %d n'ont rien à y reprendre. Proposition de travail du 25/12/2026, rien n'est arrêté." % (tot, n[D], n[P], n[A])
-        pr = "".join('<tr><td class="c1">%s</td><td>%s</td><td>%s</td><td>%s</td><td class="note">%s</td></tr>' % (e(i), code(o) or '<span class="nul">%s</span>' % ("spécialisations" if st == D else "GML seulement" if "format" in i else "aucun équivalent"), e(a), pastille(st, lib), e(r)) for i, o, a, st, r in PRINCIPES)
-        avant = """<h2>Ce que je propose</h2><p class="intro">Prendre le squelette de StaR-Elec (filière, ouvrages en points, contour et précision facultatifs, matériel à part) et les mots de StaR-Eau pour les conduites et les réseaux. Les types de prétraitement et de traitement restent propres à l'ANC. StaR-Elec est bâti sur StaR-DT, qui a déjà une canalisation d'assainissement (eaux usées, pluviales, unitaire) : cela aide à relier les deux.</p>
-<h2 id="principes">Les idées à reprendre</h2><p class="intro">C'est là que StaR-Elec est le plus utile, plus que dans la liste des ouvrages.</p><div class="cadre"><table><thead><tr><th scope="col" style="width:22%">Idée</th><th scope="col" style="width:20%">Dans StaR-Elec</th><th scope="col" style="width:22%">Dans Flash-ANC</th><th scope="col">Lien</th><th scope="col" style="width:27%">Remarque</th></tr></thead><tbody>""" + pr + "</tbody></table></div>"
-        source = "Source des classes et attributs : Géostandard StaR-Elec v1.02 du 24/11/2022, CNIG."
-    else:
-        chapo = "Sur %d types d'ouvrages et de conduites de Septik, %d ont un équivalent direct dans StaR-Eau, %d s'en approchent, %d sont propres à l'ANC et %d relèvent d'un autre standard. Proposition de travail du 25/12/2026, rien n'est arrêté." % (tot, n[D], n[P], n[A], n[X])
-        avant = ""; source = "Source des objets et codes : Géostandard StaR-Eau v2024, Astee et CNIG, dépôt du 23/06/2026, Licence Ouverte Etalab 2.0."
-    nav = "".join('<a href="%s"%s>%s</a>' % (f, ' aria-current="page"' if x == elec else "", l) for f, l, x in (("correspondances.html", "StaR-Eau", False), ("correspondances_star_elec.html", "StaR-Elec", True)))
-    t = MODELE
-    for k, v in {"@@CORPS@@": "".join(corps), "@@CHAMPS@@": champs, "@@BTN@@": btn, "@@OPTS@@": opts, "@@LEG@@": legende, "@@CHAPO@@": e(chapo), "@@AVANT@@": avant, "@@SRC@@": source, "@@NAV@@": nav, "@@STD@@": std}.items(): t = t.replace(k, v)
-    f = "correspondances_star_elec.html" if elec else "correspondances.html"
-    (ICI / f).write_text(t, "utf-8"); print(f, ":", tot, n, "; champs :", len(CHAMPS))
-
-MODELE = """<!DOCTYPE html>
-<html lang="fr"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>@@STD@@ et Flash-ANC : correspondances</title>
-<style>
-:root{--fond:#f4f6f5;--carte:#fff;--encre:#1b2a2f;--doux:#56676c;--trait:#d8dfdd;--tete:#17424d;--code:#eef2f1;
---d:#1d6b3a;--df:#e1f2e6;--p:#8a5200;--pf:#fdeed3;--a:#1f4f94;--af:#e2ecfa;--x:#4d5559;--xf:#e8ebec}
-*{box-sizing:border-box}body{margin:0;background:var(--fond);color:var(--encre);font:15px/1.45 "Segoe UI",system-ui,sans-serif}
-main,header .in{max-width:1320px;margin:0 auto;padding:0 20px}
-header{background:var(--tete);color:#fff;padding:20px 0 18px}h1{margin:0 0 6px;font-size:25px;font-weight:600;text-wrap:balance}
-header p{margin:0;max-width:85ch;color:#dbe7e9}
-h2{font-size:19px;margin:30px 0 4px;scroll-margin-top:64px}.intro{margin:0 0 12px;color:var(--doux);max-width:90ch}
-.barre{position:sticky;top:0;z-index:5;background:var(--fond);border-bottom:1px solid var(--trait);padding:9px 0}
-.barre .in{max-width:1320px;margin:0 auto;padding:0 20px;display:flex;gap:7px;flex-wrap:wrap;align-items:center}
-button,select,input{font:inherit;color:inherit;background:var(--carte);border:1px solid #b6c2c0;border-radius:6px;padding:5px 11px;min-height:34px}
-button{cursor:pointer}button:hover{border-color:var(--tete)}button[aria-pressed=true]{background:var(--tete);border-color:var(--tete);color:#fff}
-button b{font-weight:600;margin-left:3px}input{flex:1 1 170px;min-width:140px;max-width:280px}
-:focus-visible{outline:3px solid #e39a1b;outline-offset:1px}
-.pt{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:6px;border:1px solid #fff}
-.pt.st-direct{background:var(--d)}.pt.st-partiel{background:#c98210}.pt.st-anc{background:var(--a)}.pt.st-autre{background:var(--x)}
-.cadre{background:var(--carte);border:1px solid var(--trait);border-radius:8px;overflow-x:auto}
-table{border-collapse:collapse;width:100%;min-width:980px}
-th,td{padding:7px 12px;text-align:left;vertical-align:middle;border-top:1px solid var(--trait)}
-thead th{border-top:0;color:var(--doux);font-weight:600;font-size:14px}
-.gr th{background:#e7edeb;font-weight:400;padding:9px 12px}.gt{font-weight:600;font-size:16px;margin-right:6px}.gi{color:var(--doux);margin-left:8px}
-.c1{font-weight:600}.ob{display:flex;align-items:center;gap:11px}.sym{width:34px;height:34px;flex:none;object-fit:contain}svg.sym{height:16px}
-code{font:13px/1.4 Consolas,monospace;background:var(--code);border-radius:4px;padding:1px 6px;margin-right:4px;display:inline-block;overflow-wrap:anywhere}
-code.anc{background:var(--af);color:#173c70}.val{display:block;font:13px/1.5 Consolas,monospace;color:var(--doux);padding-left:6px}
-.nul{color:var(--doux);font-style:italic}.note{color:#3a4b50;font-size:14px;max-width:38ch}
-.st{display:inline-block;white-space:nowrap;border-radius:12px;padding:2px 10px;font-size:13px;font-weight:600}
-.st-direct.st{background:var(--df);color:var(--d)}.st-partiel.st{background:var(--pf);color:var(--p)}.st-anc.st{background:var(--af);color:var(--a)}.st-autre.st{background:var(--xf);color:var(--x)}
-nav{display:flex;gap:6px;margin:0 0 14px}nav a{color:#fff;text-decoration:none;border:1px solid #7fa0a7;border-radius:6px;padding:5px 14px}nav a:hover{background:#245964}nav a[aria-current]{background:#fff;color:var(--tete);font-weight:600}
-dl{display:grid;grid-template-columns:max-content 1fr;gap:7px 14px;margin:0 0 14px;align-items:baseline}dd{margin:0}dt{margin:0}
-.vide{display:none;padding:18px;color:var(--doux)}.pied{color:var(--doux);font-size:14px;margin:26px 0 40px;max-width:95ch}
-[hidden]{display:none!important}
-@media print{.barre{display:none}.cadre{overflow:visible;border:0}table{min-width:0}tr{break-inside:avoid}}
-</style></head><body>
-<header><div class="in"><nav aria-label="Standard comparé">@@NAV@@</nav><h1>Correspondances entre @@STD@@ et Flash-ANC</h1>
-<p>@@CHAPO@@</p></div></header>
-<div class="barre"><div class="in" role="group" aria-label="Filtres">@@BTN@@<select id="fam" aria-label="Famille">@@OPTS@@</select><input id="q" type="search" placeholder="Chercher un mot" aria-label="Chercher un mot"></div></div>
-<main>
-@@AVANT@@
-<h2 id="ouvrages">Ouvrages et conduites</h2><p class="intro">Chaque ligne est un type de Septik. La table Flash-ANC proposée est écrite à côté du nom de la famille.</p>
-<dl>@@LEG@@</dl>
-<div class="cadre"><table id="t1"><thead><tr><th scope="col" style="width:23%">Dans Septik</th><th scope="col" style="width:24%">Dans @@STD@@</th><th scope="col" style="width:19%">Type dans Flash-ANC</th><th scope="col">Lien</th><th scope="col" style="width:26%">Remarque</th></tr></thead>@@CORPS@@</table><p class="vide">Aucune ligne ne correspond à ces filtres.</p></div>
-<h2 id="champs">Champs</h2><p class="intro">Les informations portées par les ouvrages. « Absent » : Septik ne l'enregistre pas aujourd'hui.</p>
-<div class="cadre"><table id="t2"><thead><tr><th scope="col" style="width:16%">Information</th><th scope="col">Septik</th><th scope="col">@@STD@@</th><th scope="col">Flash-ANC</th><th scope="col">Lien</th><th scope="col" style="width:27%">Remarque</th></tr></thead><tbody>@@CHAMPS@@</tbody></table><p class="vide">Aucune ligne ne correspond à ces filtres.</p></div>
-<p class="pied">Hors du modèle : étiquettes, textes et cotes de Septik, contrôles, rapports, photos, vidanges, facturation et personnes.<br>
-@@SRC@@ Flash-ANC est un nom de travail, pas un standard du CNIG.</p>
-</main><script>
-(function(){var f="",g=document.getElementById("fam"),q=document.getElementById("q"),b=[].slice.call(document.querySelectorAll("[data-f]"));
-function n(s){return s.normalize("NFD").replace(/[\\u0300-\\u036f]/g,"").toLowerCase()}
-function maj(){var m=n(q.value.trim());["t1","t2"].forEach(function(id){var t=document.getElementById(id),tot=0;
-[].forEach.call(t.tBodies,function(c){var k=0,okg=!g.value||id==="t2"||c.dataset.g===g.value;
-[].forEach.call(c.rows,function(r){if(r.className==="gr")return;var ok=okg&&(!f||r.dataset.s===f)&&(!m||n(r.textContent).indexOf(m)>=0);r.hidden=!ok;if(ok)k++});
-c.hidden=!k;tot+=k});t.parentNode.querySelector(".vide").style.display=tot?"none":"block"})}
-b.forEach(function(x){x.onclick=function(){f=x.dataset.f;b.forEach(function(y){y.setAttribute("aria-pressed",y===x)});maj()}});g.onchange=maj;q.oninput=maj})();
-</script></body></html>
-"""
 exhaustif()
 if __name__ == "__main__":
     if len(sys.argv) > 1: controle(sys.argv[1])
     if len(sys.argv) > 2: controle_elec(sys.argv[2])
-    page(False); page(True)

@@ -1093,7 +1093,7 @@ Les lignes suivent l'ordre du GML. La dernière colonne donne le nom de l'attrib
 
 ### Des types et des valeurs
 
-Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit `fosse_toutes_eaux` dans le GML. La correspondance de chaque type avec les classes de StaR-Elec est dans [Les codes et les icônes](#les-codes-et-les-icônes). Les pages [StaR-Elec](correspondances_star_elec.html) et [StaR-Eau](correspondances.html) donnent le détail.
+Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit `fosse_toutes_eaux` dans le GML. La correspondance de chaque type avec les classes de StaR-Elec est dans [Les codes et les icônes](#les-codes-et-les-icônes).
 
 ## Les fichiers livrés
 
@@ -1111,8 +1111,6 @@ Les codes ne changent pas d'un format à l'autre : `fosse_toutes_eaux` s'écrit 
 | [`telechargement/flash_anc_exemple_csv/`](telechargement/flash_anc_exemple_csv) | Les trois filières fictives, en CSV : un fichier par table. |
 | [`icones/`](icones) | 90 icônes SVG, rangées par famille et nommées par leur code. |
 | [`icones/catalogue.csv`](icones/catalogue.csv) | La liste des codes : libellé, classe StaR-Elec, taille, points d'entrée et de sortie. |
-| [`correspondances_star_elec.html`](correspondances_star_elec.html) | Comparaison détaillée avec StaR-Elec. |
-| [`correspondances.html`](correspondances.html) | Comparaison détaillée avec StaR-Eau. |
 
 ### Essayer dans QGIS
 
