@@ -322,7 +322,7 @@ Les lignes suivent l'ordre du GML. La dernière colonne donne le nom de l'attrib
 | `type_reseau` | `TypeReseau` | code de la liste `type_reseau` |  | — |
 | `sens` | `Sens` | code de la liste `sens` |  | — |
 | `materiau` | `Materiau` | code de la liste `materiau_conduite` |  | `Materiau` |
-| `diametre_mm` | `Diametre` | nombre, `uom="mm"` |  | `DiametreDuFourreau` |
+| `diametre_mm` | `Diametre` | nombre entier, `uom="mm"` |  | `DiametreDuFourreau` |
 | `mode_circulation` | `ModeCirculation` | code de la liste `mode_circulation` |  | — |
 | `fil_eau_amont` | `FilEauAmont` | nombre, `uom="m"` |  | — |
 | `fil_eau_aval` | `FilEauAval` | nombre, `uom="m"` |  | — |

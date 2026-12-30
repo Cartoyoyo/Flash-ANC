@@ -30,6 +30,7 @@ def geojson(entree, sortie):
     osr.UseExceptions(); a, b = osr.SpatialReference(), osr.SpatialReference(); a.ImportFromEPSG(2154); b.ImportFromEPSG(4326)
     for s in (a, b): s.SetAxisMappingStrategy(osr.OAMS_TRADITIONAL_GIS_ORDER)
     t = osr.CoordinateTransformation(a, b); objets = []
+    if not Path(sortie).parent.is_dir(): raise gv.Refus("le dossier de sortie n'existe pas : %s" % Path(sortie).parent)
     for table, (_c, lignes) in lire(entree).items():
         for v, g in lignes:
             if g is not None: g.Transform(t); g = json.loads(g.ExportToJson(["COORDINATE_PRECISION=8", "RFC7946=YES"]))

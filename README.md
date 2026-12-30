@@ -34,25 +34,41 @@ Le modèle se télécharge en un clic. Pour les autres fichiers, utilisez le bou
 
 ## Sommaire
 
-1. [Pourquoi ce projet](#pourquoi-ce-projet)
-2. [Qui échange quoi](#qui-échange-quoi)
-3. [Les principes](#les-principes)
-4. [Le modèle](#le-modèle)
-5. [Les codes et les icônes](#les-codes-et-les-icônes)
-6. [Exemples de filières](#exemples-de-filières)
-7. [Le GeoPackage](#le-geopackage)
-8. [Le GML d'échange](#le-gml-déchange)
-9. [Le GeoJSON et le CSV](#le-geojson-et-le-csv)
-10. [Les logiciels compatibles](#les-logiciels-compatibles)
-11. [La table de correspondance](#la-table-de-correspondance)
-12. [Les fichiers livrés](#les-fichiers-livrés)
-13. [Comment le modèle a été construit](#comment-le-modèle-a-été-construit)
-14. [Limites de la version 1.0](#limites-de-la-version-10)
-15. [Ouvrir le débat](#ouvrir-le-débat)
-16. [Les versions](#les-versions)
-17. [Glossaire](#glossaire)
+1. [Tester le modèle](#tester-le-modèle)
+2. [Pourquoi ce projet](#pourquoi-ce-projet)
+3. [Qui échange quoi](#qui-échange-quoi)
+4. [Les principes](#les-principes)
+5. [Le modèle](#le-modèle)
+6. [Les codes et les icônes](#les-codes-et-les-icônes)
+7. [Exemples de filières](#exemples-de-filières)
+8. [Le GeoPackage](#le-geopackage)
+9. [Le GML d'échange](#le-gml-déchange)
+10. [Le GeoJSON et le CSV](#le-geojson-et-le-csv)
+11. [Les logiciels compatibles](#les-logiciels-compatibles)
+12. [La table de correspondance](#la-table-de-correspondance)
+13. [Les fichiers livrés](#les-fichiers-livrés)
+14. [Comment le modèle a été construit](#comment-le-modèle-a-été-construit)
+15. [Limites de la version 1.0](#limites-de-la-version-10)
+16. [Ouvrir le débat](#ouvrir-le-débat)
+17. [Les versions](#les-versions)
+18. [Glossaire](#glossaire)
 
 ---
+
+## Tester le modèle
+
+Des logiciels commencent à adopter Flash-ANC. Le premier est [**SchémANC**](https://plugins.qgis.org/plugins/SchemANC/), une extension gratuite et libre (GPL v3) pour QGIS 3.44 et 4, disponible dans le dépôt officiel de QGIS.
+
+**Son rôle :** dessiner le schéma d'une filière directement sur la carte, l'imprimer et le transmettre, sans que le destinataire ait à le redessiner. Il s'adresse aux SPANC, aux bureaux d'études, aux constructeurs et aux installateurs. Vous posez des ouvrages dessinés vus de dessus, vous les reliez par des conduites, et SchémANC enregistre le tout dans le modèle Flash-ANC.
+
+Pour l'essayer :
+
+1. Dans QGIS, ouvrez *Extensions → Installer/Gérer les extensions*, cherchez **SchémANC** et installez-le.
+2. Dans un projet vide, cliquez l'icône SchémANC, puis **Créer un fichier**.
+3. Cliquez **Importer** et choisissez [`flash_anc_exemple.gml`](telechargement/flash_anc_exemple.gml) : les trois filières fictives arrivent sur la carte. Vous pouvez aussi en dessiner une avec **Filière**, **Ouvrage** et **Conduite**.
+4. Cliquez **Imprimer le plan** pour le PDF, ou **Exporter** pour le GML ou le GeoPackage.
+
+Sans extension, ouvrez directement le GeoPackage d'exemple : voir [Essayer dans QGIS](#essayer-dans-qgis).
 
 ## Pourquoi ce projet
 
@@ -92,7 +108,7 @@ flowchart LR
 | **Prestataire** | Le schéma relevé sur le terrain ou après travaux | Le schéma connu du SPANC, avant sa visite | Savoir où sont les ouvrages, et rendre un travail directement utilisable |
 | **SPANC** | Le schéma qu'il possède | Les schémas des bureaux d'études et des prestataires | Une base homogène, sans ressaisie |
 
-Ces échanges sont **visés**, pas encore en service : aucun logiciel métier publié ne lit le format à ce jour. Un plugin QGIS, [SchémANC](https://github.com/Cartoyoyo/SchemANC), le lit et l'écrit : voir [Les logiciels compatibles](#les-logiciels-compatibles).
+Ces échanges sont **visés**, pas encore en service entre logiciels métier : aucun logiciel métier publié ne lit le format à ce jour. L'adoption commence avec [SchémANC](https://github.com/Cartoyoyo/SchemANC), un plugin QGIS qui le lit et l'écrit : voir [Tester le modèle](#tester-le-modèle).
 
 ### Un exemple d'échange
 
@@ -145,11 +161,11 @@ flowchart LR
     F --> V["<b>anc_ventilation</b><br>primaire, secondaire…"]
     F --> C["<b>anc_canalisation</b><br>relie deux ouvrages"]
     F --> N["<b>anc_environnement</b><br>maison, puits, arbre…"]
-    P & T & A & E & N -.-> K["<b>anc_contour</b><br>emprise, facultative"]
+    P & T & A & E & N & R & V -.-> K["<b>anc_contour</b><br>emprise, facultative"]
 ```
 
 - **`id_filiere`** rattache chaque ouvrage à sa filière.
-- **`id_debut` et `id_fin`** disent quels ouvrages une canalisation relie. On peut ainsi suivre l'eau, de la maison jusqu'au rejet.
+- **`id_debut` et `id_fin`** disent quels ouvrages une canalisation relie. On peut ainsi suivre l'eau, de la maison jusqu'au rejet. Ces liens désignent un ouvrage, ou un objet d'`anc_environnement` comme la maison. Ils ne désignent jamais une conduite.
 - **`anc_contour`** donne l'emprise réelle d'un ouvrage, quand on la connaît.
 - **`anc_environnement`** décrit ce qui entoure l'installation : la maison, le puits, les arbres. Ce ne sont pas des ouvrages d'assainissement, mais ils aident à lire le plan. Pour un puits ou une source, `eau_consommation` dit si l'eau est bue.
 - **`anc_liste_valeurs`** contient tous les codes. Le fichier s'explique donc tout seul.
@@ -166,6 +182,26 @@ Dans la filière `EX-1` du fichier d'exemple, le chemin principal de l'eau se li
 | Filtre à sable vertical drainé de 25 m² | `anc_traitement` | `filtre_sable_vertical_draine` |
 | Regard de collecte | `anc_regard` | `collecte` |
 | Rejet au fossé | `anc_evacuation` | `rejet`, avec `milieu` = `fosse` |
+
+### Les points d'accroche
+
+`id_debut` et `id_fin` disent **ce que** relie une conduite. Les points d'accroche disent **où la dessiner**. C'est une règle de dessin : un bout placé ailleurs n'est pas refusé, et le lien fait foi.
+
+| Conduite | Où finit un bout relié |
+|---|---|
+| Canalisations d'eau, gaine d'alimentation | Sur une entrée ou une sortie de l'objet |
+| Ventilation, gaine électrique | Sur une entrée ou une sortie, ou n'importe où sur le bord du dessin |
+
+Un ouvrage de ventilation et une descente de toiture n'ont qu'un point, au centre : toute conduite y finit.
+
+Les entrées et sorties de chaque symbole sont dans [`icones/catalogue.csv`](icones/catalogue.csv), colonne `entrees_sorties`. Exemple : `E:6.0,50.0 S:94.0,50.0`.
+
+- **La lettre** : `E` pour une entrée, `S` pour une sortie, `R` pour un autre raccordement d'un regard.
+- **Les deux nombres** : la position sur un carré de 100 de côté. `0,0` est en haut à gauche, `50,50` au centre, et le second nombre descend.
+- **La taille** : le côté du carré mesure `taille_m` mètres. Si le champ est vide, prendre la colonne `taille_m` du catalogue.
+- **La rotation** : le carré tourne autour de son centre de `rotation` degrés, dans le sens des aiguilles d'une montre.
+
+Un point `S:94.0,50.0` d'un objet de 2 m non tourné est à 0,88 m à droite du centre. Avec une rotation de 90°, il est à 0,88 m au-dessous.
 
 ## Les codes et les icônes
 
@@ -427,18 +463,21 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 
 | Règle | Détail |
 |---|---|
-| **Projection** | Lambert 93 (EPSG:2154), en deux dimensions, en France métropolitaine |
+| **Projection** | Lambert 93 (EPSG:2154), en deux dimensions, en France métropolitaine : X de 0 à 1 300 000, Y de 6 000 000 à 7 200 000 |
 | **Identifiants** | Chaque objet a un `id` unique, de type GUID. QGIS le remplit tout seul. Il ne change jamais, même si l'objet est déplacé. |
 | **Rattachement** | Chaque ouvrage et chaque conduite porte l'`id` de sa filière dans `id_filiere`. |
 | **Champs obligatoires** | `id`, `id_filiere`, `type`, `nature_plan`, `insee_commune`, `id_ouvrage` pour un contour, et sur la filière `organisme` et `date_dessin`. Si l'un d'eux est vide, QGIS affiche une phrase et refuse l'objet. Il refuse aussi un code INSEE mal écrit. Tous les autres champs peuvent rester vides. |
 | **Qui a dessiné** | Sur la filière : le métier dans `dessine_par` ([13 choix](CHAMPS.md#les-métiers)), le nom du service ou de l'entreprise dans `organisme` (**obligatoire**). Ne pas écrire le nom du technicien. Si le propriétaire a dessiné lui-même, écrire « Particulier ». |
 | **Date du dessin** | **Obligatoire.** Dans `date_dessin`, écrite AAAA-MM-JJ : `2026-12-27`. C'est le jour où le schéma a été dessiné, pas celui de l'envoi. |
-| **Schéma repris par un autre** | La filière garde l'organisme et la date du premier dessin. L'ouvrage ou la conduite ajouté ou modifié prend l'organisme et la date de celui qui l'a changé. Le reste garde les siens. Sur un ouvrage ou une conduite, ces deux champs peuvent rester vides : ce sont alors ceux de la filière. |
+| **Schéma repris par un autre** | La filière garde l'organisme et la date du premier dessin. L'ouvrage ou la conduite ajouté ou modifié prend l'organisme et la date de celui qui l'a changé. Une conduite seulement coupée par un nouvel ouvrage n'est pas modifiée : ses deux morceaux gardent les siens. Le reste aussi. Sur un ouvrage ou une conduite, ces deux champs peuvent rester vides : ce sont alors ceux de la filière. |
 | **Filière à l'étude** | Mettre `etat_service` = `projete` sur chaque ouvrage et chaque conduite, et laisser `constat` vide : il n'y a encore rien à voir. |
-| **Nombres** | Positifs, sauf la rotation et les fils d'eau. L'année de pose va de 1800 à 2100. |
+| **Nombres** | Positifs, sauf la rotation et les fils d'eau (de -1000 à 5000 m). L'année de pose va de 1800 à 2100. |
 | **Valeur inconnue** | Laisser le champ vide. Ne pas écrire 0 ni « inconnu », sauf si la liste le prévoit. |
 | **Précision** | Pour un `schema_indicatif`, laisser `precision_xy` et `precision_z` vides. Elles servent aux plans de récolement. |
 | **Sens de l'eau** | Dessiner la conduite de l'amont vers l'aval, puis choisir `sens` = `trace`. `id_debut` est l'ouvrage amont, `id_fin` l'ouvrage aval. |
+| **Liens d'une conduite** | `id_debut` et `id_fin` sont facultatifs. Ils désignent un ouvrage ou un objet d'`anc_environnement`, comme la maison. Ils ne désignent jamais une conduite, une filière ni un contour. |
+| **Piquage** | Une conduite qui se branche sur une autre finit sur un sommet de celle-ci, au même point. Aucun champ ne relie les deux conduites. |
+| **Contour** | Un polygone fermé : le dernier point répète le premier. Il peut avoir des trous. `id_ouvrage` désigne l'objet entouré. |
 | **Matériaux** | Deux listes : une pour les conduites (PVC, PVC annelé, fonte, terre cuite…), une pour les fosses et les bacs (béton, polyester…). Elles sont dans [CHAMPS.md](CHAMPS.md#toutes-les-listes-de-valeurs). |
 | **Textes libres** | Aucun nom, aucune adresse, aucun téléphone dans `commentaire`. |
 
@@ -461,6 +500,32 @@ Un logiciel compatible, comme le plugin [SchémANC](#les-logiciels-compatibles),
 ### Les champs et les listes de valeurs
 
 [CHAMPS.md](CHAMPS.md) décrit [tous les champs, table par table](CHAMPS.md#tous-les-champs-table-par-table), et [toutes les listes de valeurs](CHAMPS.md#toutes-les-listes-de-valeurs).
+
+### Recevoir et mettre à jour une filière
+
+Ces règles disent ce que les données signifient. Chaque logiciel les applique à sa façon.
+
+| Règle | Détail |
+|---|---|
+| **Même identifiant, même filière** | Celui qui reçoit une filière garde son identifiant, et le renvoie tel quel |
+| **Identifiants différents** | À défaut, même `numero` et même `insee_commune`, tous deux remplis : c'est la même filière |
+| **La filière reçue remplace l'ancienne** | Un objet absent du fichier est supprimé. La parcelle, qui ne voyage pas, reste |
+| **Un fichier ne parle que de ce qu'il contient** | Les filières absentes du fichier ne changent pas. À l'expéditeur de n'y mettre que les filières à transmettre |
+| **Un fichier ne supprime que ce que sa version sait décrire** | Un objet, un champ, un code ou un lien apparu après la version annoncée dans `VersionModele` n'est pas « absent » : il reste. Un fichier 0.1 ne supprime donc pas les objets d'`anc_environnement`, et un fichier 0.1 ou 0.2 ne vide pas `organisme` ni `date_dessin` |
+| **Un objet projeté ne remplace ni ne supprime un objet existant** | Un objet est projeté quand `etat_service` = `projete`. La mention est facultative : sans elle, rien ne distingue un projet |
+
+**Quand une filière reçue contient un objet projeté :**
+
+| Cas | Ce que les données signifient |
+|---|---|
+| Objet **existant** | Tout objet dont `etat_service` n'est pas `projete`, même vide |
+| Existant absent du fichier | Il reste |
+| Objet reçu `projete` avec l'identifiant d'un existant | L'existant reste tel quel, avec son contour. L'expéditeur donne donc un **nouvel identifiant** à un objet projeté |
+| Existant reçu avec un autre état que `projete` | Il est mis à jour normalement |
+| La filière elle-même | Ce qui est déjà rempli reste ; le fichier ne fait que compléter les champs vides |
+| Contour d'un ouvrage | Il suit son ouvrage. Un contour redessiné remplace l'ancien, sauf si l'ouvrage est visé par un objet projeté |
+| Ancien objet projeté absent du nouveau fichier | Il disparaît : le projet a changé |
+| Vraie suppression d'un existant | Elle s'envoie dans un fichier sans aucun objet projeté |
 
 ## Le GML d'échange
 
@@ -561,14 +626,19 @@ Elles décrivent **le fichier**, pas les installations.
 
 | Sujet | Règle |
 |---|---|
+| **Encodage** | UTF-8 |
+| **Ordre des objets** | Libre : un lien peut désigner un objet écrit plus loin |
 | **Classes** | Une classe par famille, comme les tables du GeoPackage |
-| **Identifiants** | `gml:id` = `id` suivi du GUID, car un identifiant XML ne peut pas commencer par un chiffre |
+| **Identifiants** | Chaque objet a un `gml:id` = `id` suivi du GUID, car un identifiant XML ne peut pas commencer par un chiffre |
 | **Liens** | `xlink:href="#…"` vers le `gml:id` d'un objet du même fichier |
+| **Cible d'un lien** | `ouvragedebut` et `ouvragefin` désignent un ouvrage ou un `Environnement`, jamais une `Canalisation`. Le schéma XSD ne le vérifie pas, les outils de conversion oui. |
+| **Contour** | L'ouvrage désigne son contour par `geometriesupplementaire`. Le contour est un `gml:Polygon` : un `gml:exterior`, puis un `gml:interior` par trou, chacun fermé. |
 | **Ordre** | Les éléments suivent l'ordre du schéma : les liens, les attributs, puis la géométrie |
 | **Champ vide** | L'élément n'est pas écrit |
 | **Mesures** | L'unité est toujours donnée, dans `uom` : `m`, `mm`, `m2`, `m3` ou `deg` |
+| **Nombres** | Point décimal, sans séparateur de milliers : `3.5`. Un diamètre est entier : `110` ou `110.0`, pas `110.5` |
 | **Codes** | Les mêmes que dans le GeoPackage |
-| **Géométries** | En 2D : point pour un ouvrage, ligne pour une conduite, surface pour un contour |
+| **Géométries** | En 2D : point pour un ouvrage, ligne pour une conduite, surface pour un contour. Un point s'écrit avec `gml:pos`, une ligne et un anneau avec `gml:posList`. `srsName`, s'il est écrit, vaut `EPSG:2154` |
 | **Coordonnées** | En Lambert 93, X puis Y, au millimètre |
 
 ### Produire un GML
@@ -588,26 +658,69 @@ Elle refuse tout ce que la relecture refuserait : champ obligatoire vide, code i
 L'outil inverse remplit un nouveau GeoPackage, avec les icônes et les listes de choix :
 
 ```
-python-qgis-ltr.bat outils\gml_vers_gpkg.py mes_filieres.gml mes_filieres.gpkg
+python-qgis-ltr.bat outils\gml_vers_gpkg.py mes_filieres.gml relu.gpkg
 ```
 
 Il contrôle tout le fichier avant d'écrire : champs obligatoires, codes, nombres, dates, code INSEE, unités, géométries, projection, liens et identifiants. S'il trouve une erreur, il affiche la liste complète et ne crée aucun fichier. Il ne remplace jamais un fichier existant.
 
 Un GeoPackage converti en GML, puis relu, redonne les mêmes objets, sauf la parcelle, qui n'est pas transmise. Les coordonnées sont arrondies au millimètre, et les espaces au début et à la fin des textes sont retirés.
 
+Les outils de conversion **refusent** ce qui rend le fichier illisible, **signalent** par un avertissement ce qui paraît faux, et **ignorent** quelques détails :
+
+| Effet | Cas |
+|---|---|
+| **Refusé** | Champ obligatoire vide, code inconnu, élément ou attribut inconnu, élément en double ou mal placé, métadonnées incomplètes, lien vers un objet absent ou interdit. Deux objets avec le même identifiant, comme `A12` et `idA12`. Une projection autre que EPSG:2154 |
+| **Signalé** | Lien vers un objet d'une autre filière, conduite qui part de l'objet qu'elle rejoint, conduite de longueur nulle, contour croisé, date du dessin dans le futur. À l'export, colonne ou table ajoutée au GeoPackage, car elle n'est pas transmise |
+| **Ignoré** | `gml:name`, `gml:description`, `gml:identifier` (avec `codeSpace`) et `gml:boundedBy`, ajoutés par certains logiciels, s'ils sont bien formés. Un texte libre facultatif vide |
+
+### Les versions suivantes
+
+Une version `1.x` ne fait qu'**ajouter** des classes, des champs ou des codes. Elle garde l'adresse `.../gml/1.0` et annonce son numéro dans `VersionModele`.
+
+La lecture d'une version plus récente demande les outils révisés le 30/12/2026. Les premiers outils 1.0, du 27/12/2026, refusent tout fichier `1.x` plus récent. Ce qu'un outil ignore manque dans le fichier qu'il renvoie : le destinataire le garde, car ce fichier annonce une version plus ancienne.
+
+Un outil plus ancien lit ce qu'il connaît, **signale** le reste et ne le prend pas pour une suppression :
+
+| Dans un fichier plus récent | L'outil |
+|---|---|
+| Classe, champ ou lien inconnu | L'ignore |
+| Code inconnu dans un champ facultatif | Ignore la valeur |
+| Code inconnu obligatoire sur un objet, comme son type | Ignore l'objet et son contour |
+| Code inconnu obligatoire sur la filière | Refuse le fichier |
+
+Un changement qui casse ces règles demande une version `2.0`, que les outils `1.x` refusent.
+
 ### Contrôler un GML avec le schéma
 
 Le schéma XSD est la **grille de contrôle** du GML, comme un formulaire qui refuse l'envoi s'il manque une case obligatoire. Il vérifie la forme du fichier. Il ne dit pas si l'installation est conforme.
 
-Tout outil qui valide un XML avec un schéma XSD convient. Pour que le fichier soit accepté :
+Tout outil qui valide un XML avec un schéma XSD convient.
 
-| Le schéma vérifie | Il ne vérifie pas |
+**Le schéma et les outils de conversion donnent la même réponse** : un fichier refusé par le schéma est refusé par les outils. Le schéma vérifie :
+
+- les champs obligatoires, un organisme non vide, les métadonnées (date, version `1.0`, projection) ;
+- les codes des types et des listes, la forme du code INSEE ;
+- les nombres et leurs limites, un diamètre entier, les dates sans fuseau horaire, l'unité de chaque mesure ;
+- l'ordre des éléments, l'absence d'élément ou d'attribut inconnu, dont la parcelle ;
+- un `gml:id` sur chaque objet, jamais en double, et la forme de chaque géométrie.
+
+Les outils vérifient en plus ce qu'un schéma XSD **ne sait pas vérifier**. Voici la liste complète :
+
+| Les outils refusent aussi | Détail |
 |---|---|
-| Les champs obligatoires, et un organisme non vide | Que les liens mènent à un objet présent |
-| Les codes des types et des listes, la forme du code INSEE | Que le code INSEE existe |
-| Les nombres et leurs limites, les dates sans fuseau horaire, la présence d'une unité | Que l'unité est la bonne, que la position est en France |
-| L'ordre des éléments | La logique de la filière |
-| L'absence d'élément inconnu, dont la parcelle | Le contenu des commentaires |
+| Un lien faux | Cible absente ou interdite, contour sans ouvrage ou pris deux fois |
+| Un identifiant ambigu ou impossible | `A12` et `idA12` dans le même fichier, accent dans l'identifiant d'un objet |
+| Une enveloppe fausse | Pas de bloc `Metadonnees`, ou deux ; racine autre que `gml:FeatureCollection` |
+| Une géométrie fausse | Anneau non fermé, trop peu de points, coordonnées qui ne vont pas par deux, position hors de France métropolitaine, `srsName` autre que EPSG:2154 |
+| Une dimension autre que 2 | `srsDimension` |
+| Un fichier vide | Aucun objet Flash-ANC |
+| Un type imposé dans le fichier | `xsi:type`, même juste |
+| Une écriture GML que les outils ne lisent pas | `gml:coordinates`, `gml:pointProperty`, `gml:pointRep`, `gml:Ring`, surface sans `gml:exterior`, `gml:location`, `gml:metaDataProperty` rempli |
+| Un fichier mal encodé ou risqué | Autre encodage que UTF-8, `DOCTYPE` |
+
+**Deux exceptions**, que les outils lisent et que le schéma `1.0` refuse : un fichier d'une version plus récente, qui se contrôle avec le schéma de sa version ; un fichier 0.1, 0.2 ou 0.3, qui porte une autre adresse.
+
+Ni le schéma ni les outils ne vérifient que le code INSEE existe, que la filière est logique, ou le contenu des commentaires. Le schéma ne dit pas si l'installation est conforme.
 
 ### Ce que le GML doit à StaR-Elec
 
@@ -647,7 +760,7 @@ La première ligne crée un fichier GeoJSON. La seconde crée un dossier de fich
 
 | Logiciel | Ce qu'il fait avec Flash-ANC | Disponibilité |
 |---|---|---|
-| [**SchémANC**](https://github.com/Cartoyoyo/SchemANC), plugin gratuit pour QGIS 3.44 et 4 (licence GPL v3) | Dessine une filière avec les icônes du format, lit le GML et le GeoPackage, écrit le GML et le GeoPackage, imprime le plan en PDF | Version 1.0, publiée sur GitHub |
+| [**SchémANC**](https://github.com/Cartoyoyo/SchemANC), plugin gratuit pour QGIS 3.44 et 4 (licence GPL v3) | Dessine une filière avec les icônes du format, lit le GML et le GeoPackage, écrit le GML et le GeoPackage, imprime le plan en PDF | Dans les extensions de QGIS (1.0) et sur GitHub (1.01) |
 
 SchémANC a le même auteur que Flash-ANC. Votre logiciel lit ou écrit le format ? Signalez-le dans les [« Issues »](https://github.com/Cartoyoyo/Flash-ANC/issues) pour l'ajouter ici.
 
@@ -658,7 +771,7 @@ SchémANC a le même auteur que Flash-ANC. Votre logiciel lit ou écrit le forma
 | Table du GeoPackage | Classe du GML | Classe StaR-Elec qui l'inspire |
 |---|---|---|
 | `anc_filiere` | `Filiere` | `ReseauUtilite` |
-| `anc_regard` | `Regard` | `Regard` |
+| `anc_regard` | `Regard` | `Regard`, `NoeudReseau`, `Cheminement` ou `Conteneur`, selon le type |
 | `anc_pretraitement` | `Pretraitement` | `Conteneur` |
 | `anc_traitement` | `Traitement` | `Conteneur` |
 | `anc_dispositif_agree` | `DispositifAgree` | `Conteneur` et `Materiel` |
@@ -787,12 +900,14 @@ Ces questions n'ont pas de bonne réponse écrite d'avance. Elles attendent l'av
 
 | Version | Date | Contenu |
 |---|---|---|
-| **1.0** | 27/12/2026 | Première version stable. Mêmes tables et champs que la 0.3. La liste des métiers (`dessine_par`) passe de 4 à 13, sans changer les 4 codes d'avant. Les contrôles sont plus stricts : nombres impossibles et positions hors de France métropolitaine sont refusés à la conversion. Les GML 0.1, 0.2 et 0.3 se lisent toujours. |
+| **1.0** | 27/12/2026 | Première version stable. Mêmes tables et champs que la 0.3. La liste des métiers (`dessine_par`) passe de 4 à 13, sans changer les 4 codes d'avant. Les contrôles sont plus stricts : nombres impossibles et positions hors de France métropolitaine sont refusés à la conversion. Les GML 0.1, 0.2 et 0.3 se lisent toujours. Révision du 30/12/2026 : le schéma et les outils sont alignés et plus stricts, les outils lisent les fichiers 1.x plus récents, et un export qui serait refusé à la relecture est refusé tout de suite. |
 | **0.3** | 27/12/2026 | La filière, chaque ouvrage et chaque conduite disent quel organisme les a dessinés et à quelle date : champs `organisme` et `date_dessin`, obligatoires sur la filière. Un GML 0.1 ou 0.2 se lit toujours ; il faut alors remplir ces deux champs avant de renvoyer la filière. Dans un GeoPackage 0.1 ou 0.2, ajoutez-les à `anc_filiere` et remplissez-les avant d'exporter. Les conduites ont leur propre liste de matériaux. |
 | **0.2** | 27/12/2026 | Ajout de ce qui entoure l'installation : table `anc_environnement`, 23 types (maison, puits, source, arbre…), champ `eau_consommation`. Le format compte 101 types et 90 icônes. Les fichiers 0.1 restent lisibles. |
 | **0.1** | 27/12/2026 | Première proposition : 78 types, 67 icônes, GeoPackage modèle, schéma GML, convertisseurs dans les deux sens, sorties GeoJSON et CSV |
 
-À partir de la 1.0, **un code publié garde son sens**. Un ajout donne une version 1.1, 1.2… Un changement qui casse les échanges donne une version 2.0. Chaque version du GML a sa propre adresse (`…/gml/1.0`) : un logiciel sait donc toujours quelle version il lit.
+À partir de la 1.0, **un code publié garde son sens**. Un ajout donne une version 1.1, 1.2… Un changement qui casse les échanges donne une version 2.0. Chaque version majeure du GML a sa propre adresse (`…/gml/1.0` pour toutes les `1.x`), et la version exacte est écrite dans `VersionModele`.
+
+Le tag `v1.01` du dépôt (30/12/2026) livre les outils et le schéma révisés, sans champ ni classe nouveaux : **le format reste en 1.0**.
 
 ## Glossaire
 

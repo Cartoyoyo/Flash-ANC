@@ -287,7 +287,7 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id7e5d6bf0-5a28-5801-aa57-5aa2f4f09b6b.geom"><gml:posList>700000.0 6600005.0 700000.0 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id7e5d6bf0-5a28-5801-aa57-5aa2f4f09b6b.geom"><gml:posList>700000.0 6600003.56 700000.0 6600000.66</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -302,7 +302,7 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id59ca2519-935e-57f2-a252-47c9946b15ef.geom"><gml:posList>700000.0 6600000.0 700006.0 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id59ca2519-935e-57f2-a252-47c9946b15ef.geom"><gml:posList>700000.66 6600000.0 700004.236 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -317,7 +317,7 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="idd1b3099b-2aa5-5ad7-ac48-8ea6cbc2121d.geom"><gml:posList>700006.0 6600000.0 700012.0 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="idd1b3099b-2aa5-5ad7-ac48-8ea6cbc2121d.geom"><gml:posList>700007.764 6600000.0 700011.34 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -332,7 +332,7 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="iddd0318af-d411-5a29-a02f-4b4a428324ba.geom"><gml:posList>700012.0 6600000.0 700018.0 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="iddd0318af-d411-5a29-a02f-4b4a428324ba.geom"><gml:posList>700012.66 6600000.0 700015.115 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -347,7 +347,7 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id4352afd1-1af5-5294-bd6b-df8b973e3c36.geom"><gml:posList>700018.0 6600000.0 700024.0 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id4352afd1-1af5-5294-bd6b-df8b973e3c36.geom"><gml:posList>700020.885 6600000.0 700023.34 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -362,7 +362,7 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="idcbbb2fbc-0f54-5437-98a4-038c625f010d.geom"><gml:posList>700024.0 6600000.0 700030.0 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="idcbbb2fbc-0f54-5437-98a4-038c625f010d.geom"><gml:posList>700024.66 6600000.0 700029.1 6600000.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -376,7 +376,7 @@
   <anc:Constat>vu</anc:Constat>
   <anc:Statut>en_service</anc:Statut>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="idf80830b4-3d56-5fd0-93cb-a8e5957480c3.geom"><gml:posList>700006.0 6600000.0 700006.0 6600005.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="idf80830b4-3d56-5fd0-93cb-a8e5957480c3.geom"><gml:posList>700006.0 6600000.86 700006.0 6600005.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -391,7 +391,7 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id88be46a0-940f-5c14-9f20-6a1a97c1d99f.geom"><gml:posList>700000.0 6599986.0 700007.0 6599986.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id88be46a0-940f-5c14-9f20-6a1a97c1d99f.geom"><gml:posList>700000.66 6599986.0 700004.25 6599986.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -406,7 +406,7 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id3e48ff35-e6ab-55ef-8af5-29bf586a6e94.geom"><gml:posList>700007.0 6599986.0 700014.0 6599986.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id3e48ff35-e6ab-55ef-8af5-29bf586a6e94.geom"><gml:posList>700009.75 6599986.0 700013.34 6599986.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -421,7 +421,7 @@
   <anc:Statut>en_service</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id5ffc4d71-ec79-5f6b-b132-0c057a37e1a8.geom"><gml:posList>700014.0 6599986.0 700022.0 6599986.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id5ffc4d71-ec79-5f6b-b132-0c057a37e1a8.geom"><gml:posList>700014.66 6599986.0 700022.0 6599986.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -435,7 +435,7 @@
   <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="ideec70e5c-049a-5643-a436-a91ba8ec935e.geom"><gml:posList>700000.0 6599971.0 700006.0 6599971.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="ideec70e5c-049a-5643-a436-a91ba8ec935e.geom"><gml:posList>700000.66 6599971.0 700004.236 6599971.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -449,7 +449,7 @@
   <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id21531fae-91a3-5c83-b47b-6238c40796ef.geom"><gml:posList>700006.0 6599971.0 700012.0 6599971.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id21531fae-91a3-5c83-b47b-6238c40796ef.geom"><gml:posList>700007.764 6599971.0 700011.34 6599971.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>
@@ -463,7 +463,7 @@
   <anc:Statut>projete</anc:Statut>
   <anc:TypeReseau>assaeu</anc:TypeReseau>
   <anc:Sens>trace</anc:Sens>
-  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id3e2a5c2e-0e3f-5291-bbc3-6a5784a37485.geom"><gml:posList>700012.0 6599971.0 700022.0 6599971.0</gml:posList></gml:LineString></anc:Geometrie>
+  <anc:Geometrie><gml:LineString srsName="EPSG:2154" srsDimension="2" gml:id="id3e2a5c2e-0e3f-5291-bbc3-6a5784a37485.geom"><gml:posList>700012.66 6599971.0 700014.419 6599971.0</gml:posList></gml:LineString></anc:Geometrie>
  </anc:Canalisation>
 </gml:featureMember>
 <gml:featureMember>

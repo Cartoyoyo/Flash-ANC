@@ -61,12 +61,13 @@ def donnees(tt):
     for n, (titre, chaine, dessus, cond) in enumerate(FILIERES):
         nom = "D-%02d" % (n + 1); x0, y = X0 + (n % COL) * LARG, Y0 - (n // COL) * HAUT; fi = gid(nom)
         out.append(("anc_filiere", "POINT (%s %s)" % (x0 - 5, y), dict(id=fi, numero=nom, nature_plan="schema_indicatif", organisme="Bureau d'études fictif", date_dessin="2026-05-05", insee_commune="00000", commentaire=titre)))
-        def ouvrage(code, x, y, cle):
+        def ouvrage(code, x, y, cle, tourne=None):
             t = par[code]; vus.add(code); s = taille(t); p = {q["t"]: q["x"] for q in t["symb"]["ports"]}; e, so = p.get("E", 50), p.get("S", 94); rot = 0
             if e > so: e, so, rot = 100 - e, 100 - so, 180
+            if tourne is not None: rot = tourne
             v = dict(id=gid(cle), id_filiere=fi, type=code, constat="vu", etat_service="en_service", taille_m=s, rotation=rot)
             if t["table"] == "anc_regard": v["type_reseau"] = "assaep" if cond == EP else "assaeu"
-            out.append((t["table"], "POINT (%s %s)" % (x, y), v)); return dict(id=v["id"], x=x, s=s, e=x + (e - 50) / 100 * s, so=x + (so - 50) / 100 * s)
+            out.append((t["table"], "POINT (%s %s)" % (x, y), v)); return dict(id=v["id"], x=x, y=y, s=s, t=t, pts=fm.ports(t, s, rot, x, y), e=x + (e - 50) / 100 * s, so=x + (so - 50) / 100 * s)
         def conduite(ty, a, b, pts, cle):
             vus.add(ty); v = dict(id=gid(cle), id_filiere=fi, type=ty, constat="vu", etat_service="en_service", sens="trace", id_debut=a, id_fin=b)
             if ty in (F, EP): v["type_reseau"] = "assaeu" if ty == F else "assaep"
@@ -80,10 +81,16 @@ def donnees(tt):
                 for dy in ((2.2, 0, -2.2) if lien == "tranchee_filtrante_traitement" else (0,)): conduite(lien, av["id"], o["id"], [(av["so"], y)] + ([(av["so"] + 1.2, y + dy), (o["e"] - 1.2, y + dy)] if dy else []) + [(o["e"], y)], "%s/c%d/%s" % (nom, i, dy))
             places.append(o); av, lien = o, cond
         for i, code in dessus.items():
-            a = places[i]; vent = code in ("primaire", "secondaire", "epandage_ou_autre"); b = ouvrage(code, a["x"], y + 6.2, nom + "/h%d" % i); de, vers = (a, b) if vent else (b, a)
-            conduite("ventilation" if vent else F, de["id"], vers["id"], [(a["x"], y + a["s"] * .2), (a["x"], y + 6.2 - b["s"] * .4)][:: 1 if vent else -1], nom + "/v%d" % i)
+            a = places[i]; vent = code in ("primaire", "secondaire", "epandage_ou_autre")
+            b = ouvrage(code, a["x"], y + 6.2, nom + "/h%d" % i, None if vent else 90); de, vers = (a, b) if vent else (b, a)    # tournée de 90° : la sortie est en bas
+            pts = [(a["x"], y + fm.bord_haut(a["t"]) * a["s"]), (b["x"], b["y"])] if vent else fm.liaison(b["pts"], a["pts"])
+            conduite("ventilation" if vent else F, de["id"], vers["id"], pts, nom + "/v%d" % i)
         for t, i, g in GAINES:
-            if t == titre: a = places[i]; conduite(g, None, a["id"], [(a["x"] - 8, y + 6), (a["x"], y + 6), (a["x"], y + a["s"] * .32)], nom + "/g")
+            if t != titre: continue
+            a = places[i]
+            if g == "gaine_electrique": x, fin = a["x"], (a["x"], y + fm.bord_haut(a["t"]) * a["s"])    # au bord du dessin
+            else: x, fin = a["e"], (a["e"], y)    # la gaine d'alimentation finit sur l'entrée
+            conduite(g, None, a["id"], [(x - 8, y + 6), (x, y + 6), fin], nom + "/g")
     manque = {t["code"] for t in tt if t["groupe"] != "autour"} - vus; assert not manque, "types non montrés : %s" % sorted(manque)
     return out
 

@@ -11,7 +11,7 @@ La base de Septik n'est jamais ouverte.
 
 Usage : python-qgis-ltr.bat fabrique_modele.py   (hors de la session QGIS ouverte)
 """
-import base64, csv, datetime, os, re, shutil, sys, uuid
+import base64, csv, datetime, math, os, re, shutil, sys, uuid
 from pathlib import Path
 # pas de mode « offscreen » : il n'a pas de polices, les lettres des icônes deviendraient des carrés
 sys.path.insert(0, str(Path(__file__).resolve().parent)); sys.dont_write_bytecode = True
@@ -202,21 +202,45 @@ def formulaire(v, table, tt):
             v.setConstraintExpression(i, '"%s" is null or "%s" between %d and %d' % (nom, nom, a, b), "Valeur impossible : " + limites(nom)); v.setFieldConstraint(i, QgsFieldConstraints.Constraint.ConstraintExpression, QgsFieldConstraints.ConstraintStrength.ConstraintStrengthHard)
     v.setEditFormConfig(config)
 
+# ------------------------------------------------------------------ points d'accroche (voir README, « Les points d'accroche »)
+def ports(t, taille, rotation, x, y):
+    """[(genre, x, y)] des entrées et sorties d'un symbole posé en (x, y). Repère de l'icône : 0 à 100, y vers le bas ; rotation horaire."""
+    a = math.radians(rotation); res = []
+    for q in t["symb"]["ports"]:
+        u, w = (q["x"] - 50) / 100 * taille, (50 - q["y"]) / 100 * taille
+        res.append((q["t"], x + u * math.cos(a) + w * math.sin(a), y - u * math.sin(a) + w * math.cos(a)))
+    return res
+
+def liaison(a, b):
+    """Les deux bouts d'une conduite : une sortie de l'amont, et l'entrée de l'aval la plus proche."""
+    de = [p for p in a if p[0] == "S"] or a
+    vers = [p for p in b if p[0] != "S"] or b
+    return min(((p[1:], q[1:]) for p in de for q in vers), key=lambda c: math.dist(*c))
+
+def bord_haut(t):
+    """Distance du centre au bord haut du dessin, en fraction du côté : là finit une ventilation ou une gaine électrique."""
+    im = QImage(200, 200, QImage.Format.Format_ARGB32); im.fill(0); p = QPainter(im)
+    QSvgRenderer(str(ICI / "icones" / t["famille"] / (t["code"] + ".svg"))).render(p, QRectF(0, 0, 200, 200)); p.end()
+    return (100 - next(y for y in range(200) if any(im.pixelColor(x, y).alpha() > 40 for x in range(200)))) / 200
+
 # ------------------------------------------------------------------ exemple fictif (origine ronde, aucun lieu réel visé)
 def exemple():
     X0, Y0, out, ids = 700000.0, 6600000.0, [], {}
     gid = lambda n: ids.setdefault(n, str(uuid.uuid5(uuid.NAMESPACE_URL, "flash_anc/exemple/" + n)))
     pt = lambda x, y: "POINT (%s %s)" % (X0 + x, Y0 + y)
-    pos = {}
+    pos = {}; par = {(t["table"], t["code"]): t for t in types() if t["symb"]}
     etat = lambda fi: dict(etat_service="projete") if fi == "EX-3" else dict(constat="vu", etat_service="en_service")   # EX-3 : projet d'un bureau d'études, rien à constater
     ORG = {"EX-1": "SPANC fictif", "EX-2": "Entreprise fictive", "EX-3": "Bureau d'études fictif"}; JOUR = {"EX-1": "2026-03-10", "EX-2": "2026-04-21", "EX-3": "2026-05-05"}
     signe = lambda fi, n="": dict(organisme=ORG["EX-2"], date_dessin="2026-06-02") if n == "1f" else dict(organisme=ORG[fi], date_dessin=JOUR[fi])   # EX-1 : regard ajouté plus tard par une entreprise
     def fil(n, x, y, eh, com): out.append(("anc_filiere", pt(x, y), dict(id=gid(n), numero=n, nature_plan="schema_indicatif", dessine_par={"EX-1": "spanc", "EX-2": "prestataire", "EX-3": "bureau_etudes"}[n], **signe(n), insee_commune="00000", capacite_eh=eh, commentaire=com)))
-    def ouv(fi, n, table, ty, x, y, **k): pos[n] = (x, y); out.append((table, pt(x, y), dict(id=gid(n), id_filiere=gid(fi), type=ty, **etat(fi), **signe(fi, n), **k)))
+    def ouv(fi, n, table, ty, x, y, **k): pos[n] = (x, y, par[table, ty], k.get("taille_m", par[table, ty]["symb"]["taille_cadre_m"]), k.get("rotation", 0)); out.append((table, pt(x, y), dict(id=gid(n), id_filiere=gid(fi), type=ty, **etat(fi), **signe(fi, n), **k)))
     def con(fi, a, b, ty="eaux_usees", res="assaeu"):
-        (x1, y1), (x2, y2) = pos[a], pos[b]; v = dict(id=gid(a + ">" + b), id_filiere=gid(fi), type=ty, **etat(fi), **signe(fi), sens="trace", id_debut=gid(a), id_fin=gid(b))
+        (xa, ya, ta, sa, ra), (xb, yb, tb, sb, rb) = pos[a], pos[b]
+        if ty == "ventilation": (x1, y1), (x2, y2) = (xa, ya + bord_haut(ta) * sa), (xb, yb)    # du bord de l'ouvrage au centre de la ventilation
+        else: (x1, y1), (x2, y2) = liaison(ports(ta, sa, ra, xa, ya), ports(tb, sb, rb, xb, yb))
+        v = dict(id=gid(a + ">" + b), id_filiere=gid(fi), type=ty, **etat(fi), **signe(fi), sens="trace", id_debut=gid(a), id_fin=gid(b))
         if res: v["type_reseau"] = res
-        out.append(("anc_canalisation", "LINESTRING (%s %s, %s %s)" % (X0 + x1, Y0 + y1, X0 + x2, Y0 + y2), v))
+        out.append(("anc_canalisation", "LINESTRING (%s %s, %s %s)" % (round(X0 + x1, 3), round(Y0 + y1, 3), round(X0 + x2, 3), round(Y0 + y2, 3)), v))
     rg, pr, tr, ev, ve = "anc_regard", "anc_pretraitement", "anc_traitement", "anc_evacuation", "anc_ventilation"
     fil("EX-1", -4, 0, 5, "Exemple fictif : fosse toutes eaux et filtre à sable vertical drainé")
     ouv("EX-1", "1a", rg, "visite", 0, 0, type_reseau="assaeu"); ouv("EX-1", "1b", pr, "bac_a_graisse", 0, 5, volume_m3=0.2, rotation=90)
