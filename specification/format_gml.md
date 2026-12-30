@@ -169,11 +169,11 @@ Les outils vérifient en plus ce qu'un schéma XSD **ne sait pas vérifier**. Vo
 
 Ni le schéma ni les outils ne vérifient que le code INSEE existe, que la filière est logique, ou le contenu des commentaires. Le schéma ne dit pas si l'installation est conforme.
 
-## Ce que le GML doit à StaR-Elec
+## La structure du GML
 
-Sa structure s'en inspire : un objet par élément, un rattachement au réseau, un contour à part, des mesures avec leur unité. **Deux écarts :**
+Un objet par élément, un rattachement à la filière, un contour à part, des mesures avec leur unité. **Deux points à retenir :**
 
-- **Les conduites.** StaR-Elec relie les ouvrages par les câbles. L'ANC n'en a pas : la canalisation désigne donc directement ses deux ouvrages.
+- **Les conduites.** La canalisation désigne directement ses deux ouvrages.
 - **Les coordonnées.** Elles sont en deux dimensions, car un schéma indicatif n'a pas d'altitude.
 
 ## Le GeoJSON et le CSV

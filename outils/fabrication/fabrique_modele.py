@@ -6,7 +6,7 @@
   schemas/1.0/nomenclatures/*.csv           les listes de valeurs
   documentation/images/exemple.png          rendu de l'exemple
   specification/dictionnaire.md             codes, champs et listes de valeurs, entre les repères AUTO
-Codes et classes StaR-Elec : fabrique_correspondances.py. Icônes et noms : catalogue de Septik ANC, lecture seule.
+Codes : fabrique_correspondances.py. Icônes et noms : catalogue de Septik ANC, lecture seule.
 La base de Septik n'est jamais ouverte.
 
 Usage : python-qgis-ltr.bat fabrique_modele.py   (hors de la session QGIS ouverte)
@@ -107,11 +107,11 @@ def source_svg(cle):
     p = SYMB / "sources" / (cle + ".svg"); return p if p.exists() else fc.WEB / fc.CAT["symboles"][cle]["svg"]
 
 def types():
-    """Une ligne par type : famille, table, code, libellé, code Septik, classe StaR-Elec, attributs, symbole ou traits."""
-    for cle, titre, table, lignes, _i in fc.GROUPES:
+    """Une ligne par type : famille, table, code, libellé, code Septik, classe technique, symbole ou traits."""
+    for cle, titre, table, lignes in fc.GROUPES:
         for l in lignes:
-            cl, att, *_ = fc.ELEC[cle][l[0]]
-            yield dict(groupe=cle, titre=titre, famille=FAMILLE.get(cle, cle), table=table, code=l[3], libelle=LIBELLES.get(l[0]) or fc.nom(l[0], cle == "conduites"), septik=l[0], classe=cl, attributs=", ".join(att),
+            cl = fc.CLASSES[cle][l[0]]
+            yield dict(groupe=cle, titre=titre, famille=FAMILLE.get(cle, cle), table=table, code=l[1], libelle=LIBELLES.get(l[0]) or fc.nom(l[0], cle == "conduites"), septik=l[0], classe=cl,
                 traits=next((c["traits"] for c in fc.CAT["conduites"] if c["cle"] == l[0]), None) if cle == "conduites" else None, symb=None if cle == "conduites" else dict(fc.CAT["symboles"][l[0]], **({"taille_cadre_m": TAILLES[l[0]]} if l[0] in TAILLES else {}), **({"ports": PORTS[l[0]]} if l[0] in PORTS else {})))
 
 # ------------------------------------------------------------------ icônes
@@ -289,10 +289,10 @@ def lire_definitions(tt):
 
 def readme(tt):
     codes, definitions = [], lire_definitions(tt)
-    for _c, titre, table, _l, _i in fc.GROUPES:
+    for _c, titre, table, _l in fc.GROUPES:
         l = [t for t in tt if t["table"] == table]
-        codes += ["<details>", "<summary><b>%s</b> · <code>%s</code> · %d types</summary>" % (titre, table, len(l)), "", "| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |", "|:---:|---|---|---|---:|---|"]
-        codes += ['| <img src="../symbologie/apercu/%s__%s.png" height="%d" alt=""> | %s | %s | `%s` | %s | %s |' % (t["famille"], t["code"], 40 if t["symb"] else 24, t["libelle"], definitions[t["table"], t["code"]], t["code"], ("%s m" % t["symb"]["taille_cadre_m"]).replace(".", ",") if t["symb"] else "trait", " + ".join("`%s`" % c for c in t["classe"].split(" + ")) if t["classe"] else "propre à l'ANC") for t in l] + ["", "</details>", ""]
+        codes += ["<details>", "<summary><b>%s</b> · <code>%s</code> · %d types</summary>" % (titre, table, len(l)), "", "| Icône | Type | Définition | Code | Taille par défaut |", "|:---:|---|---|---|---:|"]
+        codes += ['| <img src="../symbologie/apercu/%s__%s.png" height="%d" alt=""> | %s | %s | `%s` | %s |' % (t["famille"], t["code"], 40 if t["symb"] else 24, t["libelle"], definitions[t["table"], t["code"]], t["code"], ("%s m" % t["symb"]["taille_cadre_m"]).replace(".", ",") if t["symb"] else "trait") for t in l] + ["", "</details>", ""]
     geo = {ogr.wkbPoint: "point", ogr.wkbLineString: "ligne", ogr.wkbPolygon: "surface"}; titre = {g[2]: g[1] for g in fc.GROUPES}; champs = []
     for t, g, l in SCHEMA:
         champs += ["<details>", "<summary><b><code>%s</code></b> · %s · %d champs</summary>" % (t, geo[g], len(l)), "", "| Champ | Type | Obligatoire | Liste de valeurs | Contenu |", "|---|---|:---:|---|---|"]

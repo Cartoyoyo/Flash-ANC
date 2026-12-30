@@ -27,6 +27,6 @@
 
 ## Sources
 
-- [StaR-Eau](https://github.com/cnigfr/StaR-Eau), géostandard v2024, Astee et CNIG, Licence Ouverte Etalab 2.0
+- [StaR-Eau](https://github.com/cnigfr/StaR-Eau), géostandard v2024, Astee et CNIG, Licence Ouverte Etalab 2.0 : source des codes de réseau (`assaeu`, `assaep`, `assaru`), des matériaux et de l'état de service
 - [StaR-Elec](https://cnig.gouv.fr/IMG/pdf/cnig_star-elec_v1_02.pdf), géostandard v1.02 du 24/11/2022, CNIG
 - [StaR-DT](https://github.com/cnigfr/StaR-DT), CNIG

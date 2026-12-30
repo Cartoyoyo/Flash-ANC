@@ -20,7 +20,7 @@ def type_mesure(champ):
 def xsd():
     tt = list(fm.types()); commun = [c[0] for c in fm.COMMUN + fm.FIN]
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:anc="%s" targetNamespace="%s" elementFormDefault="qualified" version="%s">' % (gv.NS, gv.NS, gv.VERSION),
-     "<annotation><documentation>Flash-ANC %s : schéma GML d'échange de l'assainissement non collectif. Modèle géographique standardisé ouvert, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG). Révision du %s.</documentation></annotation>" % (gv.VERSION, REVISION),
+     "<annotation><documentation>Flash-ANC %s : schéma GML d'échange de l'assainissement non collectif. Modèle géographique standardisé ouvert, pas un standard du CNIG. Révision du %s.</documentation></annotation>" % (gv.VERSION, REVISION),
      '<import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>',
      '<import namespace="http://www.w3.org/1999/xlink" schemaLocation="http://www.w3.org/1999/xlink.xsd"/>']
     x[1] = x[1].replace('xmlns:anc=', 'xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:anc=')
@@ -48,9 +48,9 @@ def xsd():
     x += ['</sequence><attribute ref="gml:id" use="required"/></restriction></complexContent></complexType>']
     x += ['<complexType name="MetadonneesType"><complexContent><extension base="gml:AbstractFeatureType"><sequence>', ' <element name="DateCreation" type="anc:JourValue"/>', ' <element name="Producteur" type="string" minOccurs="0"/>', ' <element name="VersionModele" type="anc:VersionValue"/>', ' <element name="SRS" type="anc:SrsValue"/>', "</sequence></extension></complexContent></complexType>", '<element name="Metadonnees" type="anc:MetadonneesType" substitutionGroup="gml:AbstractFeature"/>']
     for table, geom, champs in fm.SCHEMA:
-        cl, elec = gv.CLASSES[table]; info = {c[0]: c for c in champs}; t = [y for y in tt if y["table"] == table]
+        cl = gv.CLASSES[table][0]; info = {c[0]: c for c in champs}; t = [y for y in tt if y["table"] == table]
         if t: x += enum(cl + "TypeValue", [(y["code"], y["libelle"]) for y in t])
-        x += ['<element name="%s" type="anc:%sType" substitutionGroup="gml:AbstractFeature"><annotation><documentation>Classe StaR-Elec dont elle s\'inspire : %s</documentation></annotation></element>' % (cl, cl, elec), '<complexType name="%sType"><complexContent><extension base="anc:ObjetType"><sequence>' % cl]
+        x += ['<element name="%s" type="anc:%sType" substitutionGroup="gml:AbstractFeature"></element>' % (cl, cl), '<complexType name="%sType"><complexContent><extension base="anc:ObjetType"><sequence>' % cl]
         L = [c for c in gv.LIENS if c in info]; doc = lambda s: "<annotation><documentation>%s</documentation></annotation>" % escape(s)
         for c in L: x.append(' <element name="%s" type="anc:LienValue"%s>%s</element>' % (gv.LIENS[c], "" if info[c][2] else ' minOccurs="0"', doc(info[c][3])))
         if table not in ("anc_filiere", "anc_contour"): x.append(' <element name="geometriesupplementaire" type="anc:LienValue" minOccurs="0" maxOccurs="unbounded">%s</element>' % doc("Contour de l'ouvrage"))
@@ -63,18 +63,13 @@ def xsd():
     oublies = {c[0] for s in fm.SCHEMA for c in s[2]} - set(gv.ELEMENTS) - set(gv.LIENS) - gv.NON_ECHANGES - {"id", "id_ouvrage"}; assert not oublies, oublies
     return "\n".join(x + ["</schema>", ""])
 
-# équivalents lus dans les schémas XSD de StaR-Elec (RecoStaR)
-ELEC = {"id": "gml:id", "id_filiere": "reseau", "etat_service": "Statut", "precision_xy": "PrecisionXY", "precision_z": "PrecisionZ", "geom": "Geometrie"}
-ELEC_TABLE = {"anc_filiere": {"numero": "Nom"}, "anc_regard": {"type": "Fonction", "commentaire": "Commentaire"}, "anc_canalisation": {"etat_service": "", "materiau": "Materiau", "diametre_mm": "DiametreDuFourreau", "id_debut": "CableElectrique_NoeudReseau", "id_fin": "CableElectrique_NoeudReseau"},
- "anc_dispositif_agree": {"fabricant": "Materiel.Fabricant", "modele": "Materiel.Modele"}, "anc_contour": {"id_ouvrage": "geometriesupplementaire", "geom": "Surface2.5D", "commentaire": "Commentaire"}}
-
 def readme():
     """Écrit dans specification/dictionnaire.md la table de correspondance, champ par champ, dans l'ordre imposé par le schéma."""
     p = fm.ICI / "specification" / "dictionnaire.md"; s = p.read_text("utf-8"); L = []; nc = 0
     for table, geom, champs in fm.SCHEMA:
-        cl, el = gv.CLASSES[table]; info = {c[0]: c for c in champs}; o = gv.ordre(info); k = [c for c in gv.LIENS if c in info]
+        cl = gv.CLASSES[table][0]; info = {c[0]: c for c in champs}; o = gv.ordre(info); k = [c for c in gv.LIENS if c in info]
         lig = ["id"] + k + (["id_ouvrage"] if "id_ouvrage" in info else []) + [c for c in o if c not in k] + ["geom"] + [c for c in info if c in gv.NON_ECHANGES]; assert set(lig) == set(info) | {"geom"}, table
-        L += ["<details>", "<summary><b><code>%s</code> → <code>%s</code></b> · %s</summary>" % (table, cl, "propre à l'ANC" if el == "aucune" else "inspiré de " + el), "", "| GeoPackage | GML | Forme dans le GML | Obligatoire | StaR-Elec |", "|---|---|---|:---:|---|"]
+        L += ["<details>", "<summary><b><code>%s</code> → <code>%s</code></b></summary>" % (table, cl), "", "| GeoPackage | GML | Forme dans le GML | Obligatoire |", "|---|---|---|:---:|"]
         for c in lig:
             nc += 1; ob = "oui" if c == "geom" or info[c][2] else ""; liste = gv.liste_du_champ(table, c); a = "@"
             if c == "id": g, f = "gml:id", "attribut : `id` suivi du GUID"
@@ -84,8 +79,7 @@ def readme():
             elif c in gv.NON_ECHANGES: g, f, ob = "", "**non transmis**", ""
             else:
                 g, u = gv.ELEMENTS[c]; f = "nombre%s, `uom=\"%s\"`" % (" entier" if info[c][1] == fm.N else "", u) if u else "code de type" if c == "type" else "code de la liste `%s`" % liste if liste in fm.LISTES else "date" if c in fm.DATES else {fm.T: "texte", fm.R: "nombre", fm.N: "nombre entier"}[info[c][1]]
-            q = ELEC_TABLE.get(table, {}).get(c, ELEC.get(c, "")); q = "" if table == "anc_filiere" and c == "geom" else q
-            L.append("| `%s` | %s | %s | %s | %s |" % (c, "`%s`" % g if g else "—", f, ob, "`%s`" % q if q else "—"))
+            L.append("| `%s` | %s | %s | %s |" % (c, "`%s`" % g if g else "—", f, ob))
         L += ["", "</details>", ""]
     a, z = "<!-- AUTO:CORRESPONDANCE -->", "<!-- FIN:CORRESPONDANCE -->"; assert s.count(a) == s.count(z) == 1
     p.write_text(s[:s.index(a) + len(a)] + "\n" + "\n".join(L).rstrip() + "\n" + s[s.index(z):], "utf-8"); print(nc, "lignes de correspondance")

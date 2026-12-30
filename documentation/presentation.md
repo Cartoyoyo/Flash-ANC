@@ -14,9 +14,9 @@ Flash-ANC met donc trois choses sur la table :
 - **un dessin commun** : une icône par ouvrage, un trait par conduite ;
 - **deux fichiers principaux** : un GeoPackage pour travailler dans QGIS, et un GML pour échanger entre logiciels. Un GeoJSON et des CSV s'y ajoutent, pour consulter.
 
-**Flash-ANC se place dans la même ligne que StaR-Eau et StaR-Elec** : une description commune, documentée et ouverte, que chacun peut réutiliser. C'est pourquoi il est publié sous [Licence Ouverte Etalab 2.0](../LICENSE.md), comme le dépôt de StaR-Eau. Celui de StaR-Elec est aussi sous une licence ouverte (MIT).
+**Flash-ANC est une description commune, documentée et ouverte**, que chacun peut réutiliser. C'est pourquoi il est publié sous [Licence Ouverte Etalab 2.0](../LICENSE.md).
 
-Son nom est un clin d'œil à ces « StaR » : après l'étoile, l'éclair. Il dit aussi le but, un échange rapide et efficace.
+Son nom dit le but : un échange rapide et efficace.
 
 La question posée est simple : **sur quoi pouvons-nous nous mettre d'accord ?**
 
@@ -70,23 +70,6 @@ Ainsi, on sait toujours qui a dessiné, et quand. Dans le fichier d'exemple, le 
 
 **1. Partir du terrain.** Le point de départ est le modèle de **Septik ANC**, un logiciel conçu pour les services d'assainissement non collectif (SPANC). Il range les ouvrages par familles, les relie à une filière et les dessine sur la photo aérienne.
 
-**2. Comparer avec les standards.** Chaque type de Septik a été comparé à StaR-Eau, puis à StaR-Elec :
+**2. Écarter ce qui ne s'échange pas.** Les contrôles, avis, rapports, photos, factures et personnes restent dans le logiciel de chaque service.
 
-| Sur 101 types | Correspondance directe | Partielle ou par analogie | Propre à l'ANC | Autre standard |
-|---|:---:|:---:|:---:|:---:|
-| **StaR-Eau** | 13 | 15 | 71 | 2 |
-| **StaR-Elec** | 8 | 67 | 26 | 0 |
-
-**3. Prendre le meilleur de chacun.**
-
-| Source | Ce que Flash-ANC reprend |
-|---|---|
-| **Septik ANC** | Les types d'ouvrages et les familles |
-| **StaR-Elec** | L'organisation : ouvrage en point, rattachement à un réseau, contour et précision facultatifs |
-| **StaR-Eau** | Les mots des réseaux : `assaeu`, `assaep`, matériaux, état de service |
-
-StaR-Eau connaît les canalisations et les regards, mais pas la fosse toutes eaux ni le filtre à sable. StaR-Elec ne connaît pas les mots de l'eau, mais sa structure convient à presque tous les ouvrages.
-
-**4. Écarter ce qui ne s'échange pas.** Les contrôles, avis, rapports, photos, factures et personnes restent dans le logiciel de chaque service.
-
-**5. Supprimer les redites.** Septik a 103 types dans ces familles. Deux tailles de tranchées d'épandage (5 × 12 m et 6 × 11 m) sont regroupées sous `tranchees_epandage`, car les dimensions ont leurs champs.
+**3. Supprimer les redites.** Septik a 103 types dans ces familles. Deux tailles de tranchées d'épandage (5 × 12 m et 6 × 11 m) sont regroupées sous `tranchees_epandage`, car les dimensions ont leurs champs.

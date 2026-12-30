@@ -11,7 +11,7 @@ Sans date : l'ordre et le contenu dépendent des retours.
 
 ## Limites de la version 1.0
 
-- **Compatible ne veut pas dire conforme.** Flash-ANC s'inspire de StaR-Eau et de StaR-Elec. Un fichier Flash-ANC n'est conforme ni à l'un ni à l'autre, même en GML.
+- **Compatible ne veut pas dire conforme.** Un fichier Flash-ANC n'est conforme ni à StaR-Eau ni à StaR-Elec, même en GML.
 - **Pas de suivi des changements.** Un fichier donne un état complet. Un ouvrage ou une conduite peut dire qui l'a changé en dernier et quand, mais pas ce qui a changé. Il n'y a ni historique ni trace des suppressions.
 - **Pas de données d'étude.** La perméabilité du sol, le dimensionnement et la nappe n'ont pas de champ.
 - **Pas encore d'échange direct avec un logiciel métier publié.** Les outils livrés et le plugin SchémANC convertissent le GeoPackage en GML, et inversement.

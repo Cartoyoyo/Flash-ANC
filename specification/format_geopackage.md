@@ -16,7 +16,7 @@ Le GeoPackage est le **fichier de travail**. Un seul fichier contient les tables
 | `anc_environnement` | point | Ce qui entoure l'installation : maison, puits, source, arbre, piscine… |
 | `anc_canalisation` | ligne | Les conduites, les drains et les gaines |
 | `anc_contour` | surface | L'emprise réelle d'un ouvrage, facultative |
-| `anc_liste_valeurs` | aucune | Tous les codes, avec leur libellé, leur classe StaR-Elec et leur icône |
+| `anc_liste_valeurs` | aucune | Tous les codes, avec leur libellé et leur icône (la colonne technique `classe_star_elec` est gardée pour la compatibilité) |
 | `layer_styles` | aucune | Les styles de QGIS : icônes, traits et listes déroulantes |
 
 ## Les règles

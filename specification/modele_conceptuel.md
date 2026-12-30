@@ -10,7 +10,7 @@ Ce que Flash-ANC décrit, et comment les objets se relient.
 | **Rester schématique** | Un ouvrage est un point. Son contour est facultatif. |
 | **Dire ce que vaut le plan** | Chaque filière indique si c'est un schéma indicatif ou un plan de récolement. |
 | **Ne pas inventer de précision** | Un schéma indicatif n'a pas de classe de précision. Une classe laisserait croire à une mesure. |
-| **Réutiliser l'existant** | L'organisation vient de StaR-Elec. Les mots des réseaux viennent de StaR-Eau. |
+| **Partir du terrain** | Les types et les familles viennent de Septik ANC, un logiciel pour les SPANC. |
 | **Aucune donnée personnelle** | Ni nom, ni adresse, ni téléphone. La parcelle permet de retrouver le propriétaire : facultative dans le GeoPackage, elle n'est **jamais transmise** dans le GML. |
 
 ## Le modèle
