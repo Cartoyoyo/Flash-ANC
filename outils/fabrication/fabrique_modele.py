@@ -358,6 +358,19 @@ def mcd():
             valeurs = ", ".join("`%s`" % code for code, _l in LISTES[liste])
         g.append("| `%s` | %s | %s |" % (nom, valeurs, ", ".join(dict.fromkeys(qui))))
 
+    # les règles topologiques sont recopiées de topologie.md, numérotées : un seul texte à tenir
+    topo = (ICI / "specification" / "topologie.md").read_text("utf-8")
+    partie = lambda titre: topo.split("\n## %s\n" % titre)[1].split("\n## ")[0].strip()
+    g += ["", "### 4. Les règles topologiques", "", "Comment les objets se relient dans l'espace. « Contrôlé » dit si un outil refuse le fichier quand la règle n'est pas suivie.", ""]
+    rang = 0
+    for ligne in partie("Les règles").split("\n"):
+        if ligne.startswith("|---"): ligne = "|---" + ligne
+        elif ligne.startswith("| Règle |"): ligne = "| N° " + ligne
+        elif ligne.startswith("| "): rang += 1; ligne = "| T%d " % rang + ligne
+        g.append(ligne)
+    assert rang, "topologie.md : aucune règle lue"
+    g += ["", "**Les points d'accroche**", "", partie("Les points d'accroche")]
+
     p = ICI / "specification" / "modele_conceptuel.md"; s = p.read_text("utf-8")
     a, z = "<!-- AUTO:MCD -->", "<!-- FIN:MCD -->"; assert s.count(a) == s.count(z) == 1
     p.write_text(s[:s.index(a) + len(a)] + "\n" + "\n".join(g).rstrip() + "\n" + s[s.index(z):], "utf-8")
