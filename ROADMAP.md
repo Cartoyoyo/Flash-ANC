@@ -4,7 +4,7 @@ Sans date : l'ordre et le contenu dépendent des retours.
 
 ## À faire
 
-- Écrire la définition de chaque type d'ouvrage du dictionnaire (une phrase par code), en commençant par les anciens ouvrages.
+- Définitions des types du dictionnaire (une phrase par code, les anciens ouvrages d'abord) : pas encore écrites.
 - Publier SchémANC 1.01 sur plugins.qgis.org, avant toute version 1.1 du format.
 - Recueillir l'avis des bureaux d'études, des prestataires et des SPANC sur les [questions ouvertes](CONTRIBUTING.md#les-questions-ouvertes).
 

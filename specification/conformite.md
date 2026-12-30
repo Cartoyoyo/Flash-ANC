@@ -34,14 +34,13 @@ Un fichier ancien reste lisible : les GML 0.1, 0.2 et 0.3 se lisent toujours.
 
 ## Import et fusion
 
-Un logiciel qui reçoit une filière et la garde dans ses données suit ces règles.
+Ces règles disent ce que les données signifient pour celui qui reçoit une filière et la garde.
 
 | Niveau | Règle |
 |---|---|
-| **DOIT** | Garder l'identifiant de chaque objet reçu, et le renvoyer tel quel |
+| **DOIT** | Garder l'identifiant de chaque objet reçu, et le renvoyer tel quel. Seule exception : une filière reconnue par son numéro et sa commune prend l'identifiant déjà en place |
 | **DOIT** | Reconnaître la même filière à son identifiant |
-| **DEVRAIT** | Quand les identifiants diffèrent, mais que `numero` et `insee_commune` sont les mêmes et remplis, proposer de la traiter comme la même filière |
-| **DEVRAIT** | Demander confirmation avant de remplacer une filière |
+| **DEVRAIT** | Quand les identifiants diffèrent, mais que `numero` et `insee_commune` sont les mêmes et remplis, la traiter comme la même filière |
 | **NE DOIT PAS** | Toucher aux filières absentes du fichier. À l'expéditeur de n'y mettre que les filières à transmettre |
 | **NE DOIT PAS** | Écraser un objet d'une autre filière qui porte le même identifiant |
 
