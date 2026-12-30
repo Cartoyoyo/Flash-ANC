@@ -17,7 +17,7 @@ ICI = Path(__file__).resolve().parents[2]
 SORTIE = ICI / "identite_visuelle"
 POLICES = Path(sys.argv[1])
 FONTES = {g: TTFont(POLICES / ("Montserrat-%s.ttf" % n)) for g, n in ((800, "ExtraBold"), (700, "Bold"), (600, "SemiBold"))}
-VERSION = "1.0"
+VERSION = "1.01"    # la livraison affichée sur les badges ; le format écrit dans les fichiers reste 1.0
 
 NUIT, EAU, TURQUOISE, MENTHE, ECLAIR, ARDOISE, GRIS = "#103B5C", "#087FA8", "#00A58F", "#00B6A0", "#FFD347", "#476579", "#F1F6F8"
 DEPOT = "github.com/Cartoyoyo/Flash-ANC"

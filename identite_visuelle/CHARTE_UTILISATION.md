@@ -40,7 +40,7 @@ Cette page ne retire rien à la licence. Elle dit ce que veut dire un badge, pou
 
 ## Les niveaux de compatibilité
 
-Chaque niveau vaut pour **une version du format**.
+Chaque niveau vaut pour **une version de Flash-ANC**, écrite sur le badge. La 1.01 lit et écrit des fichiers au format 1.0.
 
 | Niveau | Condition, avec les fichiers publics du dépôt |
 |---|---|
