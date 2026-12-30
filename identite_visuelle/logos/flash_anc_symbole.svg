@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img" aria-labelledby="titre">
+<title id="titre">Flash-ANC</title>
+<g transform="translate(10,6) scale(1)"><linearGradient id="gc" x1="0%" y1="0%" x2="100%" y2="100%"><stop offset="0%" stop-color="#087FA8"/><stop offset="100%" stop-color="#00B6A0"/></linearGradient><path d="M110 10C91 40 29 103 29 143C29 188 65 218 110 218C155 218 191 188 191 143C191 103 129 40 110 10Z" fill="url(#gc)"/><path d="M110 10C91 40 29 103 29 143C29 188 65 218 110 218C70 182 70 123 110 10Z" fill="#FFFFFF" opacity="0.10"/><path d="M128 57L72 136L107 136L91 181L151 108L115 108Z" fill="#FFD347" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/><circle cx="128" cy="57" r="9" fill="#FFFFFF"/><circle cx="128" cy="57" r="4.5" fill="#103B5C"/><circle cx="91" cy="181" r="9" fill="#FFFFFF"/><circle cx="91" cy="181" r="4.5" fill="#103B5C"/></g>
+</svg>

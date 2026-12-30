@@ -2,8 +2,8 @@
 
 <h1>
 <picture>
-  <source media="(prefers-color-scheme: dark)" srcset="documentation/images/logo_sombre.svg">
-  <img src="documentation/images/logo.svg" alt="Flash-ANC" width="560">
+  <source media="(prefers-color-scheme: dark)" srcset="identite_visuelle/logos/flash_anc_fond_sombre.svg">
+  <img src="identite_visuelle/logos/flash_anc_horizontal.svg" alt="Flash-ANC" width="560">
 </picture>
 </h1>
 
@@ -72,6 +72,8 @@ Sans extension : glissez [`flash_anc_exemple.gpkg`](exemples/geopackage/flash_an
 |---|---|---|
 | [**SchémANC**](https://github.com/Cartoyoyo/SchemANC), plugin gratuit pour QGIS 3.44 et 4 (licence GPL v3) | Dessine une filière avec les icônes du format, lit le GML et le GeoPackage, écrit le GML et le GeoPackage, imprime le plan en PDF | Dans les extensions de QGIS (1.0) et sur GitHub (1.01) |
 
+Les niveaux (lecture, écriture, compatible, interopérabilité vérifiée) et leurs badges sont dans [l'identité visuelle](identite_visuelle/README.md).
+
 SchémANC a le même auteur que Flash-ANC. Votre logiciel lit ou écrit le format ? Signalez-le dans les [« Issues »](https://github.com/Cartoyoyo/Flash-ANC/issues) pour l'ajouter ici.
 
 ## Statut du projet
@@ -89,7 +91,7 @@ SchémANC a le même auteur que Flash-ANC. Votre logiciel lit ou écrit le forma
 
 **Spécification :** [modèle conceptuel](specification/modele_conceptuel.md) · [dictionnaire](specification/dictionnaire.md) · [règles métier](specification/regles_metier.md) · [topologie](specification/topologie.md) · [identifiants](specification/identifiants.md) · [conformité et versions](specification/conformite.md) · [confidentialité](specification/confidentialite.md) · [GeoPackage](specification/format_geopackage.md) · [GML](specification/format_gml.md)
 
-**Aussi :** [exemples de filières](documentation/exemples_de_filieres.md) · [glossaire et sources](documentation/glossaire.md)
+**Aussi :** [exemples de filières](documentation/exemples_de_filieres.md) · [glossaire et sources](documentation/glossaire.md) · [logos et badges](identite_visuelle/README.md)
 
 ## Contribuer
 
@@ -104,7 +106,7 @@ Flash-ANC est publié sous [**Licence Ouverte Etalab 2.0**](LICENSE.md). Vous po
 
 > Flash-ANC, version 1.0, Yoan Laloux, 27/12/2026
 
-La licence couvre tout le dépôt : le modèle, les codes, les icônes, les exemples et les outils.
+La licence couvre le modèle, les codes, les icônes, les exemples, les outils et les documents. **Le logo et les badges n'en font pas partie** : le dossier [`identite_visuelle/`](identite_visuelle/README.md) suit sa [charte d'utilisation](identite_visuelle/CHARTE_UTILISATION.md).
 
 ## Auteur
 

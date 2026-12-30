@@ -9,6 +9,7 @@
 - **Anciens fichiers** : un fichier ne supprime que ce que sa version sait décrire.
 - **Essais de conformité** publiés.
 - **Une définition par type** dans le dictionnaire ; huit restent à préciser.
+- **Identité visuelle** : logo, badges de compatibilité et d'appartenance, charte graphique et charte d'utilisation. Le logo et les badges ne sont pas sous la licence du reste.
 - Icônes revues.
 
 ## Versions du format

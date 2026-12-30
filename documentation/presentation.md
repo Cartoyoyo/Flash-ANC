@@ -64,6 +64,7 @@ Ainsi, on sait toujours qui a dessiné, et quand. Dans le fichier d'exemple, le 
 | [`outils/conversion/`](../outils/conversion) | Les convertisseurs entre GeoPackage, GML, GeoJSON et CSV |
 | [`outils/validation/`](../outils/validation) | Le contrôle d'un fichier et le lanceur des essais |
 | [`tests/`](../tests/README.md) | Les fichiers d'essai et le résultat attendu |
+| [`identite_visuelle/`](../identite_visuelle/README.md) | Logos, badges et chartes |
 
 ## Comment le modèle a été construit
 
