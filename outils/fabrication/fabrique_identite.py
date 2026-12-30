@@ -136,7 +136,7 @@ def badges():
 
 
 # ------------------------------------------------------------------ communication
-ACCROCHE = "Une proposition de géostandard ouvert pour l'assainissement non collectif"
+ACCROCHE = "Géostandard ouvert pour l'assainissement non collectif"
 
 
 def communication():
@@ -156,7 +156,7 @@ table{border-collapse:collapse;width:100%%}td,th{border:1px solid #c9d6de;paddin
 .chapeau{font-size:14pt;color:#476579}.badges img{height:16mm;margin:0 3mm 3mm 0}.page{break-before:page}.note{background:#F1F6F8;border-left:4px solid #087FA8;padding:3mm 5mm}
 </style></head><body>
 <h1><img src="%(logo)s" alt="Flash-ANC"></h1>
-<p class="chapeau">Une proposition de géostandard pour fichier d'échange pour l'assainissement non collectif (ANC), entre les bureaux d'études, les prestataires et les SPANC.</p>
+<p class="chapeau">Géostandard ouvert d'échange pour l'assainissement non collectif (ANC), entre les bureaux d'études, les prestataires et les SPANC.</p>
 <h2>Le problème</h2>
 <p>Autour d'une même installation, le bureau d'études, le prestataire et le SPANC dessinent la même chose. Ce dessin circule en PDF ou sur papier : celui qui le reçoit le redessine et ressaisit les données.</p>
 <h2>La solution</h2>
@@ -172,7 +172,7 @@ table{border-collapse:collapse;width:100%%}td,th{border:1px solid #c9d6de;paddin
 <table><tr><th>Niveau</th><th>Ce que le logiciel sait faire</th></tr><tr><td>Lecture</td><td>Importer un GML Flash-ANC</td></tr><tr><td>Écriture</td><td>Produire un GML valide</td></tr>
 <tr><td>Compatible</td><td>Importer et exporter</td></tr><tr><td>Interopérabilité vérifiée</td><td>Réussir les essais d'échange publics du projet</td></tr></table>
 <h2>Où en est le projet</h2>
-<p class="note">Flash-ANC est une <b>proposition</b>, d'application volontaire, sans reconnaissance officielle. Ce n'est pas un standard du CNIG. Aucun logiciel métier publié ne lit encore le format.</p>
+<p class="note">Flash-ANC est un <b>géostandard ouvert</b>, d'application volontaire, sans reconnaissance officielle. Ce n'est pas un standard du CNIG. Aucun logiciel métier publié ne lit encore le format.</p>
 <p>Le dépôt, les fichiers d'exemple et les contributions : <b>%(depot)s</b></p>
 </body></html>"""
 

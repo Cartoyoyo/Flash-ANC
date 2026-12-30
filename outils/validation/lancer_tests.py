@@ -79,6 +79,7 @@ if __name__ == "__main__":
     fichiers_attendus()
     champs, listes = gv.modele_lu()
     ok("la liste nature_plan est figée", listes["nature_plan"] == NATURE_PLAN, sorted(listes["nature_plan"]))
+    ok("le modèle n'a aucune colonne de nom", not any("redacteur" in c for c in champs.values()), [t for t, c in champs.items() if "redacteur" in c])
     anciens_lecteurs()
     print("%d essai(s) ratés" % len(rates) if rates else "tout est bon")
     sys.exit(bool(rates))
