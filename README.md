@@ -1,6 +1,11 @@
 <div align="center">
 
-# Flash-ANC
+<h1>
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="documentation/images/logo_sombre.svg">
+  <img src="documentation/images/logo.svg" alt="Flash-ANC" width="560">
+</picture>
+</h1>
 
 **Une proposition de géostandard pour fichier d'échange pour l'assainissement non collectif (ANC),<br>entre les bureaux d'études, les prestataires et les SPANC.**
 

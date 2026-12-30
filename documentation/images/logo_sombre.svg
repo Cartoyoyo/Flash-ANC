@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     width="840" height="240"
+     viewBox="0 0 840 240"
+     role="img" aria-labelledby="title desc">
+
+  <title id="title">Flash-ANC</title>
+  <desc id="desc">
+    Goutte d'eau bleue et turquoise traversée par
+    un éclair jaune reliant deux nœuds de réseau.
+  </desc>
+
+  <defs>
+    <linearGradient id="water"
+                    x1="0%" y1="0%"
+                    x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#087FA8"/>
+      <stop offset="100%" stop-color="#00B6A0"/>
+    </linearGradient>
+  </defs>
+
+  <!-- Symbole : goutte d'eau -->
+  <g transform="translate(15,5)">
+
+    <path d="
+      M 110 10
+      C 91 40 29 103 29 143
+      C 29 188 65 218 110 218
+      C 155 218 191 188 191 143
+      C 191 103 129 40 110 10
+      Z"
+      fill="url(#water)"/>
+
+    <!-- Reflet géométrique -->
+    <path d="
+      M 110 10
+      C 91 40 29 103 29 143
+      C 29 188 65 218 110 218
+      C 70 182 70 123 110 10
+      Z"
+      fill="#FFFFFF"
+      opacity="0.10"/>
+
+    <!-- Éclair -->
+    <path d="
+      M 128 57
+      L 72 136
+      L 107 136
+      L 91 181
+      L 151 108
+      L 115 108
+      Z"
+      fill="#FFD347"
+      stroke="#FFFFFF"
+      stroke-width="4"
+      stroke-linejoin="round"/>
+
+    <!-- Nœud amont -->
+    <circle cx="128" cy="57" r="9"
+            fill="#FFFFFF"/>
+    <circle cx="128" cy="57" r="4.5"
+            fill="#103B5C"/>
+
+    <!-- Nœud aval -->
+    <circle cx="91" cy="181" r="9"
+            fill="#FFFFFF"/>
+    <circle cx="91" cy="181" r="4.5"
+            fill="#103B5C"/>
+
+  </g>
+
+  <!-- Nom de la marque -->
+  <text x="240" y="135"
+        font-family="Montserrat, Arial, sans-serif"
+        font-size="88"
+        font-weight="800"
+        letter-spacing="-3">
+    <tspan fill="#E6EDF3">FLASH</tspan><tspan
+           fill="#00A58F">-ANC</tspan>
+  </text>
+
+  <!-- Signature -->
+  <text x="245" y="180"
+        font-family="Montserrat, Arial, sans-serif"
+        font-size="21"
+        font-weight="600"
+        letter-spacing="3.5"
+        fill="#9DB4C3">
+    GÉOSTANDARD OUVERT
+  </text>
+
+  <!-- Ligne de connexion -->
+  <path d="M 247 201 H 724"
+        stroke="#00A58F"
+        stroke-width="2"
+        stroke-linecap="round"/>
+
+  <circle cx="247" cy="201" r="4"
+          fill="#00A58F"/>
+
+  <circle cx="724" cy="201" r="4"
+          fill="#00A58F"/>
+
+</svg>
