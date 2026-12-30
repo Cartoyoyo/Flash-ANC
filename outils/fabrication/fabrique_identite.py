@@ -80,13 +80,13 @@ def ligne(x1, x2, y, couleur):
 # ------------------------------------------------------------------ logos
 def horizontal(flash=NUIT, anc=TURQUOISE, signature=ARDOISE, trait=TURQUOISE, mono=None, nom="h"):
     return (symbole(15, 5, 1.0, mono, nom) + marque(240, 135, 88, flash, anc)
-            + texte("GÉOSTANDARD OUVERT", 245, 180, 600, 21, signature, 3.5) + ligne(247, 724, 201, trait))
+            + texte("MODÈLE D'ÉCHANGE OUVERT", 245, 180, 600, 21, signature, 3.5) + ligne(247, 724, 201, trait))
 
 
 def logos():
     large = horizontal()
     vertical = (symbole(150, 0, 1.0, nom="v") + marque(260, 325, 80, ancre="milieu")
-                + texte("GÉOSTANDARD OUVERT", 260, 368, 600, 21, ARDOISE, 3.5, "milieu") + ligne(100, 420, 390, TURQUOISE))
+                + texte("MODÈLE D'ÉCHANGE OUVERT", 260, 368, 600, 21, ARDOISE, 3.5, "milieu") + ligne(100, 420, 390, TURQUOISE))
     return {"flash_anc_horizontal": (840, 240, large),
             "flash_anc_vertical": (520, 402, vertical),
             "flash_anc_symbole": (240, 240, symbole(10, 6, 1.0, nom="c")),
@@ -129,7 +129,7 @@ def badges():
             "export_%s" % VERSION.replace(".", "_"): badge_niveau("ÉCRITURE", "#3CC27A") + ("Flash-ANC %s : écriture" % VERSION,),
             "compatible_%s" % VERSION.replace(".", "_"): badge_niveau("COMPATIBLE", "#9B7BE0") + ("Compatible Flash-ANC version %s" % VERSION,),
             "interoperabilite_verifiee_%s" % VERSION.replace(".", "_"): badge_niveau("INTEROPÉRABILITÉ VÉRIFIÉE", ECLAIR) + ("Flash-ANC %s : interopérabilité vérifiée" % VERSION,),
-            "contributeur": haut("CONTRIBUTEUR", "Géostandard ouvert") + ("Contributeur Flash-ANC",),
+            "contributeur": haut("CONTRIBUTEUR", "Modèle d'échange ouvert") + ("Contributeur Flash-ANC",),
             "partenaire": haut("PARTENAIRE", "Pour un ANC interopérable") + ("Partenaire Flash-ANC",),
             "site_pilote": haut("SITE PILOTE", "Expérimentation terrain") + ("Site pilote Flash-ANC",),
             "utilisateur": badge_membre([("NOUS UTILISONS", 25, 700, 11, "#52E3CD", 1.5), ("FLASH-ANC", 53, 800, 24, "#FFFFFF", 0), ("Échange ouvert de données ANC", 72, 600, 10.5, "#B8CBD8", 0)])
@@ -137,14 +137,14 @@ def badges():
 
 
 # ------------------------------------------------------------------ communication
-ACCROCHE = "Géostandard ouvert pour l'assainissement non collectif"
+ACCROCHE = ("Modèle géographique standardisé d'échange de données", "d'assainissement non collectif (ANC) ouvert")    # deux lignes
 
 
 def communication():
-    github = (symbole(530, 70, 1.0, nom="gh") + marque(640, 420, 110, ancre="milieu") + texte(ACCROCHE, 640, 490, 600, 27, ARDOISE, 0, "milieu")
-              + ligne(340, 940, 530, TURQUOISE) + texte(DEPOT, 640, 580, 600, 22, EAU, 0.5, "milieu"))
-    linkedin = (symbole(330, 70, 1.12, nom="li") + marque(610, 200, 104) + texte(ACCROCHE, 614, 255, 600, 24, ARDOISE) + ligne(616, 1400, 290, TURQUOISE)
-                + texte(DEPOT, 614, 335, 600, 20, EAU, 0.5))
+    github = (symbole(530, 70, 1.0, nom="gh") + marque(640, 420, 110, ancre="milieu") + texte(ACCROCHE[0], 640, 482, 600, 27, ARDOISE, 0, "milieu") + texte(ACCROCHE[1], 640, 518, 600, 27, ARDOISE, 0, "milieu")
+              + ligne(340, 940, 550, TURQUOISE) + texte(DEPOT, 640, 594, 600, 22, EAU, 0.5, "milieu"))
+    linkedin = (symbole(330, 70, 1.12, nom="li") + marque(610, 200, 104) + texte(ACCROCHE[0], 614, 250, 600, 24, ARDOISE) + texte(ACCROCHE[1], 614, 282, 600, 24, ARDOISE) + ligne(616, 1400, 314, TURQUOISE)
+                + texte(DEPOT, 614, 352, 600, 20, EAU, 0.5))
     signature = (symbole(8, 12, 0.55, nom="sm") + marque(150, 68, 42) + texte("NOUS UTILISONS FLASH-ANC", 152, 96, 700, 12, ARDOISE, 2)
                  + texte(DEPOT, 152, 122, 600, 13, EAU))
     return {"banniere_github": (1280, 640, github), "banniere_linkedin": (1584, 396, linkedin), "signature_mail": (520, 150, signature)}
@@ -157,7 +157,7 @@ table{border-collapse:collapse;width:100%%}td,th{border:1px solid #c9d6de;paddin
 .chapeau{font-size:14pt;color:#476579}.badges img{height:16mm;margin:0 3mm 3mm 0}.page{break-before:page}.note{background:#F1F6F8;border-left:4px solid #087FA8;padding:3mm 5mm}
 </style></head><body>
 <h1><img src="%(logo)s" alt="Flash-ANC"></h1>
-<p class="chapeau">Géostandard ouvert d'échange pour l'assainissement non collectif (ANC), entre les bureaux d'études, les prestataires et les SPANC.</p>
+<p class="chapeau">Modèle géographique standardisé d'échange de données d'assainissement non collectif (ANC) ouvert, entre les bureaux d'études, les prestataires et les SPANC.</p>
 <h2>Le problème</h2>
 <p>Autour d'une même installation, le bureau d'études, le prestataire et le SPANC dessinent la même chose. Ce dessin circule en PDF ou sur papier : celui qui le reçoit le redessine et ressaisit les données.</p>
 <h2>La solution</h2>
@@ -173,7 +173,7 @@ table{border-collapse:collapse;width:100%%}td,th{border:1px solid #c9d6de;paddin
 <table><tr><th>Niveau</th><th>Ce que le logiciel sait faire</th></tr><tr><td>Lecture</td><td>Importer un GML Flash-ANC</td></tr><tr><td>Écriture</td><td>Produire un GML valide</td></tr>
 <tr><td>Compatible</td><td>Importer et exporter</td></tr><tr><td>Interopérabilité vérifiée</td><td>Réussir les essais d'échange publics du projet</td></tr></table>
 <h2>Où en est le projet</h2>
-<p class="note">Flash-ANC est un <b>géostandard ouvert</b>, d'application volontaire, sans reconnaissance officielle. Ce n'est pas un standard du CNIG. Aucun logiciel métier publié ne lit encore le format.</p>
+<p class="note">Flash-ANC est un <b>modèle géographique standardisé ouvert</b>, d'application volontaire, sans reconnaissance officielle. Ce n'est pas un standard du CNIG. Aucun logiciel métier publié ne lit encore le format.</p>
 <p>Le dépôt, les fichiers d'exemple et les contributions : <b>%(depot)s</b></p>
 </body></html>"""
 

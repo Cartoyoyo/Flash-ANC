@@ -2,7 +2,7 @@
 
 ## Aujourd'hui
 
-Flash-ANC est un **géostandard ouvert**, d'application volontaire. Ce n'est pas un standard du CNIG.
+Flash-ANC est un **modèle géographique standardisé d'échange de données d'assainissement non collectif (ANC) ouvert**, d'application volontaire. Ce n'est pas un standard du CNIG.
 
 - Le dépôt est tenu par une seule personne : [Yoan Laloux](https://github.com/Cartoyoyo), auteur du format.
 - Les demandes et les propositions passent par les [« Issues »](https://github.com/Cartoyoyo/Flash-ANC/issues). L'auteur décide de leur suite.

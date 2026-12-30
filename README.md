@@ -7,7 +7,7 @@
 </picture>
 </h1>
 
-**Géostandard ouvert d'échange pour l'assainissement non collectif (ANC),<br>entre les bureaux d'études, les prestataires et les SPANC.**
+**Modèle géographique standardisé d'échange de données d'assainissement non collectif (ANC) ouvert,<br>entre les bureaux d'études, les prestataires et les SPANC.**
 
 **Version 1.0** · ouverte aux contributions
 
@@ -78,7 +78,7 @@ SchémANC a le même auteur que Flash-ANC. Votre logiciel lit ou écrit le forma
 
 ## Statut du projet
 
-**Géostandard ouvert**, format 1.0, livraison 1.01. D'application volontaire, sans reconnaissance officielle. Aucun logiciel métier publié ne lit encore le format. Les bureaux d'études et les prestataires n'ont pas encore été consultés. Voir les [limites](ROADMAP.md#limites-de-la-version-10) et le [journal des changements](CHANGELOG.md).
+**Modèle géographique standardisé ouvert**, format 1.0, livraison 1.01. D'application volontaire, sans reconnaissance officielle. Aucun logiciel métier publié ne lit encore le format. Les bureaux d'études et les prestataires n'ont pas encore été consultés. Voir les [limites](ROADMAP.md#limites-de-la-version-10) et le [journal des changements](CHANGELOG.md).
 
 ## Documentation
 

@@ -20,7 +20,7 @@ def type_mesure(champ):
 def xsd():
     tt = list(fm.types()); commun = [c[0] for c in fm.COMMUN + fm.FIN]
     x = ['<?xml version="1.0" encoding="UTF-8"?>', '<schema xmlns="http://www.w3.org/2001/XMLSchema" xmlns:gml="http://www.opengis.net/gml/3.2" xmlns:anc="%s" targetNamespace="%s" elementFormDefault="qualified" version="%s">' % (gv.NS, gv.NS, gv.VERSION),
-     "<annotation><documentation>Flash-ANC %s : schéma GML d'échange de l'assainissement non collectif. Proposition de géostandard, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG). Révision du %s.</documentation></annotation>" % (gv.VERSION, REVISION),
+     "<annotation><documentation>Flash-ANC %s : schéma GML d'échange de l'assainissement non collectif. Modèle géographique standardisé ouvert, pas un standard du CNIG. Structure inspirée de StaR-Elec v1.02 (CNIG). Révision du %s.</documentation></annotation>" % (gv.VERSION, REVISION),
      '<import namespace="http://www.opengis.net/gml/3.2" schemaLocation="http://schemas.opengis.net/gml/3.2.1/gml.xsd"/>',
      '<import namespace="http://www.w3.org/1999/xlink" schemaLocation="http://www.w3.org/1999/xlink.xsd"/>']
     x[1] = x[1].replace('xmlns:anc=', 'xmlns:xlink="http://www.w3.org/1999/xlink" xmlns:anc=')
