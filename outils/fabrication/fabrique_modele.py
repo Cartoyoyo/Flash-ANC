@@ -323,24 +323,33 @@ def mcd():
     def dessin(sens, lignes):
         return ["```mermaid", "classDiagram", "    direction " + sens] + lignes + ["```", ""]
 
+    classe["anc_contour"] = "Contour"    # nom court pour le dessin ; l'élément GML reste GeometrieSupplementaire
     filiere, canal, contour = classe["anc_filiere"], classe["anc_canalisation"], classe["anc_contour"]
     propres = [(classe[t], [c for c in champs[t] if c[0] not in noms or c[0] == "type"]) for t in places]
-    meta = ["    class Metadonnees {", "        date_creation : date [1]", "        producteur : texte [0..1]",
-            "        version_modele : texte [1]", "        srs : texte [1]", "    }"]
+    meta = ["    class Metadonnees {", "        DateCreation : date [1]", "        Producteur : texte [0..1]",
+            "        VersionModele : texte [1]", "        SRS : texte [1]", "    }"]
     relations = ['    %s "1" *-- "0..n" ObjetPlace : contient' % filiere, '    %s "1" *-- "0..n" %s : contient' % (filiere, canal),
                  '    %s "0..n" --> "0..1" ObjetPlace : début' % canal, '    %s "0..n" --> "0..1" ObjetPlace : fin' % canal,
                  '    ObjetPlace "1" *-- "0..n" %s : emprise' % contour]
 
     g = ["### 1. Vue d'ensemble", "", "Les classes et leurs liens. `Metadonnees` existe une fois par fichier GML. Les %d sortes d'`ObjetPlace` sont dans la vue 2." % len(places), ""]
     g += dessin("LR", ['    Metadonnees "1" ..> "0..n" %s : décrit le fichier' % filiere] + relations)
-    g += ["### 2. Les classes et leurs attributs", "", "**La filière et le fichier**", ""]
+    oblige = lambda table, champ: "oui" if any(n == champ and o for n, _y, o, _d in next(l for t, _g, l in SCHEMA if t == table)) else "non"
+    g += ["Chaque trait est porté par un champ, qui contient l'`id` de l'objet visé.", "",
+          "| Trait | Champ | Porté par | Désigne | Obligatoire |", "|---|---|---|---|:---:|",
+          "| contient | `id_filiere` | chaque ouvrage, chaque conduite | une `%s` | %s |" % (filiere, oblige(places[0], "id_filiere")),
+          "| début | `id_debut` | `%s` | un `ObjetPlace` | %s |" % (canal, oblige("anc_canalisation", "id_debut")),
+          "| fin | `id_fin` | `%s` | un `ObjetPlace` | %s |" % (canal, oblige("anc_canalisation", "id_fin")),
+          "| emprise | `id_ouvrage` | `%s` | un `ObjetPlace` | %s |" % (contour, oblige("anc_contour", "id_ouvrage")), ""]
+    g += ["### 2. Les classes et leurs attributs", "", "**La filière et le fichier**", "",
+          "`Metadonnees` est un élément du GML. Le GeoPackage garde le nom du modèle et sa version dans la table `anc_metadonnees`.", ""]
     g += dessin("LR", bloc(filiere, champs["anc_filiere"], "point") + meta)
     g += ["**Les objets placés par un point** : les champs communs d'abord, puis les champs propres à chaque classe.", ""]
     g += dessin("LR", bloc("ObjetPlace", communs, "point", True) + [l for n, c in propres for l in bloc(n, c)] + ["    ObjetPlace <|-- %s" % n for n, _c in propres])
-    g += ["**Les conduites et les contours**", ""]
+    g += ["**Les conduites et les contours** : `Contour` est la table `anc_contour`, et l'élément `GeometrieSupplementaire` du GML.", ""]
     g += dessin("LR", bloc(canal, champs["anc_canalisation"], "ligne") + bloc(contour, champs["anc_contour"], "surface"))
 
-    g += ["### 3. Les listes de valeurs", "", "Un attribut dont le type est une liste contient l'un de ces codes.", "",
+    g += ["### 3. Les listes de valeurs", "", "Un attribut dont le type est une liste contient l'un de ces codes. Dans le GeoPackage, la table `anc_liste_valeurs` les contient tous : le fichier s'explique tout seul.", "",
           "| Liste | Codes | Employée par |", "|---|---|---|"]
     for nom, (liste, qui) in sorted(listes.items(), key=lambda z: (z[1][0].endswith(".type"), z[0])):
         if liste.endswith(".type"):

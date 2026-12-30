@@ -32,12 +32,23 @@ classDiagram
     Filiere "1" *-- "0..n" Canalisation : contient
     Canalisation "0..n" --> "0..1" ObjetPlace : début
     Canalisation "0..n" --> "0..1" ObjetPlace : fin
-    ObjetPlace "1" *-- "0..n" GeometrieSupplementaire : emprise
+    ObjetPlace "1" *-- "0..n" Contour : emprise
 ```
+
+Chaque trait est porté par un champ, qui contient l'`id` de l'objet visé.
+
+| Trait | Champ | Porté par | Désigne | Obligatoire |
+|---|---|---|---|:---:|
+| contient | `id_filiere` | chaque ouvrage, chaque conduite | une `Filiere` | oui |
+| début | `id_debut` | `Canalisation` | un `ObjetPlace` | non |
+| fin | `id_fin` | `Canalisation` | un `ObjetPlace` | non |
+| emprise | `id_ouvrage` | `Contour` | un `ObjetPlace` | oui |
 
 ### 2. Les classes et leurs attributs
 
 **La filière et le fichier**
+
+`Metadonnees` est un élément du GML. Le GeoPackage garde le nom du modèle et sa version dans la table `anc_metadonnees`.
 
 ```mermaid
 classDiagram
@@ -56,10 +67,10 @@ classDiagram
         géométrie : point [1]
     }
     class Metadonnees {
-        date_creation : date [1]
-        producteur : texte [0..1]
-        version_modele : texte [1]
-        srs : texte [1]
+        DateCreation : date [1]
+        Producteur : texte [0..1]
+        VersionModele : texte [1]
+        SRS : texte [1]
     }
 ```
 
@@ -134,7 +145,7 @@ classDiagram
     ObjetPlace <|-- Environnement
 ```
 
-**Les conduites et les contours**
+**Les conduites et les contours** : `Contour` est la table `anc_contour`, et l'élément `GeometrieSupplementaire` du GML.
 
 ```mermaid
 classDiagram
@@ -158,7 +169,7 @@ classDiagram
         commentaire : texte [0..1]
         géométrie : ligne [1]
     }
-    class GeometrieSupplementaire {
+    class Contour {
         id : identifiant [1]
         commentaire : texte [0..1]
         géométrie : surface [1]
@@ -167,7 +178,7 @@ classDiagram
 
 ### 3. Les listes de valeurs
 
-Un attribut dont le type est une liste contient l'un de ces codes.
+Un attribut dont le type est une liste contient l'un de ces codes. Dans le GeoPackage, la table `anc_liste_valeurs` les contient tous : le fichier s'explique tout seul.
 
 | Liste | Codes | Employée par |
 |---|---|---|
@@ -195,7 +206,7 @@ Un attribut dont le type est une liste contient l'un de ces codes.
 
 ### 4. Les règles que le dessin ne dit pas
 
-« Contrôlé » : un outil refuse le fichier qui ne suit pas la règle.
+Colonne « Contrôlé » : « oui », un outil refuse le fichier qui ne suit pas la règle ; « à l'export », l'export GML s'en charge.
 
 | N° | Règle | Contrôlé |
 |---|---|:---:|
@@ -208,7 +219,7 @@ Un attribut dont le type est une liste contient l'un de ces codes.
 | R7 | `insee_commune` compte 5 caractères ; `date_dessin` s'écrit AAAA-MM-JJ | oui |
 | R8 | Les nombres sont positifs, sauf la rotation et les fils d'eau (de -1000 à 5000 m) ; l'année de pose va de 1800 à 2100 | oui |
 | R9 | Un champ à liste contient un code de sa liste. Un fichier d'une version 1.x plus récente n'est pas refusé pour un code nouveau ([compatibilité](conformite.md)) | oui |
-| R10 | La parcelle (`idu`) reste dans le GeoPackage : elle n'est jamais transmise | oui |
+| R10 | La parcelle (`idu`) reste dans le GeoPackage : le GML ne la transmet pas | à l'export |
 | R11 | Aucun nom, aucune adresse, aucun téléphone dans un commentaire | non |
 | R12 | Une conduite branchée sur une autre finit sur un sommet de celle-ci ; aucun champ ne les relie | non |
 | R13 | Sur un ouvrage ou une conduite, `organisme` et `date_dessin` vides valent ceux de la filière | non |
