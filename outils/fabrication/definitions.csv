@@ -52,7 +52,7 @@ anc_pretraitement;debourbeur;Cuve qui retient les boues et les sables avant un a
 anc_pretraitement;separateur_hydrocarbure;Cuve qui sépare les huiles et les carburants de l'eau.
 anc_pretraitement;prefiltre;Filtre placé après la fosse, qui retient les matières encore en suspension.
 anc_pretraitement;filtre_pouzzolane;Filtre garni de pouzzolane, une roche volcanique, qui retient les matières en suspension.
-anc_pretraitement;filtre_pra;À préciser.
+anc_pretraitement;filtre_pra;Ancien dispositif de prétraitement, rencontré sur des installations existantes.
 anc_traitement;tranchees_epandage;Tranchées avec des tuyaux percés, où le sol en place traite les eaux prétraitées.
 anc_traitement;lit_epandage;Surface d'un seul tenant avec des tuyaux percés, où le sol en place traite les eaux prétraitées.
 anc_traitement;epandage_non_precise;Épandage dans le sol, sans savoir s'il est en tranchées ou en lit.
@@ -67,12 +67,12 @@ anc_traitement;tertre_draine;Filtre à sable surélevé au-dessus du sol, avec r
 anc_traitement;tertre_infiltration;Filtre à sable surélevé au-dessus du sol, d'où l'eau s'infiltre dans le sol.
 anc_traitement;drains;Drains repérés ou supposés, sans pouvoir dire quel dispositif ils forment (à confirmer).
 anc_traitement;patte_d_araignee;Drains disposés en éventail à partir d'un même point.
-anc_traitement;filtre_epurateur;À préciser.
-anc_traitement;filtre_epurateur_cheminement;À préciser.
-anc_traitement;filtre_bacterien;À préciser.
-anc_traitement;filtre_cheminement_lent;À préciser.
-anc_traitement;plateau_bacterien;À préciser.
-anc_traitement;plateau_absorbant;À préciser.
+anc_traitement;filtre_epurateur;Ancien dispositif de traitement, rencontré sur des installations existantes.
+anc_traitement;filtre_epurateur_cheminement;Ancien dispositif de traitement, rencontré sur des installations existantes.
+anc_traitement;filtre_bacterien;Ancien dispositif de traitement, rencontré sur des installations existantes.
+anc_traitement;filtre_cheminement_lent;Ancien dispositif de traitement, rencontré sur des installations existantes.
+anc_traitement;plateau_bacterien;Ancien dispositif de traitement, rencontré sur des installations existantes.
+anc_traitement;plateau_absorbant;Ancien dispositif de traitement, rencontré sur des installations existantes.
 anc_dispositif_agree;microstation;Appareil compact où des bactéries traitent l'eau dans une cuve, le plus souvent avec de l'air injecté.
 anc_dispositif_agree;filtre_compact;Cuve avec un matériau filtrant que l'eau traverse, sur une petite surface.
 anc_dispositif_agree;filtre_coco;Filtre compact garni de fibres de coco.

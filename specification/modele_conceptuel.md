@@ -202,46 +202,11 @@ Un attribut dont le type est une liste contient l'un de ces codes. Dans le GeoPa
 | `TypeRegard` | 16 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Regard |
 | `TypeTraitement` | 20 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Traitement |
 | `TypeVentilation` | 3 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Ventilation |
-
-### 4. Les règles topologiques
-
-Comment les objets se relient dans l'espace. « Contrôlé » dit si un outil refuse le fichier quand la règle n'est pas suivie.
-
-| N° | Règle | Contrôlé |
-|---|---|:---:|
-| T1 | `id_filiere` désigne une filière du fichier | **oui** |
-| T2 | `id_debut` et `id_fin` désignent un ouvrage ou un objet d'`anc_environnement`, jamais une conduite, une filière ni un contour | **oui** |
-| T3 | `id_ouvrage` d'un contour désigne un objet entouré, présent dans le fichier | **oui** |
-| T4 | Un ouvrage est un point, une conduite une ligne d'au moins deux sommets, un contour un polygone fermé | **oui** |
-| T5 | Les positions sont en Lambert 93, en France métropolitaine | **oui** |
-| T6 | La conduite est dessinée de l'amont vers l'aval quand `sens` = `trace` | non |
-| T7 | Une conduite qui se branche sur une autre finit sur un sommet de celle-ci (piquage). Aucun champ ne les relie | non |
-| T8 | Les bouts d'une conduite reliée finissent sur les points d'accroche | non |
-
-Les outils **avertissent** sans refuser quand une conduite relie deux filières, part de l'objet qu'elle rejoint ou a une longueur nulle, et quand un contour se croise.
-
-**Les points d'accroche**
-
-`id_debut` et `id_fin` disent **ce que** relie une conduite. Les points d'accroche disent **où la dessiner**. C'est une règle de dessin : un bout placé ailleurs n'est pas refusé, et le lien fait foi.
-
-| Conduite | Où finit un bout relié |
-|---|---|
-| Canalisations d'eau, gaine d'alimentation | Sur une entrée ou une sortie de l'objet |
-| Ventilation, gaine électrique | Sur une entrée ou une sortie, ou n'importe où sur le bord du dessin |
-
-Un ouvrage de ventilation et une descente de toiture n'ont qu'un point, au centre : toute conduite y finit.
-
-Les entrées et sorties de chaque symbole sont dans [`symbologie/catalogue.csv`](../symbologie/catalogue.csv), colonne `entrees_sorties`. Exemple : `E:6.0,50.0 S:94.0,50.0`.
-
-- **La lettre** : `E` pour une entrée, `S` pour une sortie, `R` pour un autre raccordement d'un regard.
-- **Les deux nombres** : la position sur un carré de 100 de côté. `0,0` est en haut à gauche, `50,50` au centre, et le second nombre descend.
-- **La taille** : le côté du carré mesure `taille_m` mètres. Si le champ est vide, prendre la colonne `taille_m` du catalogue.
-- **La rotation** : le carré tourne autour de son centre de `rotation` degrés, dans le sens des aiguilles d'une montre.
-
-Un point `S:94.0,50.0` d'un objet de 2 m non tourné est à 0,88 m à droite du centre. Avec une rotation de 90°, il est à 0,88 m au-dessous.
 <!-- FIN:MCD -->
 
-### 5. Les autres règles
+### 4. Les règles que le dessin ne dit pas
+
+Les règles topologiques (T1 à T8) et les points d'accroche ont leur page : [Topologie](topologie.md). Voici les autres règles.
 
 Colonne « Contrôlé » : « oui », un outil refuse le fichier qui ne suit pas la règle ; « à l'export », l'export GML s'en charge.
 
@@ -255,7 +220,7 @@ Colonne « Contrôlé » : « oui », un outil refuse le fichier qui ne suit pas
 | R6 | Aucun nom, aucune adresse, aucun téléphone dans un commentaire | non |
 | R7 | Sur un ouvrage ou une conduite, `organisme` et `date_dessin` vides valent ceux de la filière | non |
 
-Le détail est dans la [topologie](topologie.md) et les [règles métier](regles_metier.md).
+Le détail est dans les [règles métier](regles_metier.md).
 
 `anc_environnement` décrit ce qui entoure l'installation : la maison, le puits, les arbres. Ce ne sont pas des ouvrages d'assainissement, mais ils aident à lire le plan.
 

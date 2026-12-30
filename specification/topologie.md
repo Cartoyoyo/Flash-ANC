@@ -4,16 +4,16 @@ Comment les objets se relient dans l'espace. La colonne « Contrôlé » dit si 
 
 ## Les règles
 
-| Règle | Contrôlé |
-|---|:---:|
-| `id_filiere` désigne une filière du fichier | **oui** |
-| `id_debut` et `id_fin` désignent un ouvrage ou un objet d'`anc_environnement`, jamais une conduite, une filière ni un contour | **oui** |
-| `id_ouvrage` d'un contour désigne un objet entouré, présent dans le fichier | **oui** |
-| Un ouvrage est un point, une conduite une ligne d'au moins deux sommets, un contour un polygone fermé | **oui** |
-| Les positions sont en Lambert 93, en France métropolitaine | **oui** |
-| La conduite est dessinée de l'amont vers l'aval quand `sens` = `trace` | non |
-| Une conduite qui se branche sur une autre finit sur un sommet de celle-ci (piquage). Aucun champ ne les relie | non |
-| Les bouts d'une conduite reliée finissent sur les points d'accroche | non |
+| N° | Règle | Contrôlé |
+|---|---|:---:|
+| T1 | `id_filiere` désigne une filière du fichier | **oui** |
+| T2 | `id_debut` et `id_fin` désignent un ouvrage ou un objet d'`anc_environnement`, jamais une conduite, une filière ni un contour | **oui** |
+| T3 | `id_ouvrage` d'un contour désigne un objet entouré, présent dans le fichier | **oui** |
+| T4 | Un ouvrage est un point, une conduite une ligne d'au moins deux sommets, un contour un polygone fermé | **oui** |
+| T5 | Les positions sont en Lambert 93, en France métropolitaine | **oui** |
+| T6 | La conduite est dessinée de l'amont vers l'aval quand `sens` = `trace` | non |
+| T7 | Une conduite qui se branche sur une autre finit sur un sommet de celle-ci (piquage). Aucun champ ne les relie | non |
+| T8 | Les bouts d'une conduite reliée finissent sur les points d'accroche | non |
 
 Les outils **avertissent** sans refuser quand une conduite relie deux filières, part de l'objet qu'elle rejoint ou a une longueur nulle, et quand un contour se croise.
 

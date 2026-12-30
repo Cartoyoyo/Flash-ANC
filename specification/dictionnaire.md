@@ -123,7 +123,7 @@ Cliquez sur une famille pour l'ouvrir.
 | <img src="../symbologie/apercu/pretraitement__separateur_hydrocarbure.png" height="40" alt=""> | Séparateur à hydrocarbures | Cuve qui sépare les huiles et les carburants de l'eau. | `separateur_hydrocarbure` | 4,0 m |
 | <img src="../symbologie/apercu/pretraitement__prefiltre.png" height="40" alt=""> | Préfiltre | Filtre placé après la fosse, qui retient les matières encore en suspension. | `prefiltre` | 4,0 m |
 | <img src="../symbologie/apercu/pretraitement__filtre_pouzzolane.png" height="40" alt=""> | Filtre à pouzzolane | Filtre garni de pouzzolane, une roche volcanique, qui retient les matières en suspension. | `filtre_pouzzolane` | 3,43 m |
-| <img src="../symbologie/apercu/pretraitement__filtre_pra.png" height="40" alt=""> | Filtre « PRA » | À préciser. | `filtre_pra` | 3,33 m |
+| <img src="../symbologie/apercu/pretraitement__filtre_pra.png" height="40" alt=""> | Filtre « PRA » | Ancien dispositif de prétraitement, rencontré sur des installations existantes. | `filtre_pra` | 3,33 m |
 
 </details>
 
@@ -146,12 +146,12 @@ Cliquez sur une famille pour l'ouvrir.
 | <img src="../symbologie/apercu/traitement__tertre_infiltration.png" height="40" alt=""> | Tertre non drainé / d'infiltration | Filtre à sable surélevé au-dessus du sol, d'où l'eau s'infiltre dans le sol. | `tertre_infiltration` | 8,0 m |
 | <img src="../symbologie/apercu/traitement__drains.png" height="40" alt=""> | Drains | Drains repérés ou supposés, sans pouvoir dire quel dispositif ils forment (à confirmer). | `drains` | 22,7 m |
 | <img src="../symbologie/apercu/traitement__patte_d_araignee.png" height="40" alt=""> | Patte d'araignée | Drains disposés en éventail à partir d'un même point. | `patte_d_araignee` | 22,72 m |
-| <img src="../symbologie/apercu/traitement__filtre_epurateur.png" height="40" alt=""> | Filtre épurateur | À préciser. | `filtre_epurateur` | 3,65 m |
-| <img src="../symbologie/apercu/traitement__filtre_epurateur_cheminement.png" height="40" alt=""> | Filtre épurateur à cheminement | À préciser. | `filtre_epurateur_cheminement` | 3,21 m |
-| <img src="../symbologie/apercu/traitement__filtre_bacterien.png" height="40" alt=""> | Filtre bactérien | À préciser. | `filtre_bacterien` | 3,21 m |
-| <img src="../symbologie/apercu/traitement__filtre_cheminement_lent.png" height="40" alt=""> | Filtre à cheminement lent | À préciser. | `filtre_cheminement_lent` | 3,44 m |
-| <img src="../symbologie/apercu/traitement__plateau_bacterien.png" height="40" alt=""> | Plateau bactérien | À préciser. | `plateau_bacterien` | 3,0 m |
-| <img src="../symbologie/apercu/traitement__plateau_absorbant.png" height="40" alt=""> | Plateau absorbant | À préciser. | `plateau_absorbant` | 5,67 m |
+| <img src="../symbologie/apercu/traitement__filtre_epurateur.png" height="40" alt=""> | Filtre épurateur | Ancien dispositif de traitement, rencontré sur des installations existantes. | `filtre_epurateur` | 3,65 m |
+| <img src="../symbologie/apercu/traitement__filtre_epurateur_cheminement.png" height="40" alt=""> | Filtre épurateur à cheminement | Ancien dispositif de traitement, rencontré sur des installations existantes. | `filtre_epurateur_cheminement` | 3,21 m |
+| <img src="../symbologie/apercu/traitement__filtre_bacterien.png" height="40" alt=""> | Filtre bactérien | Ancien dispositif de traitement, rencontré sur des installations existantes. | `filtre_bacterien` | 3,21 m |
+| <img src="../symbologie/apercu/traitement__filtre_cheminement_lent.png" height="40" alt=""> | Filtre à cheminement lent | Ancien dispositif de traitement, rencontré sur des installations existantes. | `filtre_cheminement_lent` | 3,44 m |
+| <img src="../symbologie/apercu/traitement__plateau_bacterien.png" height="40" alt=""> | Plateau bactérien | Ancien dispositif de traitement, rencontré sur des installations existantes. | `plateau_bacterien` | 3,0 m |
+| <img src="../symbologie/apercu/traitement__plateau_absorbant.png" height="40" alt=""> | Plateau absorbant | Ancien dispositif de traitement, rencontré sur des installations existantes. | `plateau_absorbant` | 5,67 m |
 
 </details>
 
