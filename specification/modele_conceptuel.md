@@ -15,19 +15,113 @@ Ce que Flash-ANC décrit, et comment les objets se relient.
 
 ## Le modèle
 
+Diagramme de classes. Le point **•** marque un champ obligatoire. `ObjetPlace` n'existe pas dans les fichiers : il regroupe les champs communs aux objets placés par un point.
+
+<!-- AUTO:MCD -->
 ```mermaid
-flowchart LR
-    F(["<b>anc_filiere</b><br>une installation"])
-    F --> P["<b>anc_pretraitement</b><br>fosse, bac à graisse…"]
-    F --> T["<b>anc_traitement</b><br>filtre à sable, épandage…"]
-    F --> A["<b>anc_dispositif_agree</b><br>micro-station, filtre compact…"]
-    F --> R["<b>anc_regard</b><br>regard, vanne, pompe…"]
-    F --> E["<b>anc_evacuation</b><br>rejet, infiltration…"]
-    F --> V["<b>anc_ventilation</b><br>primaire, secondaire…"]
-    F --> C["<b>anc_canalisation</b><br>relie deux ouvrages"]
-    F --> N["<b>anc_environnement</b><br>maison, puits, arbre…"]
-    P & T & A & E & N & R & V -.-> K["<b>anc_contour</b><br>emprise, facultative"]
+classDiagram
+    direction TB
+    class Filiere {
+        texte id •
+        texte numero
+        texte nature_plan •
+        texte dessine_par
+        texte organisme •
+        date date_dessin •
+        texte insee_commune •
+        texte idu - jamais transmis
+        entier capacite_eh
+        texte commentaire
+        géométrie point
+    }
+    class ObjetPlace {
+        <<abstraite>>
+        texte id •
+        texte type •
+        texte constat
+        texte etat_service
+        texte organisme
+        date date_dessin
+        décimal rotation
+        décimal taille_m
+        texte precision_xy
+        texte precision_z
+        texte commentaire
+        géométrie point
+    }
+    class Regard {
+        texte type_reseau
+        décimal volume_m3
+    }
+    class Evacuation {
+        texte milieu
+        décimal surface_m2
+        entier nb_tranchees
+    }
+    class Ventilation {
+    }
+    class Pretraitement {
+        décimal volume_m3
+        texte materiau
+        entier annee_pose
+    }
+    class Traitement {
+        décimal surface_m2
+        décimal longueur_m
+        décimal largeur_m
+        entier nb_tranchees
+        décimal tranchee_long_m
+        décimal tranchee_larg_m
+        entier annee_pose
+    }
+    class DispositifAgree {
+        texte fabricant
+        texte modele
+        texte num_agrement
+        entier capacite_eh
+        entier annee_pose
+    }
+    class Environnement {
+        texte eau_consommation
+    }
+    class Canalisation {
+        texte id •
+        texte type •
+        texte constat
+        texte etat_service
+        texte organisme
+        date date_dessin
+        texte type_reseau
+        texte sens
+        texte materiau
+        entier diametre_mm
+        texte mode_circulation
+        décimal fil_eau_amont
+        décimal fil_eau_aval
+        texte precision_xy
+        texte precision_z
+        texte commentaire
+        géométrie ligne
+    }
+    class GeometrieSupplementaire {
+        texte id •
+        texte commentaire
+        géométrie surface
+    }
+    ObjetPlace <|-- Regard
+    ObjetPlace <|-- Evacuation
+    ObjetPlace <|-- Ventilation
+    ObjetPlace <|-- Pretraitement
+    ObjetPlace <|-- Traitement
+    ObjetPlace <|-- DispositifAgree
+    ObjetPlace <|-- Environnement
+    Filiere "1" *-- "0..n" ObjetPlace : contient
+    Filiere "1" *-- "0..n" Canalisation : contient
+    Canalisation "0..n" --> "0..1" ObjetPlace : début
+    Canalisation "0..n" --> "0..1" ObjetPlace : fin
+    ObjetPlace "1" *-- "0..n" GeometrieSupplementaire : emprise
 ```
+<!-- FIN:MCD -->
 
 - **`id_filiere`** rattache chaque ouvrage à sa filière.
 - **`id_debut` et `id_fin`** disent quels ouvrages une canalisation relie. On peut ainsi suivre l'eau, de la maison jusqu'au rejet. Ces liens désignent un ouvrage, ou un objet d'`anc_environnement` comme la maison. Ils ne désignent jamais une conduite.

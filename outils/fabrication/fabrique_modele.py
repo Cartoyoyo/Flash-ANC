@@ -48,7 +48,7 @@ LISTES = {
  "eau_consommation": [("oui", "Oui"), ("non", "Non")],
  "precision": [("A", "Classe A"), ("B", "Classe B"), ("C", "Classe C")],
 }
-from gpkg_vers_gml import BORNES, MAX, VERSION, limites, liste_du_champ
+from gpkg_vers_gml import BORNES, CLASSES, MAX, NON_ECHANGES, VERSION, limites, liste_du_champ
 # (champ, type, obligatoire, sens)
 FILIERE = [("id", T, 1, "Identifiant unique (GUID)"), ("numero", T, 0, "Numéro interne du service"), ("nature_plan", T, 1, "Schéma indicatif ou récolement"),
  ("dessine_par", T, 0, "Qui a dessiné le schéma : le métier, jamais un nom de personne"),
@@ -287,6 +287,34 @@ def lire_definitions(tt):
     assert set(d) == types_ and all(d.values()), (sorted(types_ - set(d)), sorted(set(d) - types_))
     return d
 
+def mcd():
+    """Diagramme de classes (Mermaid) du modèle conceptuel, tiré du schéma : les champs communs sont dans « ObjetPlace »."""
+    classe = {t: CLASSES[t][0] for t, _g, _l in SCHEMA}
+    liens = {"id_filiere", "id_ouvrage", "id_debut", "id_fin"}    # dessinés comme des traits, pas comme des champs
+    champs = {t: [(n, "date" if n in DATES else {R: "décimal"}.get(y, y), o) for n, y, o, _d in l if n not in liens] for t, _g, l in SCHEMA}
+    places = [t for t, g, _l in SCHEMA if g == ogr.wkbPoint and t != "anc_filiere"]
+    communs = [c for c in champs[places[0]] if all(c[0] in [x[0] for x in champs[t]] for t in places)]
+    noms = {c[0] for c in communs}
+
+    def bloc(nom, liste, geometrie=None, abstraite=False):
+        lignes = ["    class %s {" % nom] + (["        <<abstraite>>"] if abstraite else [])
+        lignes += ["        %s %s%s%s" % (y, n, " •" if o else "", " - jamais transmis" if n in NON_ECHANGES else "") for n, y, o in liste]
+        return lignes + (["        géométrie %s" % geometrie] if geometrie else []) + ["    }"]
+
+    g = ["```mermaid", "classDiagram", "    direction TB"]
+    g += bloc(classe["anc_filiere"], champs["anc_filiere"], "point") + bloc("ObjetPlace", communs, "point", True)
+    for t in places:
+        g += bloc(classe[t], [c for c in champs[t] if c[0] not in noms])
+    g += bloc(classe["anc_canalisation"], champs["anc_canalisation"], "ligne") + bloc(classe["anc_contour"], champs["anc_contour"], "surface")
+    g += ["    ObjetPlace <|-- %s" % classe[t] for t in places]
+    g += ['    %s "1" *-- "0..n" ObjetPlace : contient' % classe["anc_filiere"], '    %s "1" *-- "0..n" %s : contient' % (classe["anc_filiere"], classe["anc_canalisation"]),
+          '    %s "0..n" --> "0..1" ObjetPlace : début' % classe["anc_canalisation"], '    %s "0..n" --> "0..1" ObjetPlace : fin' % classe["anc_canalisation"],
+          '    ObjetPlace "1" *-- "0..n" %s : emprise' % classe["anc_contour"], "```"]
+    p = ICI / "specification" / "modele_conceptuel.md"; s = p.read_text("utf-8")
+    a, z = "<!-- AUTO:MCD -->", "<!-- FIN:MCD -->"; assert s.count(a) == s.count(z) == 1
+    p.write_text(s[:s.index(a) + len(a)] + "\n" + "\n".join(g) + "\n" + s[s.index(z):], "utf-8")
+
+
 def readme(tt):
     codes, definitions = [], lire_definitions(tt)
     for _c, titre, table, _l in fc.GROUPES:
@@ -352,5 +380,5 @@ if __name__ == "__main__":
     app = QgsApplication([], True); app.initQgis()
     tt = list(types()); V, E = MODELE, EXEMPLE
     if "readme" not in sys.argv: icones(tt); gpkg(V, tt); gpkg(E, tt, exemple()); rendu(E)   # « readme » : refait seulement les tableaux, listes et styles
-    readme(tt); controles(tt, V, E); nomenclatures(); styles(V); livrer(V, E)
+    readme(tt); mcd(); controles(tt, V, E); nomenclatures(); styles(V); livrer(V, E)
     sys.stdout.flush(); os._exit(0)
