@@ -16,5 +16,5 @@ Ce guide réunit l'essentiel pour vous. Les règles complètes sont dans la [sp�
 ## En recevant un fichier
 
 - Gardez les identifiants reçus.
-- Une filière reçue remplace la vôtre, sauf ce que le fichier ne peut pas décrire et, pour un projet, ce qui existe déjà : voir [suppressions, import et fusion](../specification/conformite.md#suppressions-import-et-fusion).
+- Une filière reçue remplace la vôtre, sauf ce que le fichier ne peut pas décrire et, pour un projet, ce qui existe déjà : voir [import et fusion](../specification/conformite.md#import-et-fusion) et [suppressions](../specification/conformite.md#suppressions).
 - Un objet noté `suppose` n'a pas été vu sur place.

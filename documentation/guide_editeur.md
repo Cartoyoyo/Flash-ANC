@@ -21,7 +21,7 @@ Appliquez les règles de [compatibilité entre versions](../specification/confor
 
 - ne refusez pas un fichier `1.x` plus récent ; lisez ce que vous connaissez et signalez le reste ;
 - ne validez pas un fichier plus récent avec un ancien XSD pour le refuser ;
-- appliquez les [règles de suppression et de fusion](../specification/conformite.md#suppressions-import-et-fusion) ; un objet absent n'est supprimé que si la version du fichier sait le décrire.
+- appliquez les règles d'[import](../specification/conformite.md#import-et-fusion) et de [suppression](../specification/conformite.md#suppressions) ; un objet absent n'est supprimé que si la version du fichier sait le décrire.
 
 ## Se faire connaître
 

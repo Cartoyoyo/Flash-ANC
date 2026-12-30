@@ -14,7 +14,7 @@ Ces quatre règles valent pour toute évolution du format.
 
 1. **Une version `1.x` ajoute seulement** des classes, des champs facultatifs ou des codes. Elle NE DOIT PAS retirer, renommer, rendre obligatoire, ni changer le sens de ce qui existe. La liste `nature_plan`, obligatoire sur la filière, est **figée jusqu'à la version 2.0**.
 2. **Un lecteur NE DOIT PAS refuser un fichier `1.x`** parce qu'il est plus récent que lui, même si le XSD qu'il connaît ne le valide pas. Il DOIT lire ce qu'il connaît, signaler le reste et ne rien supprimer à cause de ce qu'il ne connaît pas.
-3. **Avant de publier une version du format**, un essai automatique la fait lire par toutes les versions publiées à partir de SchémANC 1.01. Un seul refus bloque la publication.
+3. **Avant de publier**, des essais automatiques font lire les exemples et un fichier plus récent par toutes les versions publiées à partir de la livraison 1.01 : [`lancer_tests.py`](../outils/validation/lancer_tests.py) pour les outils, `essais/essai_versions.py` du dépôt SchémANC pour le plugin. Un seul refus bloque la publication.
 4. **Seule une version `2.0` peut casser la compatibilité.** Le SchémANC qui la lit est publié avant elle.
 
 | Dans un fichier plus récent | Le lecteur |
@@ -32,31 +32,54 @@ Un fichier ancien reste lisible : les GML 0.1, 0.2 et 0.3 se lisent toujours.
 
 **Pour ajouter quelque chose en `1.x`** : inscrire l'ajout dans `APPORTS` (`outils/conversion/gpkg_vers_gml.py`), ajouter un cas dans `tests/compatibilite/`, puis lancer `outils/validation/lancer_tests.py`.
 
-## Suppressions, import et fusion
+## Import et fusion
 
-Ces règles disent ce que les données signifient. Chaque logiciel les applique à sa façon.
+Un logiciel qui reçoit une filière et la garde dans ses données suit ces règles.
 
-| Règle | Détail |
+| Niveau | Règle |
 |---|---|
-| **Même identifiant, même filière** | Celui qui reçoit une filière garde son identifiant, et le renvoie tel quel |
-| **Identifiants différents** | À défaut, même `numero` et même `insee_commune`, tous deux remplis : c'est la même filière |
-| **La filière reçue remplace l'ancienne** | Un objet absent du fichier est supprimé. La parcelle, qui ne voyage pas, reste |
-| **Un fichier ne parle que de ce qu'il contient** | Les filières absentes du fichier ne changent pas. À l'expéditeur de n'y mettre que les filières à transmettre |
-| **Un fichier ne supprime que ce que sa version sait décrire** | Un objet, un champ, un code ou un lien apparu après la version annoncée dans `VersionModele` n'est pas « absent » : il reste. Un fichier 0.1 ne supprime donc pas les objets d'`anc_environnement`, et un fichier 0.1 ou 0.2 ne vide pas `organisme` ni `date_dessin` |
-| **Un objet projeté ne remplace ni ne supprime un objet existant** | Un objet est projeté quand `etat_service` = `projete`. La mention est facultative : sans elle, rien ne distingue un projet |
+| **DOIT** | Garder l'identifiant de chaque objet reçu, et le renvoyer tel quel |
+| **DOIT** | Reconnaître la même filière à son identifiant |
+| **DEVRAIT** | Quand les identifiants diffèrent, mais que `numero` et `insee_commune` sont les mêmes et remplis, proposer de la traiter comme la même filière |
+| **DEVRAIT** | Demander confirmation avant de remplacer une filière |
+| **NE DOIT PAS** | Toucher aux filières absentes du fichier. À l'expéditeur de n'y mettre que les filières à transmettre |
+| **NE DOIT PAS** | Écraser un objet d'une autre filière qui porte le même identifiant |
 
-**Quand une filière reçue contient un objet projeté :**
+**Ordre d'application**, quand la filière est déjà connue :
 
-| Cas | Ce que les données signifient |
+1. La filière reçue remplace l'ancienne.
+2. Garder ce que le fichier ne peut pas dire (voir [Suppressions](#suppressions)).
+3. Si le fichier contient un objet projeté, protéger l'existant.
+4. Supprimer les autres objets absents du fichier.
+
+## Suppressions
+
+Un fichier donne un état complet : il n'y a pas d'ordre de suppression. Un objet absent est supprimé, sauf dans les cas suivants.
+
+| Niveau | Règle |
 |---|---|
-| Objet **existant** | Tout objet dont `etat_service` n'est pas `projete`, même vide |
-| Existant absent du fichier | Il reste |
-| Objet reçu `projete` avec l'identifiant d'un existant | L'existant reste tel quel, avec son contour. L'expéditeur donne donc un **nouvel identifiant** à un objet projeté |
-| Existant reçu avec un autre état que `projete` | Il est mis à jour normalement |
-| La filière elle-même | Ce qui est déjà rempli reste ; le fichier ne fait que compléter les champs vides |
-| Contour d'un ouvrage | Il suit son ouvrage. Un contour redessiné remplace l'ancien, sauf si l'ouvrage est visé par un objet projeté |
-| Ancien objet projeté absent du nouveau fichier | Il disparaît : le projet a changé |
-| Vraie suppression d'un existant | Elle s'envoie dans un fichier sans aucun objet projeté |
+| **NE DOIT PAS** | Supprimer un objet, ni vider un champ ou un lien, apparu après la version annoncée dans le fichier. Un fichier 0.1 ne supprime donc pas les objets d'`anc_environnement`, et un fichier 0.1 ou 0.2 ne vide pas `organisme` ni `date_dessin` |
+| **NE DOIT PAS** | Supprimer un objet, ni vider un champ ou un lien, parce qu'il ne l'a pas compris dans un fichier plus récent |
+| **DOIT** | Garder la parcelle (`idu`), qui ne voyage pas |
+| **DEVRAIT** | Garder un `commentaire` déjà saisi quand le fichier reçu le laisse vide |
+| **DOIT** | Vider `id_debut` et `id_fin` quand ils désignent un objet supprimé |
+
+### Un projet ne remplace pas l'existant
+
+Un objet est **projeté** quand `etat_service` = `projete`. La mention est facultative : sans elle, rien ne distingue un projet. Tout autre objet est **existant**, même si le champ est vide.
+
+Quand le fichier reçu contient au moins un objet projeté :
+
+| Cas | Niveau | Règle |
+|---|---|---|
+| Existant absent du fichier | **NE DOIT PAS** | Le supprimer |
+| Objet reçu `projete` avec l'identifiant d'un existant | **NE DOIT PAS** | Remplacer l'existant ni son contour. L'expéditeur donne donc un **nouvel identifiant** à un objet projeté |
+| Existant reçu avec un autre état que `projete` | **DOIT** | Le mettre à jour normalement |
+| La filière elle-même | **DOIT** | Garder ce qui est déjà rempli ; le fichier ne fait que compléter les champs vides |
+| Contour d'un ouvrage | **DOIT** | Suivre son ouvrage. Un contour redessiné remplace l'ancien, sauf si l'ouvrage est visé par un objet projeté |
+| Ancien objet projeté absent du nouveau fichier | **DOIT** | Le supprimer : le projet a changé |
+
+Pour supprimer vraiment un existant, l'expéditeur l'envoie dans un fichier sans aucun objet projeté.
 
 ## Versions : le format et la livraison
 

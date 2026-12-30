@@ -13,4 +13,4 @@ Les outils de conversion refusent un fichier qui ne les suit pas.
 
 - **Garder l'identifiant reçu** et le renvoyer tel quel : le destinataire retrouve ses objets, même déplacés ou corrigés.
 - **Donner un nouvel identifiant à chaque nouvel objet**, y compris à un objet projeté qui remplacerait un existant.
-- `numero` est le numéro interne d'un service : ce n'est pas un identifiant. Quand les identifiants diffèrent, le même `numero` et le même `insee_commune`, tous deux remplis, désignent la même filière ([règles d'import](conformite.md#suppressions-import-et-fusion)).
+- `numero` est le numéro interne d'un service : ce n'est pas un identifiant. Quand les identifiants diffèrent, le même `numero` et le même `insee_commune`, tous deux remplis, désignent la même filière ([règles d'import](conformite.md#import-et-fusion)).
