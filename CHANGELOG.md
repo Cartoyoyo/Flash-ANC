@@ -1,5 +1,11 @@
 # Journal des changements
 
+## Documentation (31/12/2026), format 1.0
+
+- **Modèle conceptuel** complet en UML : classes, attributs, listes de valeurs et règles, avec une version A3 en PDF.
+- **Règles** : chacune a un niveau, DOIT ou DEVRAIT. Les règles topologiques sont numérotées T1 à T8.
+- **Dictionnaire** : sept anciens dispositifs définis ; un type reste à préciser.
+
 ## Livraison 1.01 (30/12/2026), format 1.0
 
 - **Dépôt réorganisé** : spécification, schémas, modèles, symbologie, exemples, outils, essais et documentation ont chacun leur dossier. Les anciens liens directs vers `telechargement/` ne marchent plus.

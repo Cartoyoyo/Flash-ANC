@@ -5,7 +5,7 @@ Sans date : l'ordre et le contenu dépendent des retours.
 ## À faire
 
 - Examiner la protection du nom et du logo (dépôt de marque) avant une large diffusion.
-- Préciser les définitions des huit types marqués « à préciser » dans le [dictionnaire](specification/dictionnaire.md#les-codes-et-les-icônes), et confirmer les autres.
+- Dans le [dictionnaire](specification/dictionnaire.md#les-codes-et-les-icônes) : préciser le type `priorite`, détailler les anciens dispositifs et confirmer les autres définitions.
 - Publier SchémANC 1.01 sur plugins.qgis.org, avant toute version 1.1 du format.
 - Recueillir l'avis des bureaux d'études, des prestataires et des SPANC sur les [questions ouvertes](CONTRIBUTING.md#les-questions-ouvertes).
 

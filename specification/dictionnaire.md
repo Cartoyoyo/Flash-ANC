@@ -28,7 +28,7 @@ Tout ce qui est dessiné n'est pas un ouvrage d'assainissement.
 La **définition** dit ce que désigne le code. Elle ne dit pas si l'ouvrage est conforme.
 
 > [!NOTE]
-> Huit types restent **à préciser** : `filtre_pra`, `filtre_epurateur`, `filtre_epurateur_cheminement`, `filtre_bacterien`, `filtre_cheminement_lent`, `plateau_bacterien`, `plateau_absorbant` et `priorite`. Les définitions marquées « à confirmer » attendent aussi un avis.
+> Un type reste **à préciser** : `priorite`. Les définitions « Ancien dispositif de… » et celles marquées « à confirmer » attendent aussi un avis.
 
 Cliquez sur une famille pour l'ouvrir.
 

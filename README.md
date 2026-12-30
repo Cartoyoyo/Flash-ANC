@@ -9,9 +9,9 @@
 
 **Modèle géographique standardisé d'échange de données d'assainissement non collectif (ANC) ouvert,<br>entre les bureaux d'études, les prestataires et les SPANC.**
 
-**Version 1.0** · ouverte aux contributions
+**Format 1.0**, livraison 1.01 · ouverte aux contributions
 
-![Version](https://img.shields.io/badge/version-1.0-blue)
+![Format](https://img.shields.io/badge/format-1.0-blue)
 ![Licence](https://img.shields.io/badge/licence-Etalab%202.0-green)
 ![Statut](https://img.shields.io/badge/statut-ouvert%20aux%20contributions-orange)
 ![Formats](https://img.shields.io/badge/formats-GeoPackage%20%7C%20GML%20%7C%20GeoJSON%20%7C%20CSV-blue)
@@ -89,7 +89,9 @@ SchémANC a le même auteur que Flash-ANC. Votre logiciel lit ou écrit le forma
 | Un prestataire | [Guide du prestataire](documentation/guide_prestataire.md) |
 | Un éditeur de logiciel | [Guide de l'éditeur](documentation/guide_editeur.md) |
 
-**Spécification :** [modèle conceptuel](specification/modele_conceptuel.md) · [dictionnaire](specification/dictionnaire.md) · [règles métier](specification/regles_metier.md) · [topologie](specification/topologie.md) · [identifiants](specification/identifiants.md) · [conformité et versions](specification/conformite.md) · [confidentialité](specification/confidentialite.md) · [GeoPackage](specification/format_geopackage.md) · [GML](specification/format_gml.md)
+**Spécification :** [modèle conceptuel](specification/modele_conceptuel.md) ([PDF A3](specification/modele_conceptuel.pdf)) · [dictionnaire](specification/dictionnaire.md) · [règles métier](specification/regles_metier.md) · [topologie](specification/topologie.md) · [identifiants](specification/identifiants.md) · [conformité et versions](specification/conformite.md) · [confidentialité](specification/confidentialite.md) · [GeoPackage](specification/format_geopackage.md) · [GML](specification/format_gml.md)
+
+Chaque règle a un niveau : **DOIT** pour une obligation, **DEVRAIT** pour une recommandation.
 
 **Aussi :** [exemples de filières](documentation/exemples_de_filieres.md) · [glossaire et sources](documentation/glossaire.md) · [logos et badges](identite_visuelle/README.md)
 
