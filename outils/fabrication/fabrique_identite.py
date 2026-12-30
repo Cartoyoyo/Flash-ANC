@@ -1,16 +1,17 @@
 # -*- coding: utf-8 -*-
-"""Fabrique identite_visuelle/ : logos, badges, PNG, bannières, signature et présentation PDF.
+"""Fabrique identite_visuelle/ : logos, badges, WebP, bannières, signature et présentation PDF.
 
 Usage :  python fabrique_identite.py DOSSIER_DES_POLICES
-Il faut : fontTools, playwright (avec un navigateur Chromium : Brave, Chrome ou Edge) et, dans DOSSIER_DES_POLICES,
+Il faut : fontTools, Pillow, playwright (avec un navigateur Chromium : Brave, Chrome ou Edge) et, dans DOSSIER_DES_POLICES,
 Montserrat-ExtraBold.ttf, Montserrat-Bold.ttf et Montserrat-SemiBold.ttf (https://github.com/JulietaUla/Montserrat, licence OFL).
 Les textes sont convertis en tracés : les fichiers s'affichent à l'identique sur tous les postes."""
-import base64, html, os, shutil, sys
+import base64, html, io, os, shutil, sys
 from pathlib import Path
 
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
 from fontTools.ttLib import TTFont
+from PIL import Image
 
 ICI = Path(__file__).resolve().parents[2]
 SORTIE = ICI / "identite_visuelle"
@@ -192,7 +193,7 @@ def navigateur(p):
 
 def main():
     from playwright.sync_api import sync_playwright
-    for d in ("logos", "badges", "png", "communication"):    # seuls dossiers fabriqués ici : les documents .md restent
+    for d in ("logos", "badges", "png", "webp", "communication"):    # seuls dossiers fabriqués ici : les documents .md restent
         shutil.rmtree(SORTIE / d, ignore_errors=True)
     L = {n: (l, h, ecrire("logos", n, svg(l, h, c))) for n, (l, h, c) in logos().items()}
     B = {n: (l, h, ecrire("badges", n, svg(l, h, c, titre))) for n, (l, h, c, titre) in badges().items()}
@@ -202,28 +203,32 @@ def main():
     with sync_playwright() as p:
         b = navigateur(p); pg = b.new_page()
 
-        def png(source, l, h, largeur_png, cible):
+        def image(source, l, h, largeur_png, cible):
             haut = round(largeur_png * h / l)
             cible.parent.mkdir(parents=True, exist_ok=True)
             pg.set_viewport_size({"width": largeur_png, "height": haut})
             pg.set_content('<body style="margin:0"><img src="%s" style="display:block;width:%dpx;height:%dpx"></body>' % (uri(source), largeur_png, haut))
-            pg.wait_for_function("document.images[0].complete"); pg.screenshot(path=str(cible), omit_background=True)
+            pg.wait_for_function("document.images[0].complete"); vue = Image.open(io.BytesIO(pg.screenshot(omit_background=True)))
+            if cible.suffix == ".webp":
+                vue.save(cible, lossless=True, quality=100, method=6)
+            else:    # les bannières restent en PNG : des services et des messageries refusent le WebP
+                vue.convert("RGB").quantize(256, dither=Image.Dither.NONE).save(cible, optimize=True)
 
         for taille in (32, 64, 128, 256, 512, 1024):
             noms = ["flash_anc_symbole"] + ([n for n in L if n != "flash_anc_symbole"] if taille >= 256 else [])
             for n in noms:
-                l, h, source = L[n]; png(source, l, h, taille, SORTIE / "png" / str(taille) / (n + ".png"))
+                l, h, source = L[n]; image(source, l, h, taille, SORTIE / "webp" / str(taille) / (n + ".webp"))
         for n, (l, h, source) in B.items():
-            png(source, l, h, 2 * l, SORTIE / "png" / "badges" / (n + ".png"))
+            image(source, l, h, 2 * l, SORTIE / "webp" / "badges" / (n + ".webp"))
         for n, (l, h, source) in C.items():
-            png(source, l, h, l, SORTIE / "communication" / (n + ".png"))
+            image(source, l, h, l, SORTIE / "communication" / (n + ".png"))
         niveaux = [n for n in B if n[0] in "iec" and n != "contributeur"]
         pg.set_content(PRESENTATION % {"logo": uri(L["flash_anc_horizontal"][2]), "depot": DEPOT,
                                        "badges": "".join('<img src="%s" alt="%s">' % (uri(B[n][2]), n) for n in niveaux)})
         pg.wait_for_function("[...document.images].every(i => i.complete)")
         pg.pdf(path=str(SORTIE / "communication" / "presentation.pdf"), prefer_css_page_size=True, print_background=True)
         b.close()
-    print("identité visuelle :", len(L), "logos,", len(B), "badges,", len(list((SORTIE / "png").rglob("*.png"))), "PNG,", len(C), "fichiers de communication et la présentation")
+    print("identité visuelle :", len(L), "logos,", len(B), "badges,", len(list((SORTIE / "webp").rglob("*.webp"))), "WebP,", len(C), "fichiers de communication et la présentation")
 
 
 if __name__ == "__main__":

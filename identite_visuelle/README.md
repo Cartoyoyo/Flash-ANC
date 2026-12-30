@@ -17,7 +17,7 @@ L'identité visuelle appartient au projet Flash-ANC. Elle est **indépendante de
 |---|---|
 | [`logos/`](logos) | Horizontal, vertical, symbole seul, fond sombre, blanc, une seule couleur |
 | [`badges/`](badges) | Les quatre niveaux de compatibilité, et contributeur, partenaire, site pilote, utilisateur |
-| [`png/`](png) | Les mêmes en images, de 32 à 1024 pixels de large |
+| [`webp/`](webp) | Les mêmes en images WebP, de 32 à 1024 pixels de large |
 | [`communication/`](communication) | Bannières GitHub et LinkedIn, signature de courriel, [présentation en PDF](communication/presentation.pdf) |
 | [Charte graphique](CHARTE_GRAPHIQUE.md) | Couleurs, polices, règles de dessin |
 | [Charte d'utilisation](CHARTE_UTILISATION.md) | Qui peut afficher quoi |
@@ -43,7 +43,7 @@ Sur une page GitHub ou un site qui lit le Markdown :
 [![Compatible Flash-ANC 1.0](https://raw.githubusercontent.com/Cartoyoyo/Flash-ANC/main/identite_visuelle/badges/compatible_1_0.svg)](https://github.com/Cartoyoyo/Flash-ANC)
 ```
 
-Ailleurs, téléchargez le fichier SVG ou son image PNG, et faites-le pointer vers `https://github.com/Cartoyoyo/Flash-ANC`.
+Ailleurs, téléchargez le fichier SVG ou son image WebP, et faites-le pointer vers `https://github.com/Cartoyoyo/Flash-ANC`.
 
 ## Refaire les fichiers
 
