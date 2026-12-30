@@ -288,35 +288,70 @@ def lire_definitions(tt):
     return d
 
 def mcd():
-    """Diagramme de classes (Mermaid) du modèle conceptuel, tiré du schéma : les champs communs sont dans « ObjetPlace »."""
+    """Modèle conceptuel en trois vues (ensemble, attributs, listes de valeurs), tiré du schéma. « ObjetPlace » regroupe les champs communs."""
     classe = {t: CLASSES[t][0] for t, _g, _l in SCHEMA}
     liens = {"id_filiere", "id_ouvrage", "id_debut", "id_fin"}    # dessinés comme des traits, pas comme des champs
-    champs = {t: [(n, "date" if n in DATES else {R: "décimal"}.get(y, y), o) for n, y, o, _d in l if n not in liens] for t, _g, l in SCHEMA}
+    unites = {"rotation": "degrés", "fil_eau_amont": "m", "fil_eau_aval": "m", "capacite_eh": "EH"}    # les autres noms portent leur unité
+    camel = lambda s: "".join(m.title() for m in s.split("_"))
+    listes = {}    # nom affiché -> (liste, classes qui l'emploient)
+    tous = list(types())
+
+    def genre(table, n, y):
+        if n == "id": return "identifiant"
+        liste = liste_du_champ(table, n)
+        if n == "type" or liste in LISTES:
+            nom = "Type" + classe[table] if n == "type" else camel(liste)
+            listes.setdefault(nom, (liste, []))[1].append(classe[table])
+            return nom
+        return "date" if n in DATES else {R: "décimal"}.get(y, y)
+
+    champs = {t: [(n, genre(t, n, y), o) for n, y, o, _d in l if n not in liens] for t, _g, l in SCHEMA}
     places = [t for t, g, _l in SCHEMA if g == ogr.wkbPoint and t != "anc_filiere"]
-    communs = [c for c in champs[places[0]] if all(c[0] in [x[0] for x in champs[t]] for t in places)]
+    cle = lambda c: (c[0], c[2], "Type" if c[0] == "type" else c[1])
+    communs = [c for c in champs[places[0]] if all(cle(c) in [cle(x) for x in champs[t]] for t in places)]
     noms = {c[0] for c in communs}
+    communs = [(n, "liste de la classe" if n == "type" else y, o) for n, y, o in communs]
+
+    def attribut(n, y, o):
+        unite = " en " + unites[n] if n in unites else ""
+        return "        %s : %s%s [%s]%s" % (n, y, unite, "1" if o else "0..1", " jamais transmis" if n in NON_ECHANGES else "")
 
     def bloc(nom, liste, geometrie=None, abstraite=False):
-        lignes = ["    class %s {" % nom] + (["        <<abstraite>>"] if abstraite else [])
-        lignes += ["        %s %s%s%s" % (y, n, " •" if o else "", " - jamais transmis" if n in NON_ECHANGES else "") for n, y, o in liste]
-        return lignes + (["        géométrie %s" % geometrie] if geometrie else []) + ["    }"]
+        lignes = ["    class %s {" % nom] + (["        <<abstraite>>"] if abstraite else []) + [attribut(*c) for c in liste]
+        return lignes + (["        géométrie : %s [1]" % geometrie] if geometrie else []) + ["    }"]
+
+    def dessin(sens, lignes):
+        return ["```mermaid", "classDiagram", "    direction " + sens] + lignes + ["```", ""]
 
     filiere, canal, contour = classe["anc_filiere"], classe["anc_canalisation"], classe["anc_contour"]
-    # premier diagramme : qui est relié à quoi ; second : les sortes d'objets placés (deux dessins restent lisibles à la largeur d'une page)
-    g = ["```mermaid", "classDiagram", "    direction TB"]
-    g += bloc(filiere, champs["anc_filiere"], "point") + bloc("ObjetPlace", communs, "point", True)
-    g += bloc(canal, champs["anc_canalisation"], "ligne") + bloc(contour, champs["anc_contour"], "surface")
-    g += ['    %s "1" *-- "0..n" ObjetPlace : contient' % filiere, '    %s "1" *-- "0..n" %s : contient' % (filiere, canal),
-          '    %s "0..n" --> "0..1" ObjetPlace : début' % canal, '    %s "0..n" --> "0..1" ObjetPlace : fin' % canal,
-          '    ObjetPlace "1" *-- "0..n" %s : emprise' % contour, "```", "",
-          "Les sortes d'objets placés, chacune avec ses champs propres :", "",
-          "```mermaid", "classDiagram", "    direction LR", "    class ObjetPlace {", "        <<abstraite>>", "    }"]
-    for t in places:
-        g += bloc(classe[t], [c for c in champs[t] if c[0] not in noms])
-    g += ["    ObjetPlace <|-- %s" % classe[t] for t in places] + ["```"]
+    propres = [(classe[t], [c for c in champs[t] if c[0] not in noms or c[0] == "type"]) for t in places]
+    meta = ["    class Metadonnees {", "        date_creation : date [1]", "        producteur : texte [0..1]",
+            "        version_modele : texte [1]", "        srs : texte [1]", "    }"]
+    relations = ['    %s "1" *-- "0..n" ObjetPlace : contient' % filiere, '    %s "1" *-- "0..n" %s : contient' % (filiere, canal),
+                 '    %s "0..n" --> "0..1" ObjetPlace : début' % canal, '    %s "0..n" --> "0..1" ObjetPlace : fin' % canal,
+                 '    ObjetPlace "1" *-- "0..n" %s : emprise' % contour]
+
+    g = ["### 1. Vue d'ensemble", "", "Les classes et leurs liens. `Metadonnees` existe une fois par fichier GML. Les %d sortes d'`ObjetPlace` sont dans la vue 2." % len(places), ""]
+    g += dessin("LR", ['    Metadonnees "1" ..> "0..n" %s : décrit le fichier' % filiere] + relations)
+    g += ["### 2. Les classes et leurs attributs", "", "**La filière et le fichier**", ""]
+    g += dessin("LR", bloc(filiere, champs["anc_filiere"], "point") + meta)
+    g += ["**Les objets placés par un point** : les champs communs d'abord, puis les champs propres à chaque classe.", ""]
+    g += dessin("LR", bloc("ObjetPlace", communs, "point", True) + [l for n, c in propres for l in bloc(n, c)] + ["    ObjetPlace <|-- %s" % n for n, _c in propres])
+    g += ["**Les conduites et les contours**", ""]
+    g += dessin("LR", bloc(canal, champs["anc_canalisation"], "ligne") + bloc(contour, champs["anc_contour"], "surface"))
+
+    g += ["### 3. Les listes de valeurs", "", "Un attribut dont le type est une liste contient l'un de ces codes.", "",
+          "| Liste | Codes | Employée par |", "|---|---|---|"]
+    for nom, (liste, qui) in sorted(listes.items(), key=lambda z: (z[1][0].endswith(".type"), z[0])):
+        if liste.endswith(".type"):
+            valeurs = "%d types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes)" % sum(y["table"] == liste[:-5] for y in tous)
+        else:
+            valeurs = ", ".join("`%s`" % code for code, _l in LISTES[liste])
+        g.append("| `%s` | %s | %s |" % (nom, valeurs, ", ".join(dict.fromkeys(qui))))
+
     p = ICI / "specification" / "modele_conceptuel.md"; s = p.read_text("utf-8")
     a, z = "<!-- AUTO:MCD -->", "<!-- FIN:MCD -->"; assert s.count(a) == s.count(z) == 1
-    p.write_text(s[:s.index(a) + len(a)] + "\n" + "\n".join(g) + "\n" + s[s.index(z):], "utf-8")
+    p.write_text(s[:s.index(a) + len(a)] + "\n" + "\n".join(g).rstrip() + "\n" + s[s.index(z):], "utf-8")
 
 
 def readme(tt):

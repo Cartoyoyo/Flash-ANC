@@ -15,64 +15,19 @@ Ce que Flash-ANC décrit, et comment les objets se relient.
 
 ## Le modèle
 
-Diagramme de classes. Le point **•** marque un champ obligatoire. `ObjetPlace` n'existe pas dans les fichiers : il regroupe les champs communs aux objets placés par un point.
+Notation UML. `[1]` : obligatoire ; `[0..1]` : facultatif ; `0..n` : autant que voulu. `ObjetPlace` n'existe pas dans les fichiers : il regroupe les champs communs aux objets placés par un point. Dans le GeoPackage, chaque classe est une table `anc_…`.
+
+[Version A3 à imprimer](modele_conceptuel.pdf)
 
 <!-- AUTO:MCD -->
+### 1. Vue d'ensemble
+
+Les classes et leurs liens. `Metadonnees` existe une fois par fichier GML. Les 7 sortes d'`ObjetPlace` sont dans la vue 2.
+
 ```mermaid
 classDiagram
-    direction TB
-    class Filiere {
-        texte id •
-        texte numero
-        texte nature_plan •
-        texte dessine_par
-        texte organisme •
-        date date_dessin •
-        texte insee_commune •
-        texte idu - jamais transmis
-        entier capacite_eh
-        texte commentaire
-        géométrie point
-    }
-    class ObjetPlace {
-        <<abstraite>>
-        texte id •
-        texte type •
-        texte constat
-        texte etat_service
-        texte organisme
-        date date_dessin
-        décimal rotation
-        décimal taille_m
-        texte precision_xy
-        texte precision_z
-        texte commentaire
-        géométrie point
-    }
-    class Canalisation {
-        texte id •
-        texte type •
-        texte constat
-        texte etat_service
-        texte organisme
-        date date_dessin
-        texte type_reseau
-        texte sens
-        texte materiau
-        entier diametre_mm
-        texte mode_circulation
-        décimal fil_eau_amont
-        décimal fil_eau_aval
-        texte precision_xy
-        texte precision_z
-        texte commentaire
-        géométrie ligne
-    }
-    class GeometrieSupplementaire {
-        texte id •
-        texte commentaire
-        géométrie surface
-    }
+    direction LR
+    Metadonnees "1" ..> "0..n" Filiere : décrit le fichier
     Filiere "1" *-- "0..n" ObjetPlace : contient
     Filiere "1" *-- "0..n" Canalisation : contient
     Canalisation "0..n" --> "0..1" ObjetPlace : début
@@ -80,48 +35,95 @@ classDiagram
     ObjetPlace "1" *-- "0..n" GeometrieSupplementaire : emprise
 ```
 
-Les sortes d'objets placés, chacune avec ses champs propres :
+### 2. Les classes et leurs attributs
+
+**La filière et le fichier**
+
+```mermaid
+classDiagram
+    direction LR
+    class Filiere {
+        id : identifiant [1]
+        numero : texte [0..1]
+        nature_plan : NaturePlan [1]
+        dessine_par : DessinePar [0..1]
+        organisme : texte [1]
+        date_dessin : date [1]
+        insee_commune : texte [1]
+        idu : texte [0..1] jamais transmis
+        capacite_eh : entier en EH [0..1]
+        commentaire : texte [0..1]
+        géométrie : point [1]
+    }
+    class Metadonnees {
+        date_creation : date [1]
+        producteur : texte [0..1]
+        version_modele : texte [1]
+        srs : texte [1]
+    }
+```
+
+**Les objets placés par un point** : les champs communs d'abord, puis les champs propres à chaque classe.
 
 ```mermaid
 classDiagram
     direction LR
     class ObjetPlace {
         <<abstraite>>
+        id : identifiant [1]
+        type : liste de la classe [1]
+        constat : Constat [0..1]
+        etat_service : EtatService [0..1]
+        organisme : texte [0..1]
+        date_dessin : date [0..1]
+        rotation : décimal en degrés [0..1]
+        taille_m : décimal [0..1]
+        precision_xy : Precision [0..1]
+        precision_z : Precision [0..1]
+        commentaire : texte [0..1]
+        géométrie : point [1]
     }
     class Regard {
-        texte type_reseau
-        décimal volume_m3
+        type : TypeRegard [1]
+        type_reseau : TypeReseau [0..1]
+        volume_m3 : décimal [0..1]
     }
     class Evacuation {
-        texte milieu
-        décimal surface_m2
-        entier nb_tranchees
+        type : TypeEvacuation [1]
+        milieu : Milieu [0..1]
+        surface_m2 : décimal [0..1]
+        nb_tranchees : entier [0..1]
     }
     class Ventilation {
+        type : TypeVentilation [1]
     }
     class Pretraitement {
-        décimal volume_m3
-        texte materiau
-        entier annee_pose
+        type : TypePretraitement [1]
+        volume_m3 : décimal [0..1]
+        materiau : Materiau [0..1]
+        annee_pose : entier [0..1]
     }
     class Traitement {
-        décimal surface_m2
-        décimal longueur_m
-        décimal largeur_m
-        entier nb_tranchees
-        décimal tranchee_long_m
-        décimal tranchee_larg_m
-        entier annee_pose
+        type : TypeTraitement [1]
+        surface_m2 : décimal [0..1]
+        longueur_m : décimal [0..1]
+        largeur_m : décimal [0..1]
+        nb_tranchees : entier [0..1]
+        tranchee_long_m : décimal [0..1]
+        tranchee_larg_m : décimal [0..1]
+        annee_pose : entier [0..1]
     }
     class DispositifAgree {
-        texte fabricant
-        texte modele
-        texte num_agrement
-        entier capacite_eh
-        entier annee_pose
+        type : TypeDispositifAgree [1]
+        fabricant : texte [0..1]
+        modele : texte [0..1]
+        num_agrement : texte [0..1]
+        capacite_eh : entier en EH [0..1]
+        annee_pose : entier [0..1]
     }
     class Environnement {
-        texte eau_consommation
+        type : TypeEnvironnement [1]
+        eau_consommation : EauConsommation [0..1]
     }
     ObjetPlace <|-- Regard
     ObjetPlace <|-- Evacuation
@@ -131,13 +133,89 @@ classDiagram
     ObjetPlace <|-- DispositifAgree
     ObjetPlace <|-- Environnement
 ```
+
+**Les conduites et les contours**
+
+```mermaid
+classDiagram
+    direction LR
+    class Canalisation {
+        id : identifiant [1]
+        type : TypeCanalisation [1]
+        constat : Constat [0..1]
+        etat_service : EtatService [0..1]
+        organisme : texte [0..1]
+        date_dessin : date [0..1]
+        type_reseau : TypeReseau [0..1]
+        sens : Sens [0..1]
+        materiau : MateriauConduite [0..1]
+        diametre_mm : entier [0..1]
+        mode_circulation : ModeCirculation [0..1]
+        fil_eau_amont : décimal en m [0..1]
+        fil_eau_aval : décimal en m [0..1]
+        precision_xy : Precision [0..1]
+        precision_z : Precision [0..1]
+        commentaire : texte [0..1]
+        géométrie : ligne [1]
+    }
+    class GeometrieSupplementaire {
+        id : identifiant [1]
+        commentaire : texte [0..1]
+        géométrie : surface [1]
+    }
+```
+
+### 3. Les listes de valeurs
+
+Un attribut dont le type est une liste contient l'un de ces codes.
+
+| Liste | Codes | Employée par |
+|---|---|---|
+| `Constat` | `vu`, `suppose` | Canalisation, Regard, Evacuation, Ventilation, Pretraitement, Traitement, DispositifAgree, Environnement |
+| `DessinePar` | `spanc`, `delegataire`, `bureau_etudes`, `maitre_oeuvre`, `constructeur`, `installateur`, `fabricant`, `entretien`, `geometre`, `collectivite`, `particulier`, `prestataire`, `autre` | Filiere |
+| `EauConsommation` | `oui`, `non` | Environnement |
+| `EtatService` | `projete`, `en_service`, `abandon` | Canalisation, Regard, Evacuation, Ventilation, Pretraitement, Traitement, DispositifAgree, Environnement |
+| `Materiau` | `beton`, `pe`, `prv`, `mac`, `inc` | Pretraitement |
+| `MateriauConduite` | `pvc`, `pvc_annele`, `pe`, `pp`, `fonte`, `acier`, `gres`, `terre_cuite`, `beton`, `fibrociment`, `inc` | Canalisation |
+| `Milieu` | `fosse`, `cours_eau`, `reseau_pluvial`, `sol`, `autre` | Evacuation |
+| `ModeCirculation` | `gravitaire`, `refoulement` | Canalisation |
+| `NaturePlan` | `schema_indicatif`, `recolement` | Filiere |
+| `Precision` | `A`, `B`, `C` | Canalisation, Regard, Evacuation, Ventilation, Pretraitement, Traitement, DispositifAgree, Environnement |
+| `Sens` | `trace`, `inconnu` | Canalisation |
+| `TypeReseau` | `assaeu`, `assaep`, `assaru` | Canalisation, Regard |
+| `TypeCanalisation` | 11 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Canalisation |
+| `TypeDispositifAgree` | 4 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | DispositifAgree |
+| `TypeEnvironnement` | 23 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Environnement |
+| `TypeEvacuation` | 9 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Evacuation |
+| `TypePretraitement` | 15 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Pretraitement |
+| `TypeRegard` | 16 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Regard |
+| `TypeTraitement` | 20 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Traitement |
+| `TypeVentilation` | 3 types : [voir le dictionnaire](dictionnaire.md#les-codes-et-les-icônes) | Ventilation |
 <!-- FIN:MCD -->
 
-- **`id_filiere`** rattache chaque ouvrage à sa filière.
-- **`id_debut` et `id_fin`** disent quels ouvrages une canalisation relie. On peut ainsi suivre l'eau, de la maison jusqu'au rejet. Ces liens désignent un ouvrage, ou un objet d'`anc_environnement` comme la maison. Ils ne désignent jamais une conduite.
-- **`anc_contour`** donne l'emprise réelle d'un ouvrage, quand on la connaît.
-- **`anc_environnement`** décrit ce qui entoure l'installation : la maison, le puits, les arbres. Ce ne sont pas des ouvrages d'assainissement, mais ils aident à lire le plan. Pour un puits ou une source, `eau_consommation` dit si l'eau est bue.
-- **`anc_liste_valeurs`** contient tous les codes. Le fichier s'explique donc tout seul.
+### 4. Les règles que le dessin ne dit pas
+
+« Contrôlé » : un outil refuse le fichier qui ne suit pas la règle.
+
+| N° | Règle | Contrôlé |
+|---|---|:---:|
+| R1 | Chaque objet a un identifiant unique, qui ne change jamais ([identifiants](identifiants.md)) | en partie |
+| R2 | Chaque ouvrage et chaque conduite désigne une filière du fichier | oui |
+| R3 | `début` et `fin` d'une conduite désignent un ouvrage ou un objet de l'environnement, jamais une conduite, une filière ni un contour | oui |
+| R4 | Un contour désigne un objet entouré, présent dans le fichier | oui |
+| R5 | Un point, une ligne d'au moins deux sommets, ou un polygone fermé, selon la classe | oui |
+| R6 | Lambert 93 (EPSG:2154), en deux dimensions, en France métropolitaine | oui |
+| R7 | `insee_commune` compte 5 caractères ; `date_dessin` s'écrit AAAA-MM-JJ | oui |
+| R8 | Les nombres sont positifs, sauf la rotation et les fils d'eau (de -1000 à 5000 m) ; l'année de pose va de 1800 à 2100 | oui |
+| R9 | Un champ à liste contient un code de sa liste. Un fichier d'une version 1.x plus récente n'est pas refusé pour un code nouveau ([compatibilité](conformite.md)) | oui |
+| R10 | La parcelle (`idu`) reste dans le GeoPackage : elle n'est jamais transmise | oui |
+| R11 | Aucun nom, aucune adresse, aucun téléphone dans un commentaire | non |
+| R12 | Une conduite branchée sur une autre finit sur un sommet de celle-ci ; aucun champ ne les relie | non |
+| R13 | Sur un ouvrage ou une conduite, `organisme` et `date_dessin` vides valent ceux de la filière | non |
+
+Le détail est dans la [topologie](topologie.md) et les [règles métier](regles_metier.md).
+
+`anc_environnement` décrit ce qui entoure l'installation : la maison, le puits, les arbres. Ce ne sont pas des ouvrages d'assainissement, mais ils aident à lire le plan.
 
 ## Exemple de lecture
 
