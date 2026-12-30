@@ -1,33 +1,29 @@
 # Charte d'utilisation
 
-## Le format et la marque
+## La licence
 
-| Le format Flash-ANC | La marque Flash-ANC (logos et badges) |
+Les logos et les badges sont sous [Licence Ouverte Etalab 2.0](../LICENSE.md), comme le reste du dépôt : vous pouvez les copier, les modifier et les réutiliser, même à des fins commerciales, en citant la source et la date de mise à jour.
+
+Cette page ne retire rien à la licence. Elle dit ce que veut dire un badge, pour que chacun puisse s'y fier.
+
+## Le format et l'identité visuelle
+
+| Le format Flash-ANC | L'identité visuelle Flash-ANC |
 |---|---|
 | Modèle ouvert | Identité commune |
 | Nomenclature ouverte | Logo identifiable |
-| Réutilisation commerciale permise par la licence | Conditions d'affichage ci-dessous |
-| Adaptation possible | Appartenance encadrée |
-| Implémentation libre | Compatibilité à justifier |
-| Contributions ouvertes | Aucun usage qui induise en erreur |
+| Implémentation libre | Niveaux de compatibilité à justifier |
+| Contributions ouvertes | Appartenance encadrée |
 
 **Tout le monde peut implémenter le format, sans demander d'autorisation et sans afficher de badge.**
 
-Les fichiers de ce dossier ne sont pas couverts par la Licence Ouverte Etalab 2.0 du reste du dépôt. Tous les droits non accordés ci-dessous sont réservés.
+## Ce que le projet demande
 
-## Ce qui est permis
-
-- Afficher le logo pour parler de Flash-ANC : article, documentation, présentation, cahier des charges, site.
-- Afficher un badge dont vous remplissez la condition.
-- Changer la taille d'un logo ou d'un badge, sans le déformer.
-
-## Ce qui est interdit
-
-- Modifier les formes, les couleurs ou les textes.
-- Utiliser le logo comme celui de votre produit, de votre société ou de votre service.
-- Laisser croire que le projet ou une autorité publique recommande votre produit.
-- Afficher un niveau que vous n'atteignez pas, ou un badge de compatibilité sans sa version.
-- Employer « certifié », « homologué », « agréé » ou « conforme CNIG » : aucune procédure de ce type n'existe.
+- Gardez les formes, les couleurs et les textes, pour que le logo reste reconnaissable.
+- Ne prenez pas ce logo pour celui de votre produit, de votre société ou de votre service.
+- Ne laissez pas croire que le projet ou une autorité publique recommande votre produit (la licence l'interdit aussi).
+- N'affichez pas un niveau que vous n'atteignez pas, ni un badge de compatibilité sans sa version.
+- N'employez pas « certifié », « homologué », « agréé » ou « conforme CNIG » : aucune procédure de ce type n'existe.
 
 ## Qui peut afficher quoi
 

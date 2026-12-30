@@ -46,6 +46,8 @@ Dans les logos et les badges, le texte est déjà converti en tracés : aucune p
 
 ## Les règles
 
+Ce sont des conseils pour garder le logo reconnaissable. Ils ne limitent pas la [licence](../LICENSE.md).
+
 - Gardez autour du logo un vide d'au moins le quart de la hauteur de la goutte.
 - Ne descendez pas sous 24 pixels de haut pour le symbole, 40 pour le logo horizontal.
 - Ne déformez pas, ne recolorez pas, n'ajoutez ni ombre ni contour.

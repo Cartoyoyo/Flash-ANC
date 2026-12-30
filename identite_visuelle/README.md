@@ -9,7 +9,7 @@
 L'identité visuelle appartient au projet Flash-ANC. Elle est **indépendante des logiciels** qui utilisent le format : un éditeur peut l'afficher sans faire la promotion d'un autre logiciel.
 
 > [!IMPORTANT]
-> Le format Flash-ANC est sous Licence Ouverte Etalab 2.0. **Le nom affiché sous forme de logo, les logos et les badges ne le sont pas** : leur usage suit la [charte d'utilisation](CHARTE_UTILISATION.md).
+> Les logos et les badges sont sous [Licence Ouverte Etalab 2.0](../LICENSE.md), comme le reste du dépôt. Ce que veut dire un badge est écrit dans la [charte d'utilisation](CHARTE_UTILISATION.md).
 
 ## Contenu
 

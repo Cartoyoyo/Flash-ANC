@@ -106,7 +106,7 @@ Flash-ANC est publié sous [**Licence Ouverte Etalab 2.0**](LICENSE.md). Vous po
 
 > Flash-ANC, version 1.0, Yoan Laloux, 27/12/2026
 
-La licence couvre le modèle, les codes, les icônes, les exemples, les outils et les documents. **Le logo et les badges n'en font pas partie** : le dossier [`identite_visuelle/`](identite_visuelle/README.md) suit sa [charte d'utilisation](identite_visuelle/CHARTE_UTILISATION.md).
+La licence couvre tout le dépôt : le modèle, les codes, les icônes, les exemples, les outils, les documents, le logo et les badges. Ce que veut dire chaque badge est écrit dans la [charte d'utilisation](identite_visuelle/CHARTE_UTILISATION.md).
 
 ## Auteur
 
