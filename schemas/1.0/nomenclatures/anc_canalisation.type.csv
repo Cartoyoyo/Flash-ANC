@@ -1,0 +1,12 @@
+﻿code;libelle
+eaux_usees;Canalisation EU
+eaux_pluviales;Canalisation EP
+non_precise;Canalisation (sans précision)
+tranchee_drainante;Tranchée drainante
+drain_ep;Drain EP
+epandage_ep;Épandage EP
+tranchee_filtrante_traitement;Tranchée filtrante de traitement (épandage)
+tranchee_filtrante;Tranchée filtrante
+ventilation;Conduite de ventilation
+gaine_electrique;Gaine électrique
+gaine_alimentation;Gaine d'alimentation

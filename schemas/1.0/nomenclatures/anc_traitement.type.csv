@@ -1,0 +1,21 @@
+﻿code;libelle
+tranchees_epandage;Tranchées d'épandage
+lit_epandage;Lit d'épandage
+epandage_non_precise;Épandage
+filtre_sable_vertical_draine;Filtre à sable vertical drainé (FSVD)
+filtre_sable_vertical_non_draine;Filtre à sable vertical non drainé (FSVND)
+filtre_sable_horizontal_draine;Filtre à sable horizontal drainé (FSHD)
+filtre_sable_horizontal;Filtre à sable horizontal (FSH)
+filtre_sable_septodiffuseurs;Filtre à sable par septodiffuseurs
+septodiffuseurs;Septodiffuseurs
+filtre_zeolite;Filtre à zéolite
+tertre_draine;Tertre drainé
+tertre_infiltration;Tertre non drainé / d'infiltration
+drains;Drains
+patte_d_araignee;Patte d'araignée
+filtre_epurateur;Filtre épurateur
+filtre_epurateur_cheminement;Filtre épurateur à cheminement
+filtre_bacterien;Filtre bactérien
+filtre_cheminement_lent;Filtre à cheminement lent
+plateau_bacterien;Plateau bactérien
+plateau_absorbant;Plateau absorbant

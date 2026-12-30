@@ -1,0 +1,28 @@
+﻿fichier;outil;xsd;message
+tests/valides/une_filiere_seule.gml;accepte;accepte;
+tests/valides/une_filiere_complete.gml;accepte;accepte;
+tests/valides/une_filiere_complete.gpkg;accepte;-;
+exemples/gml/flash_anc_exemple.gml;accepte;accepte;
+exemples/geopackage/flash_anc_exemple.gpkg;accepte;-;
+exemples/geopackage/flash_anc_demonstration.gpkg;accepte;-;
+tests/invalides/organisme_absent.gml;refuse;refuse;organisme manque
+tests/invalides/code_inconnu.gml;refuse;refuse;code inconnu
+tests/invalides/date_impossible.gml;refuse;refuse;date
+tests/invalides/insee_faux.gml;refuse;refuse;INSEE
+tests/invalides/organisme_vide.gml;refuse;refuse;organisme manque
+tests/invalides/nature_plan_inconnue.gml;refuse;refuse;code inconnu
+tests/invalides/nombre_negatif.gml;refuse;refuse;impossible
+tests/invalides/unite_absente.gml;refuse;refuse;
+tests/invalides/lien_absent.gml;refuse;accepte;objet absent
+tests/invalides/lien_vers_conduite.gml;refuse;accepte;mauvais type
+tests/invalides/identifiant_double.gml;refuse;refuse;
+tests/invalides/contour_ouvert.gml;refuse;accepte;
+tests/invalides/hors_lambert_93.gml;refuse;accepte;Lambert 93
+tests/invalides/version_2_0.gml;refuse;refuse;mettez-les à jour
+tests/invalides/doctype.gml;refuse;-;
+tests/compatibilite/version_0_1.gml;accepte;-;
+tests/compatibilite/version_0_2.gml;accepte;-;
+tests/compatibilite/version_0_3.gml;accepte;-;
+tests/compatibilite/futur_1_9.gml;accepte;-;plus récente
+tests/compatibilite/futur_1_9.gpkg;accepte;-;plus récente
+tests/compatibilite/futur_2_0.gpkg;refuse;-;mettez-les à jour

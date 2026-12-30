@@ -1,0 +1,17 @@
+﻿code;libelle
+visite;Regard
+controle;Regard de contrôle
+repartition;Regard de répartition
+bouclage;Regard de bouclage
+collecte;Regard de collecte
+prelevement;Regard de prélèvement
+te_visite;Té de visite
+descente_toiture;Descente de toiture (DC)
+siphon;Siphon
+siphon_sol;Siphon de sol
+grille;Grille / avaloir EP
+caniveau;Caniveau (grille à lamelles)
+collecteur_pluvial;Collecteur / caniveau pluvial
+vanne;Vanne bidirectionnelle
+pompe_relevage;Pompe de relevage
+chasse_auget;Chasse à auget
