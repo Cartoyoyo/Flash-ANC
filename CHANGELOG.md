@@ -8,6 +8,7 @@
 - **Outils et schéma alignés et plus stricts** ; un export qui serait refusé à la relecture est refusé tout de suite.
 - **Anciens fichiers** : un fichier ne supprime que ce que sa version sait décrire.
 - **Essais de conformité** publiés.
+- **Une définition par type** dans le dictionnaire ; huit restent à préciser.
 - Icônes revues.
 
 ## Versions du format

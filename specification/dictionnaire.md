@@ -25,6 +25,11 @@ Tout ce qui est dessiné n'est pas un ouvrage d'assainissement.
 
 101 types : 67 ouvrages et 23 éléments autour de l'installation avec une icône, et 11 conduites avec un trait. Les icônes sont des plans simplifiés, presque toujours vus de dessus.
 
+La **définition** dit ce que désigne le code. Elle ne dit pas si l'ouvrage est conforme.
+
+> [!NOTE]
+> Huit types restent **à préciser** : `filtre_pra`, `filtre_epurateur`, `filtre_epurateur_cheminement`, `filtre_bacterien`, `filtre_cheminement_lent`, `plateau_bacterien`, `plateau_absorbant` et `priorite`. Les définitions marquées « à confirmer » attendent aussi un avis.
+
 La dernière colonne donne la **classe StaR-Elec** la plus proche. Elle sert à structurer les données. Elle ne veut pas dire que l'ouvrage est électrique.
 
 - `Conteneur` : une enveloppe placée par son centre, comme une fosse ou un filtre.
@@ -39,165 +44,165 @@ Cliquez sur une famille pour l'ouvrir.
 <details>
 <summary><b>Conduites</b> · <code>anc_canalisation</code> · 11 types</summary>
 
-| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |
-|:---:|---|---|---:|---|
-| <img src="../symbologie/apercu/conduites__eaux_usees.png" height="24" alt=""> | Canalisation EU | `eaux_usees` | trait | `Cheminement` |
-| <img src="../symbologie/apercu/conduites__eaux_pluviales.png" height="24" alt=""> | Canalisation EP | `eaux_pluviales` | trait | `Cheminement` |
-| <img src="../symbologie/apercu/conduites__non_precise.png" height="24" alt=""> | Canalisation (sans précision) | `non_precise` | trait | `Cheminement` |
-| <img src="../symbologie/apercu/conduites__tranchee_drainante.png" height="24" alt=""> | Tranchée drainante | `tranchee_drainante` | trait | `Cheminement` |
-| <img src="../symbologie/apercu/conduites__drain_ep.png" height="24" alt=""> | Drain EP | `drain_ep` | trait | `Cheminement` |
-| <img src="../symbologie/apercu/conduites__epandage_ep.png" height="24" alt=""> | Épandage EP | `epandage_ep` | trait | `Cheminement` |
-| <img src="../symbologie/apercu/conduites__tranchee_filtrante_traitement.png" height="24" alt=""> | Tranchée filtrante de traitement (épandage) | `tranchee_filtrante_traitement` | trait | propre à l'ANC |
-| <img src="../symbologie/apercu/conduites__tranchee_filtrante.png" height="24" alt=""> | Tranchée filtrante | `tranchee_filtrante` | trait | propre à l'ANC |
-| <img src="../symbologie/apercu/conduites__ventilation.png" height="24" alt=""> | Conduite de ventilation | `ventilation` | trait | `Cheminement` |
-| <img src="../symbologie/apercu/conduites__gaine_electrique.png" height="24" alt=""> | Gaine électrique | `gaine_electrique` | trait | `Fourreau` |
-| <img src="../symbologie/apercu/conduites__gaine_alimentation.png" height="24" alt=""> | Gaine d'alimentation | `gaine_alimentation` | trait | `Fourreau` |
+| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |
+|:---:|---|---|---|---:|---|
+| <img src="../symbologie/apercu/conduites__eaux_usees.png" height="24" alt=""> | Canalisation EU | Tuyau qui transporte des eaux usées. | `eaux_usees` | trait | `Cheminement` |
+| <img src="../symbologie/apercu/conduites__eaux_pluviales.png" height="24" alt=""> | Canalisation EP | Tuyau qui transporte des eaux de pluie. | `eaux_pluviales` | trait | `Cheminement` |
+| <img src="../symbologie/apercu/conduites__non_precise.png" height="24" alt=""> | Canalisation (sans précision) | Tuyau dont on ne sait pas quelles eaux il transporte. | `non_precise` | trait | `Cheminement` |
+| <img src="../symbologie/apercu/conduites__tranchee_drainante.png" height="24" alt=""> | Tranchée drainante | Tranchée avec un drain qui capte l'eau du sol pour l'éloigner (à confirmer). | `tranchee_drainante` | trait | `Cheminement` |
+| <img src="../symbologie/apercu/conduites__drain_ep.png" height="24" alt=""> | Drain EP | Tuyau percé qui recueille des eaux de pluie ou de drainage. | `drain_ep` | trait | `Cheminement` |
+| <img src="../symbologie/apercu/conduites__epandage_ep.png" height="24" alt=""> | Épandage EP | Tuyau percé qui infiltre des eaux de pluie dans le sol. | `epandage_ep` | trait | `Cheminement` |
+| <img src="../symbologie/apercu/conduites__tranchee_filtrante_traitement.png" height="24" alt=""> | Tranchée filtrante de traitement (épandage) | Branche d'un épandage : un tuyau percé dans une tranchée de graviers, où le sol traite les eaux prétraitées. | `tranchee_filtrante_traitement` | trait | propre à l'ANC |
+| <img src="../symbologie/apercu/conduites__tranchee_filtrante.png" height="24" alt=""> | Tranchée filtrante | Tranchée garnie de matériaux où des eaux filtrent, sans dire si elle traite des eaux usées (à confirmer). | `tranchee_filtrante` | trait | propre à l'ANC |
+| <img src="../symbologie/apercu/conduites__ventilation.png" height="24" alt=""> | Conduite de ventilation | Tuyau qui transporte l'air et les gaz, pas l'eau. | `ventilation` | trait | `Cheminement` |
+| <img src="../symbologie/apercu/conduites__gaine_electrique.png" height="24" alt=""> | Gaine électrique | Gaine qui protège un câble électrique. | `gaine_electrique` | trait | `Fourreau` |
+| <img src="../symbologie/apercu/conduites__gaine_alimentation.png" height="24" alt=""> | Gaine d'alimentation | Gaine qui protège ce qui alimente un ouvrage, par exemple un tuyau d'air (à confirmer). | `gaine_alimentation` | trait | `Fourreau` |
 
 </details>
 
 <details>
 <summary><b>Regards et relevage</b> · <code>anc_regard</code> · 16 types</summary>
 
-| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |
-|:---:|---|---|---:|---|
-| <img src="../symbologie/apercu/regard__visite.png" height="40" alt=""> | Regard | `visite` | 1,5 m | `Regard` |
-| <img src="../symbologie/apercu/regard__controle.png" height="40" alt=""> | Regard de contrôle | `controle` | 1,5 m | `Regard` |
-| <img src="../symbologie/apercu/regard__repartition.png" height="40" alt=""> | Regard de répartition | `repartition` | 1,5 m | `Regard` |
-| <img src="../symbologie/apercu/regard__bouclage.png" height="40" alt=""> | Regard de bouclage | `bouclage` | 1,5 m | `Regard` |
-| <img src="../symbologie/apercu/regard__collecte.png" height="40" alt=""> | Regard de collecte | `collecte` | 1,5 m | `Regard` |
-| <img src="../symbologie/apercu/regard__prelevement.png" height="40" alt=""> | Regard de prélèvement | `prelevement` | 1,5 m | `Regard` |
-| <img src="../symbologie/apercu/regard__te_visite.png" height="40" alt=""> | Té de visite | `te_visite` | 2,0 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/regard__descente_toiture.png" height="40" alt=""> | Descente de toiture (DC) | `descente_toiture` | 2,0 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/regard__siphon.png" height="40" alt=""> | Siphon | `siphon` | 1,5 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/regard__siphon_sol.png" height="40" alt=""> | Siphon de sol | `siphon_sol` | 1,5 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/regard__grille.png" height="40" alt=""> | Grille / avaloir EP | `grille` | 1,5 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/regard__caniveau.png" height="40" alt=""> | Caniveau (grille à lamelles) | `caniveau` | 3,51 m | `Cheminement` |
-| <img src="../symbologie/apercu/regard__collecteur_pluvial.png" height="40" alt=""> | Collecteur / caniveau pluvial | `collecteur_pluvial` | 2,0 m | `Cheminement` |
-| <img src="../symbologie/apercu/regard__vanne.png" height="40" alt=""> | Vanne bidirectionnelle | `vanne` | 1,5 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/regard__pompe_relevage.png" height="40" alt=""> | Pompe de relevage | `pompe_relevage` | 2,0 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/regard__chasse_auget.png" height="40" alt=""> | Chasse à auget | `chasse_auget` | 2,66 m | `Conteneur` |
+| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |
+|:---:|---|---|---|---:|---|
+| <img src="../symbologie/apercu/regard__visite.png" height="40" alt=""> | Regard | Accès à la canalisation, pour la voir et l'entretenir. | `visite` | 1,5 m | `Regard` |
+| <img src="../symbologie/apercu/regard__controle.png" height="40" alt=""> | Regard de contrôle | Regard placé pour vérifier l'écoulement et l'état de l'eau. | `controle` | 1,5 m | `Regard` |
+| <img src="../symbologie/apercu/regard__repartition.png" height="40" alt=""> | Regard de répartition | Regard qui partage l'eau entre plusieurs tuyaux. | `repartition` | 1,5 m | `Regard` |
+| <img src="../symbologie/apercu/regard__bouclage.png" height="40" alt=""> | Regard de bouclage | Regard au bout d'un épandage, qui relie les drains entre eux. | `bouclage` | 1,5 m | `Regard` |
+| <img src="../symbologie/apercu/regard__collecte.png" height="40" alt=""> | Regard de collecte | Regard qui réunit plusieurs arrivées en une seule sortie. | `collecte` | 1,5 m | `Regard` |
+| <img src="../symbologie/apercu/regard__prelevement.png" height="40" alt=""> | Regard de prélèvement | Regard prévu pour prélever un échantillon d'eau. | `prelevement` | 1,5 m | `Regard` |
+| <img src="../symbologie/apercu/regard__te_visite.png" height="40" alt=""> | Té de visite | Raccord en T avec un bouchon, pour curer la canalisation. | `te_visite` | 2,0 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/regard__descente_toiture.png" height="40" alt=""> | Descente de toiture (DC) | Pied de gouttière : là où les eaux du toit entrent dans le réseau. | `descente_toiture` | 2,0 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/regard__siphon.png" height="40" alt=""> | Siphon | Coude qui garde de l'eau pour bloquer les odeurs. | `siphon` | 1,5 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/regard__siphon_sol.png" height="40" alt=""> | Siphon de sol | Évacuation au sol avec une garde d'eau contre les odeurs. | `siphon_sol` | 1,5 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/regard__grille.png" height="40" alt=""> | Grille / avaloir EP | Ouverture grillagée qui recueille les eaux de pluie au sol. | `grille` | 1,5 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/regard__caniveau.png" height="40" alt=""> | Caniveau (grille à lamelles) | Canal ouvert, couvert d'une grille à lamelles, qui recueille les eaux sur sa longueur. | `caniveau` | 3,51 m | `Cheminement` |
+| <img src="../symbologie/apercu/regard__collecteur_pluvial.png" height="40" alt=""> | Collecteur / caniveau pluvial | Caniveau ou ouvrage qui rassemble les eaux de pluie, sans préciser de grille. | `collecteur_pluvial` | 2,0 m | `Cheminement` |
+| <img src="../symbologie/apercu/regard__vanne.png" height="40" alt=""> | Vanne bidirectionnelle | Vanne qui envoie l'eau vers l'une ou l'autre de deux sorties. | `vanne` | 1,5 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/regard__pompe_relevage.png" height="40" alt=""> | Pompe de relevage | Poste avec une pompe qui remonte les eaux. | `pompe_relevage` | 2,0 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/regard__chasse_auget.png" height="40" alt=""> | Chasse à auget | Bac qui retient l'eau puis la libère d'un coup, pour la répartir. | `chasse_auget` | 2,66 m | `Conteneur` |
 
 </details>
 
 <details>
 <summary><b>Évacuation</b> · <code>anc_evacuation</code> · 9 types</summary>
 
-| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |
-|:---:|---|---|---:|---|
-| <img src="../symbologie/apercu/evacuation__rejet.png" height="40" alt=""> | Rejet | `rejet` | 2,0 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/evacuation__puits_infiltration.png" height="40" alt=""> | Puits d'infiltration | `puits_infiltration` | 2,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/evacuation__puits_perdu.png" height="40" alt=""> | Puits perdu | `puits_perdu` | 2,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/evacuation__puits_pluvial.png" height="40" alt=""> | Puits perdu eaux pluviales | `puits_pluvial` | 2,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/evacuation__tranchees_infiltration.png" height="40" alt=""> | Tranchées d'infiltration | `tranchees_infiltration` | 17,23 m | `Conteneur` |
-| <img src="../symbologie/apercu/evacuation__lit_infiltration.png" height="40" alt=""> | Lit d'infiltration | `lit_infiltration` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/evacuation__zone_infiltration.png" height="40" alt=""> | Zone d'infiltration | `zone_infiltration` | 2,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/evacuation__infiltration_graviers.png" height="40" alt=""> | Infiltration par graviers / galets | `infiltration_graviers` | 2,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/evacuation__en_attente.png" height="40" alt=""> | Évacuation en attente | `en_attente` | 2,0 m | propre à l'ANC |
+| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |
+|:---:|---|---|---|---:|---|
+| <img src="../symbologie/apercu/evacuation__rejet.png" height="40" alt=""> | Rejet | Point où les eaux quittent l'installation vers la surface : fossé, cours d'eau ou réseau pluvial. | `rejet` | 2,0 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/evacuation__puits_infiltration.png" height="40" alt=""> | Puits d'infiltration | Puits construit qui fait passer des eaux traitées à travers un sol peu perméable vers une couche perméable. | `puits_infiltration` | 2,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/evacuation__puits_perdu.png" height="40" alt=""> | Puits perdu | Puits ou trou, souvent ancien, où des eaux se perdent dans le sol sans ouvrage d'infiltration conçu pour cela. | `puits_perdu` | 2,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/evacuation__puits_pluvial.png" height="40" alt=""> | Puits perdu eaux pluviales | Puits perdu qui ne reçoit que des eaux de pluie. | `puits_pluvial` | 2,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/evacuation__tranchees_infiltration.png" height="40" alt=""> | Tranchées d'infiltration | Tranchées qui évacuent dans le sol des eaux déjà traitées. Elles ne servent pas au traitement. | `tranchees_infiltration` | 17,23 m | `Conteneur` |
+| <img src="../symbologie/apercu/evacuation__lit_infiltration.png" height="40" alt=""> | Lit d'infiltration | Surface creusée et garnie qui évacue dans le sol des eaux déjà traitées. | `lit_infiltration` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/evacuation__zone_infiltration.png" height="40" alt=""> | Zone d'infiltration | Zone où des eaux s'infiltrent, sans ouvrage précisé. | `zone_infiltration` | 2,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/evacuation__infiltration_graviers.png" height="40" alt=""> | Infiltration par graviers / galets | Massif de graviers ou de galets où des eaux s'infiltrent. | `infiltration_graviers` | 2,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/evacuation__en_attente.png" height="40" alt=""> | Évacuation en attente | Sortie pas encore raccordée à une évacuation. | `en_attente` | 2,0 m | propre à l'ANC |
 
 </details>
 
 <details>
 <summary><b>Ventilation</b> · <code>anc_ventilation</code> · 3 types</summary>
 
-| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |
-|:---:|---|---|---:|---|
-| <img src="../symbologie/apercu/ventilation__primaire.png" height="40" alt=""> | Ventilation primaire | `primaire` | 1,18 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/ventilation__secondaire.png" height="40" alt=""> | Ventilation secondaire | `secondaire` | 1,18 m | `NoeudReseau` |
-| <img src="../symbologie/apercu/ventilation__epandage_ou_autre.png" height="40" alt=""> | Ventilation (épandage ou autre) | `epandage_ou_autre` | 1,18 m | `NoeudReseau` |
+| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |
+|:---:|---|---|---|---:|---|
+| <img src="../symbologie/apercu/ventilation__primaire.png" height="40" alt=""> | Ventilation primaire | Arrivée d'air : le tuyau d'évacuation de la maison prolongé à l'air libre. | `primaire` | 1,18 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/ventilation__secondaire.png" height="40" alt=""> | Ventilation secondaire | Sortie des gaz de la fosse, en hauteur, souvent avec un extracteur. | `secondaire` | 1,18 m | `NoeudReseau` |
+| <img src="../symbologie/apercu/ventilation__epandage_ou_autre.png" height="40" alt=""> | Ventilation (épandage ou autre) | Aération d'un épandage ou d'un autre ouvrage que la fosse. | `epandage_ou_autre` | 1,18 m | `NoeudReseau` |
 
 </details>
 
 <details>
 <summary><b>Prétraitement</b> · <code>anc_pretraitement</code> · 15 types</summary>
 
-| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |
-|:---:|---|---|---:|---|
-| <img src="../symbologie/apercu/pretraitement__fosse_toutes_eaux.png" height="40" alt=""> | Fosse toutes eaux (FTE) | `fosse_toutes_eaux` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__fosse_toutes_eaux_prefiltre.png" height="40" alt=""> | FTE avec préfiltre incorporé | `fosse_toutes_eaux_prefiltre` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__fosse_toutes_eaux_decolloideur.png" height="40" alt=""> | FTE avec décolloïdeur | `fosse_toutes_eaux_decolloideur` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__fosse_septique.png" height="40" alt=""> | Fosse septique | `fosse_septique` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__fosse_etanche.png" height="40" alt=""> | Fosse étanche | `fosse_etanche` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__fosse_artisanale.png" height="40" alt=""> | Fosse artisanale | `fosse_artisanale` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__fosse_non_precisee.png" height="40" alt=""> | Fosse (sans précision) | `fosse_non_precisee` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__decanteur_digesteur.png" height="40" alt=""> | Décanteur-digesteur | `decanteur_digesteur` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__bac_decantation.png" height="40" alt=""> | Bac de décantation | `bac_decantation` | 3,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__bac_a_graisse.png" height="40" alt=""> | Bac à graisse | `bac_a_graisse` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__debourbeur.png" height="40" alt=""> | Débourbeur | `debourbeur` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__separateur_hydrocarbure.png" height="40" alt=""> | Séparateur à hydrocarbures | `separateur_hydrocarbure` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__prefiltre.png" height="40" alt=""> | Préfiltre | `prefiltre` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__filtre_pouzzolane.png" height="40" alt=""> | Filtre à pouzzolane | `filtre_pouzzolane` | 3,43 m | `Conteneur` |
-| <img src="../symbologie/apercu/pretraitement__filtre_pra.png" height="40" alt=""> | Filtre « PRA » | `filtre_pra` | 3,33 m | `Conteneur` |
+| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |
+|:---:|---|---|---|---:|---|
+| <img src="../symbologie/apercu/pretraitement__fosse_toutes_eaux.png" height="40" alt=""> | Fosse toutes eaux (FTE) | Cuve qui reçoit toutes les eaux usées de la maison : les matières se déposent et commencent à se dégrader. | `fosse_toutes_eaux` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__fosse_toutes_eaux_prefiltre.png" height="40" alt=""> | FTE avec préfiltre incorporé | Fosse toutes eaux avec un préfiltre dans la même cuve. | `fosse_toutes_eaux_prefiltre` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__fosse_toutes_eaux_decolloideur.png" height="40" alt=""> | FTE avec décolloïdeur | Fosse toutes eaux avec, dans la même cuve, un compartiment qui retient les particules fines. | `fosse_toutes_eaux_decolloideur` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__fosse_septique.png" height="40" alt=""> | Fosse septique | Cuve qui reçoit seulement les eaux des WC. | `fosse_septique` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__fosse_etanche.png" height="40" alt=""> | Fosse étanche | Cuve sans sortie : elle stocke les eaux jusqu'à la vidange. | `fosse_etanche` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__fosse_artisanale.png" height="40" alt=""> | Fosse artisanale | Fosse construite sur place, hors d'une fabrication en série. | `fosse_artisanale` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__fosse_non_precisee.png" height="40" alt=""> | Fosse (sans précision) | Fosse dont on ne connaît pas le type. | `fosse_non_precisee` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__decanteur_digesteur.png" height="40" alt=""> | Décanteur-digesteur | Ouvrage à deux étages : les matières se déposent en haut et se dégradent en bas. | `decanteur_digesteur` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__bac_decantation.png" height="40" alt=""> | Bac de décantation | Cuve où les matières lourdes se déposent. | `bac_decantation` | 3,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__bac_a_graisse.png" height="40" alt=""> | Bac à graisse | Cuve qui retient les graisses des eaux de cuisine ou de ménage. | `bac_a_graisse` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__debourbeur.png" height="40" alt=""> | Débourbeur | Cuve qui retient les boues et les sables avant un autre ouvrage. | `debourbeur` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__separateur_hydrocarbure.png" height="40" alt=""> | Séparateur à hydrocarbures | Cuve qui sépare les huiles et les carburants de l'eau. | `separateur_hydrocarbure` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__prefiltre.png" height="40" alt=""> | Préfiltre | Filtre placé après la fosse, qui retient les matières encore en suspension. | `prefiltre` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__filtre_pouzzolane.png" height="40" alt=""> | Filtre à pouzzolane | Filtre garni de pouzzolane, une roche volcanique, qui retient les matières en suspension. | `filtre_pouzzolane` | 3,43 m | `Conteneur` |
+| <img src="../symbologie/apercu/pretraitement__filtre_pra.png" height="40" alt=""> | Filtre « PRA » | À préciser. | `filtre_pra` | 3,33 m | `Conteneur` |
 
 </details>
 
 <details>
 <summary><b>Traitement</b> · <code>anc_traitement</code> · 20 types</summary>
 
-| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |
-|:---:|---|---|---:|---|
-| <img src="../symbologie/apercu/traitement__tranchees_epandage.png" height="40" alt=""> | Tranchées d'épandage | `tranchees_epandage` | 17,23 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__lit_epandage.png" height="40" alt=""> | Lit d'épandage | `lit_epandage` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__epandage_non_precise.png" height="40" alt=""> | Épandage | `epandage_non_precise` | 17,05 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_sable_vertical_draine.png" height="40" alt=""> | Filtre à sable vertical drainé (FSVD) | `filtre_sable_vertical_draine` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_sable_vertical_non_draine.png" height="40" alt=""> | Filtre à sable vertical non drainé (FSVND) | `filtre_sable_vertical_non_draine` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_sable_horizontal_draine.png" height="40" alt=""> | Filtre à sable horizontal drainé (FSHD) | `filtre_sable_horizontal_draine` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_sable_horizontal.png" height="40" alt=""> | Filtre à sable horizontal (FSH) | `filtre_sable_horizontal` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_sable_septodiffuseurs.png" height="40" alt=""> | Filtre à sable par septodiffuseurs | `filtre_sable_septodiffuseurs` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__septodiffuseurs.png" height="40" alt=""> | Septodiffuseurs | `septodiffuseurs` | 4,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_zeolite.png" height="40" alt=""> | Filtre à zéolite | `filtre_zeolite` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__tertre_draine.png" height="40" alt=""> | Tertre drainé | `tertre_draine` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__tertre_infiltration.png" height="40" alt=""> | Tertre non drainé / d'infiltration | `tertre_infiltration` | 8,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__drains.png" height="40" alt=""> | Drains | `drains` | 22,7 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__patte_d_araignee.png" height="40" alt=""> | Patte d'araignée | `patte_d_araignee` | 22,72 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_epurateur.png" height="40" alt=""> | Filtre épurateur | `filtre_epurateur` | 3,65 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_epurateur_cheminement.png" height="40" alt=""> | Filtre épurateur à cheminement | `filtre_epurateur_cheminement` | 3,21 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_bacterien.png" height="40" alt=""> | Filtre bactérien | `filtre_bacterien` | 3,21 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__filtre_cheminement_lent.png" height="40" alt=""> | Filtre à cheminement lent | `filtre_cheminement_lent` | 3,44 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__plateau_bacterien.png" height="40" alt=""> | Plateau bactérien | `plateau_bacterien` | 3,0 m | `Conteneur` |
-| <img src="../symbologie/apercu/traitement__plateau_absorbant.png" height="40" alt=""> | Plateau absorbant | `plateau_absorbant` | 5,67 m | `Conteneur` |
+| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |
+|:---:|---|---|---|---:|---|
+| <img src="../symbologie/apercu/traitement__tranchees_epandage.png" height="40" alt=""> | Tranchées d'épandage | Tranchées avec des tuyaux percés, où le sol en place traite les eaux prétraitées. | `tranchees_epandage` | 17,23 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__lit_epandage.png" height="40" alt=""> | Lit d'épandage | Surface d'un seul tenant avec des tuyaux percés, où le sol en place traite les eaux prétraitées. | `lit_epandage` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__epandage_non_precise.png" height="40" alt=""> | Épandage | Épandage dans le sol, sans savoir s'il est en tranchées ou en lit. | `epandage_non_precise` | 17,05 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_sable_vertical_draine.png" height="40" alt=""> | Filtre à sable vertical drainé (FSVD) | Massif de sable traversé de haut en bas  | `filtre_sable_vertical_draine` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_sable_vertical_non_draine.png" height="40" alt=""> | Filtre à sable vertical non drainé (FSVND) | Massif de sable traversé de haut en bas  | `filtre_sable_vertical_non_draine` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_sable_horizontal_draine.png" height="40" alt=""> | Filtre à sable horizontal drainé (FSHD) | Massif que l'eau traverse à l'horizontale, avec reprise de l'eau traitée en sortie. | `filtre_sable_horizontal_draine` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_sable_horizontal.png" height="40" alt=""> | Filtre à sable horizontal (FSH) | Massif que l'eau traverse à l'horizontale, sans préciser s'il est drainé. | `filtre_sable_horizontal` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_sable_septodiffuseurs.png" height="40" alt=""> | Filtre à sable par septodiffuseurs | Septodiffuseurs posés sur un lit de sable. | `filtre_sable_septodiffuseurs` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__septodiffuseurs.png" height="40" alt=""> | Septodiffuseurs | Éléments préfabriqués creux qui répartissent l'eau sur la surface d'infiltration. | `septodiffuseurs` | 4,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_zeolite.png" height="40" alt=""> | Filtre à zéolite | Massif de zéolite, une roche poreuse, dans une cuve étanche. | `filtre_zeolite` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__tertre_draine.png" height="40" alt=""> | Tertre drainé | Filtre à sable surélevé au-dessus du sol, avec reprise de l'eau traitée. | `tertre_draine` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__tertre_infiltration.png" height="40" alt=""> | Tertre non drainé / d'infiltration | Filtre à sable surélevé au-dessus du sol, d'où l'eau s'infiltre dans le sol. | `tertre_infiltration` | 8,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__drains.png" height="40" alt=""> | Drains | Drains repérés ou supposés, sans pouvoir dire quel dispositif ils forment (à confirmer). | `drains` | 22,7 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__patte_d_araignee.png" height="40" alt=""> | Patte d'araignée | Drains disposés en éventail à partir d'un même point. | `patte_d_araignee` | 22,72 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_epurateur.png" height="40" alt=""> | Filtre épurateur | À préciser. | `filtre_epurateur` | 3,65 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_epurateur_cheminement.png" height="40" alt=""> | Filtre épurateur à cheminement | À préciser. | `filtre_epurateur_cheminement` | 3,21 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_bacterien.png" height="40" alt=""> | Filtre bactérien | À préciser. | `filtre_bacterien` | 3,21 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__filtre_cheminement_lent.png" height="40" alt=""> | Filtre à cheminement lent | À préciser. | `filtre_cheminement_lent` | 3,44 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__plateau_bacterien.png" height="40" alt=""> | Plateau bactérien | À préciser. | `plateau_bacterien` | 3,0 m | `Conteneur` |
+| <img src="../symbologie/apercu/traitement__plateau_absorbant.png" height="40" alt=""> | Plateau absorbant | À préciser. | `plateau_absorbant` | 5,67 m | `Conteneur` |
 
 </details>
 
 <details>
 <summary><b>Dispositifs agréés</b> · <code>anc_dispositif_agree</code> · 4 types</summary>
 
-| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |
-|:---:|---|---|---:|---|
-| <img src="../symbologie/apercu/agree__microstation.png" height="40" alt=""> | Micro-station | `microstation` | 6,25 m | `Conteneur` + `Materiel` |
-| <img src="../symbologie/apercu/agree__filtre_compact.png" height="40" alt=""> | Filtre compact | `filtre_compact` | 5,8 m | `Conteneur` + `Materiel` |
-| <img src="../symbologie/apercu/agree__filtre_coco.png" height="40" alt=""> | Filtre à coco | `filtre_coco` | 5,8 m | `Conteneur` + `Materiel` |
-| <img src="../symbologie/apercu/agree__filtre_plante.png" height="40" alt=""> | Filtre planté | `filtre_plante` | 8,0 m | `Conteneur` + `Materiel` |
+| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |
+|:---:|---|---|---|---:|---|
+| <img src="../symbologie/apercu/agree__microstation.png" height="40" alt=""> | Micro-station | Appareil compact où des bactéries traitent l'eau dans une cuve, le plus souvent avec de l'air injecté. | `microstation` | 6,25 m | `Conteneur` + `Materiel` |
+| <img src="../symbologie/apercu/agree__filtre_compact.png" height="40" alt=""> | Filtre compact | Cuve avec un matériau filtrant que l'eau traverse, sur une petite surface. | `filtre_compact` | 5,8 m | `Conteneur` + `Materiel` |
+| <img src="../symbologie/apercu/agree__filtre_coco.png" height="40" alt=""> | Filtre à coco | Filtre compact garni de fibres de coco. | `filtre_coco` | 5,8 m | `Conteneur` + `Materiel` |
+| <img src="../symbologie/apercu/agree__filtre_plante.png" height="40" alt=""> | Filtre planté | Bassins garnis de graviers et plantés, que l'eau traverse. | `filtre_plante` | 8,0 m | `Conteneur` + `Materiel` |
 
 </details>
 
 <details>
 <summary><b>Autour de l'installation</b> · <code>anc_environnement</code> · 23 types</summary>
 
-| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |
-|:---:|---|---|---:|---|
-| <img src="../symbologie/apercu/environnement__habitation.png" height="40" alt=""> | Habitation | `habitation` | 17,05 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__mobile_home.png" height="40" alt=""> | Mobil-home | `mobile_home` | 10,64 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__puits.png" height="40" alt=""> | Puits | `puits` | 2,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__source.png" height="40" alt=""> | Source | `source` | 1,7 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__mare.png" height="40" alt=""> | Mare | `mare` | 8,06 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__piscine.png" height="40" alt=""> | Piscine | `piscine` | 10,07 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__citerne_ep.png" height="40" alt=""> | Citerne / récupération d'eau pluviale | `citerne_ep` | 1,73 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__reserve_d_eau.png" height="40" alt=""> | Réserve d'eau | `reserve_d_eau` | 2,39 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__retention_ep.png" height="40" alt=""> | Rétention EP | `retention_ep` | 3,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__fosse_a_purin.png" height="40" alt=""> | Fosse à purin | `fosse_a_purin` | 3,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__aire_compostage.png" height="40" alt=""> | Aire de compostage | `aire_compostage` | 3,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__arbre.png" height="40" alt=""> | Arbre | `arbre` | 4,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__wc.png" height="40" alt=""> | WC | `wc` | 1,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__wc_exterieur_chimique.png" height="40" alt=""> | WC extérieur / chimique | `wc_exterieur_chimique` | 1,5 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__toilette_seche.png" height="40" alt=""> | Toilette sèche | `toilette_seche` | 1,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__douche.png" height="40" alt=""> | Douche | `douche` | 1,5 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__baignoire.png" height="40" alt=""> | Baignoire | `baignoire` | 1,93 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__sanibroyeur.png" height="40" alt=""> | Sanibroyeur | `sanibroyeur` | 1,5 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__evier.png" height="40" alt=""> | Évier | `evier` | 2,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__lave_linge.png" height="40" alt=""> | Lave-linge | `lave_linge` | 2,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__sens_ecoulement.png" height="40" alt=""> | Sens de l'écoulement | `sens_ecoulement` | 0,6 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__traces_eu.png" height="40" alt=""> | Traces EU | `traces_eu` | 2,0 m | propre à l'ANC |
-| <img src="../symbologie/apercu/environnement__priorite.png" height="40" alt=""> | Priorité 1 | `priorite` | 2,0 m | propre à l'ANC |
+| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |
+|:---:|---|---|---|---:|---|
+| <img src="../symbologie/apercu/environnement__habitation.png" height="40" alt=""> | Habitation | Bâtiment d'habitation. | `habitation` | 17,05 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__mobile_home.png" height="40" alt=""> | Mobil-home | Habitation mobile installée sur le terrain. | `mobile_home` | 10,64 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__puits.png" height="40" alt=""> | Puits | Puits qui fournit de l'eau. | `puits` | 2,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__source.png" height="40" alt=""> | Source | Arrivée d'eau naturelle. | `source` | 1,7 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__mare.png" height="40" alt=""> | Mare | Étendue d'eau dormante de petite taille. | `mare` | 8,06 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__piscine.png" height="40" alt=""> | Piscine | Bassin de baignade. | `piscine` | 10,07 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__citerne_ep.png" height="40" alt=""> | Citerne / récupération d'eau pluviale | Cuve qui stocke les eaux de pluie pour les réutiliser. | `citerne_ep` | 1,73 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__reserve_d_eau.png" height="40" alt=""> | Réserve d'eau | Cuve ou bassin qui stocke de l'eau, sans préciser son origine. | `reserve_d_eau` | 2,39 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__retention_ep.png" height="40" alt=""> | Rétention EP | Ouvrage qui retient les eaux de pluie puis les laisse partir lentement. | `retention_ep` | 3,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__fosse_a_purin.png" height="40" alt=""> | Fosse à purin | Fosse qui stocke les effluents d'élevage. | `fosse_a_purin` | 3,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__aire_compostage.png" height="40" alt=""> | Aire de compostage | Emplacement où l'on composte. | `aire_compostage` | 3,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__arbre.png" height="40" alt=""> | Arbre | Arbre proche de l'installation. | `arbre` | 4,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__wc.png" height="40" alt=""> | WC | Toilettes avec chasse d'eau. | `wc` | 1,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__wc_exterieur_chimique.png" height="40" alt=""> | WC extérieur / chimique | Toilettes hors de la maison, ou à produit chimique. | `wc_exterieur_chimique` | 1,5 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__toilette_seche.png" height="40" alt=""> | Toilette sèche | Toilettes sans eau. | `toilette_seche` | 1,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__douche.png" height="40" alt=""> | Douche | Douche. | `douche` | 1,5 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__baignoire.png" height="40" alt=""> | Baignoire | Baignoire. | `baignoire` | 1,93 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__sanibroyeur.png" height="40" alt=""> | Sanibroyeur | Broyeur qui permet d'évacuer un WC par un petit tuyau. | `sanibroyeur` | 1,5 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__evier.png" height="40" alt=""> | Évier | Évier. | `evier` | 2,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__lave_linge.png" height="40" alt=""> | Lave-linge | Machine à laver le linge. | `lave_linge` | 2,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__sens_ecoulement.png" height="40" alt=""> | Sens de l'écoulement | Flèche qui montre dans quel sens l'eau s'écoule. | `sens_ecoulement` | 0,6 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__traces_eu.png" height="40" alt=""> | Traces EU | Endroit où des eaux usées se voient en surface. | `traces_eu` | 2,0 m | propre à l'ANC |
+| <img src="../symbologie/apercu/environnement__priorite.png" height="40" alt=""> | Priorité 1 | À préciser. | `priorite` | 2,0 m | propre à l'ANC |
 
 </details>
 <!-- FIN:CODES -->

@@ -279,12 +279,20 @@ def rendu(chemin):
     assert im.save(str(IMAGES / "exemple.png"))
 
 # ------------------------------------------------------------------ dictionnaire et contrôles
+def lire_definitions(tt):
+    """definitions.csv : une phrase par type. Un type sans définition arrête la fabrication."""
+    with open(Path(__file__).with_name("definitions.csv"), encoding="utf-8-sig", newline="") as f:
+        d = {(l["table"], l["code"]): l["definition"] for l in csv.DictReader(f, delimiter=";")}
+    types_ = {(t["table"], t["code"]) for t in tt}
+    assert set(d) == types_ and all(d.values()), (sorted(types_ - set(d)), sorted(set(d) - types_))
+    return d
+
 def readme(tt):
-    codes = []
+    codes, definitions = [], lire_definitions(tt)
     for _c, titre, table, _l, _i in fc.GROUPES:
         l = [t for t in tt if t["table"] == table]
-        codes += ["<details>", "<summary><b>%s</b> · <code>%s</code> · %d types</summary>" % (titre, table, len(l)), "", "| Icône | Type | Code | Taille par défaut | Classe StaR-Elec |", "|:---:|---|---|---:|---|"]
-        codes += ['| <img src="../symbologie/apercu/%s__%s.png" height="%d" alt=""> | %s | `%s` | %s | %s |' % (t["famille"], t["code"], 40 if t["symb"] else 24, t["libelle"], t["code"], ("%s m" % t["symb"]["taille_cadre_m"]).replace(".", ",") if t["symb"] else "trait", " + ".join("`%s`" % c for c in t["classe"].split(" + ")) if t["classe"] else "propre à l'ANC") for t in l] + ["", "</details>", ""]
+        codes += ["<details>", "<summary><b>%s</b> · <code>%s</code> · %d types</summary>" % (titre, table, len(l)), "", "| Icône | Type | Définition | Code | Taille par défaut | Classe StaR-Elec |", "|:---:|---|---|---|---:|---|"]
+        codes += ['| <img src="../symbologie/apercu/%s__%s.png" height="%d" alt=""> | %s | %s | `%s` | %s | %s |' % (t["famille"], t["code"], 40 if t["symb"] else 24, t["libelle"], definitions[t["table"], t["code"]], t["code"], ("%s m" % t["symb"]["taille_cadre_m"]).replace(".", ",") if t["symb"] else "trait", " + ".join("`%s`" % c for c in t["classe"].split(" + ")) if t["classe"] else "propre à l'ANC") for t in l] + ["", "</details>", ""]
     geo = {ogr.wkbPoint: "point", ogr.wkbLineString: "ligne", ogr.wkbPolygon: "surface"}; titre = {g[2]: g[1] for g in fc.GROUPES}; champs = []
     for t, g, l in SCHEMA:
         champs += ["<details>", "<summary><b><code>%s</code></b> · %s · %d champs</summary>" % (t, geo[g], len(l)), "", "| Champ | Type | Obligatoire | Liste de valeurs | Contenu |", "|---|---|:---:|---|---|"]

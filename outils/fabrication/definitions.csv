@@ -1,0 +1,102 @@
+table;code;definition
+anc_canalisation;eaux_usees;Tuyau qui transporte des eaux usées.
+anc_canalisation;eaux_pluviales;Tuyau qui transporte des eaux de pluie.
+anc_canalisation;non_precise;Tuyau dont on ne sait pas quelles eaux il transporte.
+anc_canalisation;tranchee_drainante;Tranchée avec un drain qui capte l'eau du sol pour l'éloigner (à confirmer).
+anc_canalisation;drain_ep;Tuyau percé qui recueille des eaux de pluie ou de drainage.
+anc_canalisation;epandage_ep;Tuyau percé qui infiltre des eaux de pluie dans le sol.
+anc_canalisation;tranchee_filtrante_traitement;Branche d'un épandage : un tuyau percé dans une tranchée de graviers, où le sol traite les eaux prétraitées.
+anc_canalisation;tranchee_filtrante;Tranchée garnie de matériaux où des eaux filtrent, sans dire si elle traite des eaux usées (à confirmer).
+anc_canalisation;ventilation;Tuyau qui transporte l'air et les gaz, pas l'eau.
+anc_canalisation;gaine_electrique;Gaine qui protège un câble électrique.
+anc_canalisation;gaine_alimentation;Gaine qui protège ce qui alimente un ouvrage, par exemple un tuyau d'air (à confirmer).
+anc_regard;visite;Accès à la canalisation, pour la voir et l'entretenir.
+anc_regard;controle;Regard placé pour vérifier l'écoulement et l'état de l'eau.
+anc_regard;repartition;Regard qui partage l'eau entre plusieurs tuyaux.
+anc_regard;bouclage;Regard au bout d'un épandage, qui relie les drains entre eux.
+anc_regard;collecte;Regard qui réunit plusieurs arrivées en une seule sortie.
+anc_regard;prelevement;Regard prévu pour prélever un échantillon d'eau.
+anc_regard;te_visite;Raccord en T avec un bouchon, pour curer la canalisation.
+anc_regard;descente_toiture;Pied de gouttière : là où les eaux du toit entrent dans le réseau.
+anc_regard;siphon;Coude qui garde de l'eau pour bloquer les odeurs.
+anc_regard;siphon_sol;Évacuation au sol avec une garde d'eau contre les odeurs.
+anc_regard;grille;Ouverture grillagée qui recueille les eaux de pluie au sol.
+anc_regard;caniveau;Canal ouvert, couvert d'une grille à lamelles, qui recueille les eaux sur sa longueur.
+anc_regard;collecteur_pluvial;Caniveau ou ouvrage qui rassemble les eaux de pluie, sans préciser de grille.
+anc_regard;vanne;Vanne qui envoie l'eau vers l'une ou l'autre de deux sorties.
+anc_regard;pompe_relevage;Poste avec une pompe qui remonte les eaux.
+anc_regard;chasse_auget;Bac qui retient l'eau puis la libère d'un coup, pour la répartir.
+anc_evacuation;rejet;Point où les eaux quittent l'installation vers la surface : fossé, cours d'eau ou réseau pluvial.
+anc_evacuation;puits_infiltration;Puits construit qui fait passer des eaux traitées à travers un sol peu perméable vers une couche perméable.
+anc_evacuation;puits_perdu;Puits ou trou, souvent ancien, où des eaux se perdent dans le sol sans ouvrage d'infiltration conçu pour cela.
+anc_evacuation;puits_pluvial;Puits perdu qui ne reçoit que des eaux de pluie.
+anc_evacuation;tranchees_infiltration;Tranchées qui évacuent dans le sol des eaux déjà traitées. Elles ne servent pas au traitement.
+anc_evacuation;lit_infiltration;Surface creusée et garnie qui évacue dans le sol des eaux déjà traitées.
+anc_evacuation;zone_infiltration;Zone où des eaux s'infiltrent, sans ouvrage précisé.
+anc_evacuation;infiltration_graviers;Massif de graviers ou de galets où des eaux s'infiltrent.
+anc_evacuation;en_attente;Sortie pas encore raccordée à une évacuation.
+anc_ventilation;primaire;Arrivée d'air : le tuyau d'évacuation de la maison prolongé à l'air libre.
+anc_ventilation;secondaire;Sortie des gaz de la fosse, en hauteur, souvent avec un extracteur.
+anc_ventilation;epandage_ou_autre;Aération d'un épandage ou d'un autre ouvrage que la fosse.
+anc_pretraitement;fosse_toutes_eaux;Cuve qui reçoit toutes les eaux usées de la maison : les matières se déposent et commencent à se dégrader.
+anc_pretraitement;fosse_toutes_eaux_prefiltre;Fosse toutes eaux avec un préfiltre dans la même cuve.
+anc_pretraitement;fosse_toutes_eaux_decolloideur;Fosse toutes eaux avec, dans la même cuve, un compartiment qui retient les particules fines.
+anc_pretraitement;fosse_septique;Cuve qui reçoit seulement les eaux des WC.
+anc_pretraitement;fosse_etanche;Cuve sans sortie : elle stocke les eaux jusqu'à la vidange.
+anc_pretraitement;fosse_artisanale;Fosse construite sur place, hors d'une fabrication en série.
+anc_pretraitement;fosse_non_precisee;Fosse dont on ne connaît pas le type.
+anc_pretraitement;decanteur_digesteur;Ouvrage à deux étages : les matières se déposent en haut et se dégradent en bas.
+anc_pretraitement;bac_decantation;Cuve où les matières lourdes se déposent.
+anc_pretraitement;bac_a_graisse;Cuve qui retient les graisses des eaux de cuisine ou de ménage.
+anc_pretraitement;debourbeur;Cuve qui retient les boues et les sables avant un autre ouvrage.
+anc_pretraitement;separateur_hydrocarbure;Cuve qui sépare les huiles et les carburants de l'eau.
+anc_pretraitement;prefiltre;Filtre placé après la fosse, qui retient les matières encore en suspension.
+anc_pretraitement;filtre_pouzzolane;Filtre garni de pouzzolane, une roche volcanique, qui retient les matières en suspension.
+anc_pretraitement;filtre_pra;À préciser.
+anc_traitement;tranchees_epandage;Tranchées avec des tuyaux percés, où le sol en place traite les eaux prétraitées.
+anc_traitement;lit_epandage;Surface d'un seul tenant avec des tuyaux percés, où le sol en place traite les eaux prétraitées.
+anc_traitement;epandage_non_precise;Épandage dans le sol, sans savoir s'il est en tranchées ou en lit.
+anc_traitement;filtre_sable_vertical_draine;Massif de sable traversé de haut en bas ; l'eau traitée est reprise au fond puis évacuée.
+anc_traitement;filtre_sable_vertical_non_draine;Massif de sable traversé de haut en bas ; l'eau traitée s'infiltre dans le sol en dessous.
+anc_traitement;filtre_sable_horizontal_draine;Massif que l'eau traverse à l'horizontale, avec reprise de l'eau traitée en sortie.
+anc_traitement;filtre_sable_horizontal;Massif que l'eau traverse à l'horizontale, sans préciser s'il est drainé.
+anc_traitement;filtre_sable_septodiffuseurs;Septodiffuseurs posés sur un lit de sable.
+anc_traitement;septodiffuseurs;Éléments préfabriqués creux qui répartissent l'eau sur la surface d'infiltration.
+anc_traitement;filtre_zeolite;Massif de zéolite, une roche poreuse, dans une cuve étanche.
+anc_traitement;tertre_draine;Filtre à sable surélevé au-dessus du sol, avec reprise de l'eau traitée.
+anc_traitement;tertre_infiltration;Filtre à sable surélevé au-dessus du sol, d'où l'eau s'infiltre dans le sol.
+anc_traitement;drains;Drains repérés ou supposés, sans pouvoir dire quel dispositif ils forment (à confirmer).
+anc_traitement;patte_d_araignee;Drains disposés en éventail à partir d'un même point.
+anc_traitement;filtre_epurateur;À préciser.
+anc_traitement;filtre_epurateur_cheminement;À préciser.
+anc_traitement;filtre_bacterien;À préciser.
+anc_traitement;filtre_cheminement_lent;À préciser.
+anc_traitement;plateau_bacterien;À préciser.
+anc_traitement;plateau_absorbant;À préciser.
+anc_dispositif_agree;microstation;Appareil compact où des bactéries traitent l'eau dans une cuve, le plus souvent avec de l'air injecté.
+anc_dispositif_agree;filtre_compact;Cuve avec un matériau filtrant que l'eau traverse, sur une petite surface.
+anc_dispositif_agree;filtre_coco;Filtre compact garni de fibres de coco.
+anc_dispositif_agree;filtre_plante;Bassins garnis de graviers et plantés, que l'eau traverse.
+anc_environnement;habitation;Bâtiment d'habitation.
+anc_environnement;mobile_home;Habitation mobile installée sur le terrain.
+anc_environnement;puits;Puits qui fournit de l'eau.
+anc_environnement;source;Arrivée d'eau naturelle.
+anc_environnement;mare;Étendue d'eau dormante de petite taille.
+anc_environnement;piscine;Bassin de baignade.
+anc_environnement;citerne_ep;Cuve qui stocke les eaux de pluie pour les réutiliser.
+anc_environnement;reserve_d_eau;Cuve ou bassin qui stocke de l'eau, sans préciser son origine.
+anc_environnement;retention_ep;Ouvrage qui retient les eaux de pluie puis les laisse partir lentement.
+anc_environnement;fosse_a_purin;Fosse qui stocke les effluents d'élevage.
+anc_environnement;aire_compostage;Emplacement où l'on composte.
+anc_environnement;arbre;Arbre proche de l'installation.
+anc_environnement;wc;Toilettes avec chasse d'eau.
+anc_environnement;wc_exterieur_chimique;Toilettes hors de la maison, ou à produit chimique.
+anc_environnement;toilette_seche;Toilettes sans eau.
+anc_environnement;douche;Douche.
+anc_environnement;baignoire;Baignoire.
+anc_environnement;sanibroyeur;Broyeur qui permet d'évacuer un WC par un petit tuyau.
+anc_environnement;evier;Évier.
+anc_environnement;lave_linge;Machine à laver le linge.
+anc_environnement;sens_ecoulement;Flèche qui montre dans quel sens l'eau s'écoule.
+anc_environnement;traces_eu;Endroit où des eaux usées se voient en surface.
+anc_environnement;priorite;À préciser.
