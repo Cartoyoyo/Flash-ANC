@@ -10,7 +10,7 @@ Pour lire ou écrire Flash-ANC dans votre logiciel.
 
 ## Écrire un fichier
 
-- Respectez les [règles obligatoires](../specification/regles_metier.md#règles-obligatoires).
+- Respectez les [obligations (DOIT)](../specification/regles_metier.md).
 - Écrivez la version du format dans `VersionModele` : `1.0`.
 - Gardez les identifiants reçus.
 - Contrôlez avec `outils/validation/valider.py`.

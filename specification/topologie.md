@@ -1,25 +1,27 @@
 # Topologie
 
-Comment les objets se relient dans l'espace. La colonne « Contrôlé » dit si un outil refuse le fichier quand la règle n'est pas suivie.
+Comment les objets se relient dans l'espace.
+
+**Niveau** : **DOIT** est une obligation, **DEVRAIT** une recommandation, comme dans la page [Conformité](conformite.md). **Contrôlé** : un outil refuse le fichier. Les deux sont distincts : une obligation peut ne pas être contrôlable par un outil.
 
 ## Les règles
 
-| N° | Règle | Contrôlé |
-|---|---|:---:|
-| T1 | `id_filiere` désigne une filière du fichier | **oui** |
-| T2 | `id_debut` et `id_fin` désignent un ouvrage ou un objet d'`anc_environnement`, jamais une conduite, une filière ni un contour | **oui** |
-| T3 | `id_ouvrage` d'un contour désigne un objet entouré, présent dans le fichier | **oui** |
-| T4 | Un ouvrage est un point, une conduite une ligne d'au moins deux sommets, un contour un polygone fermé | **oui** |
-| T5 | Les positions sont en Lambert 93, en France métropolitaine | **oui** |
-| T6 | La conduite est dessinée de l'amont vers l'aval quand `sens` = `trace` | non |
-| T7 | Une conduite qui se branche sur une autre finit sur un sommet de celle-ci (piquage). Aucun champ ne les relie | non |
-| T8 | Les bouts d'une conduite reliée finissent sur les points d'accroche | non |
+| N° | Règle | Niveau | Contrôlé |
+|---|---|:---:|:---:|
+| T1 | `id_filiere` désigne une filière du fichier | DOIT | **oui** |
+| T2 | `id_debut` et `id_fin` désignent un ouvrage ou un objet d'`anc_environnement`, jamais une conduite, une filière ni un contour | DOIT | **oui** |
+| T3 | `id_ouvrage` d'un contour désigne un objet entouré, présent dans le fichier | DOIT | **oui** |
+| T4 | Un ouvrage est un point, une conduite une ligne d'au moins deux sommets, un contour un polygone fermé | DOIT | **oui** |
+| T5 | Les positions sont en Lambert 93, en France métropolitaine | DOIT | **oui** |
+| T6 | La conduite est dessinée de l'amont vers l'aval quand `sens` = `trace` | DOIT | non |
+| T7 | Une conduite qui se branche sur une autre finit sur un sommet de celle-ci (piquage). Aucun champ ne les relie | DEVRAIT | non |
+| T8 | Les bouts d'une conduite reliée finissent sur les points d'accroche | DEVRAIT | non |
 
 Les outils **avertissent** sans refuser quand une conduite relie deux filières, part de l'objet qu'elle rejoint ou a une longueur nulle, et quand un contour se croise.
 
 ## Les points d'accroche
 
-`id_debut` et `id_fin` disent **ce que** relie une conduite. Les points d'accroche disent **où la dessiner**. C'est une règle de dessin : un bout placé ailleurs n'est pas refusé, et le lien fait foi.
+`id_debut` et `id_fin` disent **ce que** relie une conduite. Les points d'accroche disent **où la dessiner**. C'est une règle de dessin, de niveau **DEVRAIT** : un bout placé ailleurs n'est pas refusé, et le lien fait foi.
 
 | Conduite | Où finit un bout relié |
 |---|---|

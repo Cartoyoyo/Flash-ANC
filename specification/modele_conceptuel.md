@@ -208,17 +208,17 @@ Un attribut dont le type est une liste contient l'un de ces codes. Dans le GeoPa
 
 Les règles topologiques (T1 à T8) et les points d'accroche ont leur page : [Topologie](topologie.md). Voici les autres règles.
 
-Colonne « Contrôlé » : « oui », un outil refuse le fichier qui ne suit pas la règle ; « à l'export », l'export GML s'en charge.
+**Niveau** : **DOIT** est une obligation, **DEVRAIT** une recommandation, comme dans la page [Conformité](conformite.md). **Contrôlé** : un outil refuse le fichier. Les deux sont distincts : une obligation peut ne pas être contrôlable par un outil. « à l'export » : l'export GML s'en charge.
 
-| N° | Règle | Contrôlé |
-|---|---|:---:|
-| R1 | Chaque objet a un identifiant unique, qui ne change jamais ([identifiants](identifiants.md)) | en partie |
-| R2 | `insee_commune` compte 5 caractères ; `date_dessin` s'écrit AAAA-MM-JJ | oui |
-| R3 | Les nombres sont positifs, sauf la rotation et les fils d'eau (de -1000 à 5000 m) ; l'année de pose va de 1800 à 2100 | oui |
-| R4 | Un champ à liste contient un code de sa liste. Un fichier d'une version 1.x plus récente n'est pas refusé pour un code nouveau ([compatibilité](conformite.md)) | oui |
-| R5 | La parcelle (`idu`) reste dans le GeoPackage : le GML ne la transmet pas | à l'export |
-| R6 | Aucun nom, aucune adresse, aucun téléphone dans un commentaire | non |
-| R7 | Sur un ouvrage ou une conduite, `organisme` et `date_dessin` vides valent ceux de la filière | non |
+| N° | Règle | Niveau | Contrôlé |
+|---|---|:---:|:---:|
+| R1 | Chaque objet a un identifiant unique, qui ne change jamais ([identifiants](identifiants.md)) | DOIT | en partie |
+| R2 | `insee_commune` compte 5 caractères ; `date_dessin` s'écrit AAAA-MM-JJ | DOIT | oui |
+| R3 | Les nombres sont positifs, sauf la rotation et les fils d'eau (de -1000 à 5000 m) ; l'année de pose va de 1800 à 2100 | DOIT | oui |
+| R4 | Un champ à liste contient un code de sa liste. Un fichier d'une version 1.x plus récente n'est pas refusé pour un code nouveau ([compatibilité](conformite.md)) | DOIT | oui |
+| R5 | La parcelle (`idu`) reste dans le GeoPackage : le GML ne la transmet pas | DOIT | à l'export |
+| R6 | Aucun nom, aucune adresse, aucun téléphone dans un commentaire | DOIT | non |
+| R7 | Sur un ouvrage ou une conduite, `organisme` et `date_dessin` vides valent ceux de la filière | DOIT | non |
 
 Le détail est dans les [règles métier](regles_metier.md).
 
