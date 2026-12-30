@@ -49,6 +49,45 @@ classDiagram
         texte commentaire
         géométrie point
     }
+    class Canalisation {
+        texte id •
+        texte type •
+        texte constat
+        texte etat_service
+        texte organisme
+        date date_dessin
+        texte type_reseau
+        texte sens
+        texte materiau
+        entier diametre_mm
+        texte mode_circulation
+        décimal fil_eau_amont
+        décimal fil_eau_aval
+        texte precision_xy
+        texte precision_z
+        texte commentaire
+        géométrie ligne
+    }
+    class GeometrieSupplementaire {
+        texte id •
+        texte commentaire
+        géométrie surface
+    }
+    Filiere "1" *-- "0..n" ObjetPlace : contient
+    Filiere "1" *-- "0..n" Canalisation : contient
+    Canalisation "0..n" --> "0..1" ObjetPlace : début
+    Canalisation "0..n" --> "0..1" ObjetPlace : fin
+    ObjetPlace "1" *-- "0..n" GeometrieSupplementaire : emprise
+```
+
+Les sortes d'objets placés, chacune avec ses champs propres :
+
+```mermaid
+classDiagram
+    direction LR
+    class ObjetPlace {
+        <<abstraite>>
+    }
     class Regard {
         texte type_reseau
         décimal volume_m3
@@ -84,30 +123,6 @@ classDiagram
     class Environnement {
         texte eau_consommation
     }
-    class Canalisation {
-        texte id •
-        texte type •
-        texte constat
-        texte etat_service
-        texte organisme
-        date date_dessin
-        texte type_reseau
-        texte sens
-        texte materiau
-        entier diametre_mm
-        texte mode_circulation
-        décimal fil_eau_amont
-        décimal fil_eau_aval
-        texte precision_xy
-        texte precision_z
-        texte commentaire
-        géométrie ligne
-    }
-    class GeometrieSupplementaire {
-        texte id •
-        texte commentaire
-        géométrie surface
-    }
     ObjetPlace <|-- Regard
     ObjetPlace <|-- Evacuation
     ObjetPlace <|-- Ventilation
@@ -115,11 +130,6 @@ classDiagram
     ObjetPlace <|-- Traitement
     ObjetPlace <|-- DispositifAgree
     ObjetPlace <|-- Environnement
-    Filiere "1" *-- "0..n" ObjetPlace : contient
-    Filiere "1" *-- "0..n" Canalisation : contient
-    Canalisation "0..n" --> "0..1" ObjetPlace : début
-    Canalisation "0..n" --> "0..1" ObjetPlace : fin
-    ObjetPlace "1" *-- "0..n" GeometrieSupplementaire : emprise
 ```
 <!-- FIN:MCD -->
 

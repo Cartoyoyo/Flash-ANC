@@ -301,15 +301,19 @@ def mcd():
         lignes += ["        %s %s%s%s" % (y, n, " •" if o else "", " - jamais transmis" if n in NON_ECHANGES else "") for n, y, o in liste]
         return lignes + (["        géométrie %s" % geometrie] if geometrie else []) + ["    }"]
 
+    filiere, canal, contour = classe["anc_filiere"], classe["anc_canalisation"], classe["anc_contour"]
+    # premier diagramme : qui est relié à quoi ; second : les sortes d'objets placés (deux dessins restent lisibles à la largeur d'une page)
     g = ["```mermaid", "classDiagram", "    direction TB"]
-    g += bloc(classe["anc_filiere"], champs["anc_filiere"], "point") + bloc("ObjetPlace", communs, "point", True)
+    g += bloc(filiere, champs["anc_filiere"], "point") + bloc("ObjetPlace", communs, "point", True)
+    g += bloc(canal, champs["anc_canalisation"], "ligne") + bloc(contour, champs["anc_contour"], "surface")
+    g += ['    %s "1" *-- "0..n" ObjetPlace : contient' % filiere, '    %s "1" *-- "0..n" %s : contient' % (filiere, canal),
+          '    %s "0..n" --> "0..1" ObjetPlace : début' % canal, '    %s "0..n" --> "0..1" ObjetPlace : fin' % canal,
+          '    ObjetPlace "1" *-- "0..n" %s : emprise' % contour, "```", "",
+          "Les sortes d'objets placés, chacune avec ses champs propres :", "",
+          "```mermaid", "classDiagram", "    direction LR", "    class ObjetPlace {", "        <<abstraite>>", "    }"]
     for t in places:
         g += bloc(classe[t], [c for c in champs[t] if c[0] not in noms])
-    g += bloc(classe["anc_canalisation"], champs["anc_canalisation"], "ligne") + bloc(classe["anc_contour"], champs["anc_contour"], "surface")
-    g += ["    ObjetPlace <|-- %s" % classe[t] for t in places]
-    g += ['    %s "1" *-- "0..n" ObjetPlace : contient' % classe["anc_filiere"], '    %s "1" *-- "0..n" %s : contient' % (classe["anc_filiere"], classe["anc_canalisation"]),
-          '    %s "0..n" --> "0..1" ObjetPlace : début' % classe["anc_canalisation"], '    %s "0..n" --> "0..1" ObjetPlace : fin' % classe["anc_canalisation"],
-          '    ObjetPlace "1" *-- "0..n" %s : emprise' % classe["anc_contour"], "```"]
+    g += ["    ObjetPlace <|-- %s" % classe[t] for t in places] + ["```"]
     p = ICI / "specification" / "modele_conceptuel.md"; s = p.read_text("utf-8")
     a, z = "<!-- AUTO:MCD -->", "<!-- FIN:MCD -->"; assert s.count(a) == s.count(z) == 1
     p.write_text(s[:s.index(a) + len(a)] + "\n" + "\n".join(g) + "\n" + s[s.index(z):], "utf-8")
