@@ -21,7 +21,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Flash-ANC est une initiative indépendante, ouverte et d'application volontaire.** Elle constitue une proposition de modèle géographique standard métier, destiné à évoluer avec les professionnels de l'ANC. Elle ne bénéficie actuellement d'aucune reconnaissance officielle du CNIG.
+> **Flash-ANC est une initiative indépendante, ouverte et d'application volontaire.** Elle constitue une proposition de modèle géographique standard métier, destiné à évoluer avec les professionnels de l'ANC. Elle n'est pas en lien avec le CNIG.
 >
 > Ce dépôt est un espace de travail ouvert à tous les acteurs de l'assainissement non collectif. La version 1.0 constitue une base fonctionnelle, appelée à évoluer selon les besoins exprimés par les utilisateurs qui souhaitent contribuer. Chaque évolution donne lieu à une nouvelle version numérotée.
 
@@ -106,7 +106,7 @@ Ce dépôt est ouvert à tous les acteurs de l'ANC : voir [Contribuer](CONTRIBUT
 
 Flash-ANC est publié sous [**Licence Ouverte Etalab 2.0**](LICENSE.md). Vous pouvez le copier, le modifier et l'utiliser, même dans un produit payant, à condition de citer la source :
 
-> Flash-ANC, version 1.0 du 27/12/2026, https://github.com/Cartoyoyo/Flash-ANC, Licence Ouverte Etalab 2.0
+> Flash-ANC, version 1.0, Licence Ouverte Etalab 2.0
 
 La licence couvre tout le dépôt : le modèle, les codes, les icônes, les exemples, les outils, les documents, le logo et les badges. Ce que veut dire chaque badge est écrit dans la [charte d'utilisation](identite_visuelle/CHARTE_UTILISATION.md).
 

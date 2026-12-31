@@ -175,7 +175,7 @@ table{border-collapse:collapse;width:100%%}td,th{border:1px solid #c9d6de;paddin
 <table><tr><th>Niveau</th><th>Ce que le logiciel sait faire</th></tr><tr><td>Lecture</td><td>Importer un GML Flash-ANC</td></tr><tr><td>Écriture</td><td>Produire un GML valide</td></tr>
 <tr><td>Compatible</td><td>Importer et exporter</td></tr><tr><td>Interopérabilité vérifiée</td><td>Réussir les essais d'échange publics du projet</td></tr></table>
 <h2>Où en est le projet</h2>
-<p class="note">Flash-ANC est une initiative indépendante, ouverte et d'application volontaire. Elle constitue une <b>proposition de modèle géographique standard métier</b>, destiné à évoluer avec les professionnels de l'ANC. Elle ne bénéficie actuellement d'aucune reconnaissance officielle du CNIG. Le modèle est indépendant de tout logiciel ; SchémANC en est l'implémentation libre.</p>
+<p class="note">Flash-ANC est une initiative indépendante, ouverte et d'application volontaire. Elle constitue une <b>proposition de modèle géographique standard métier</b>, destiné à évoluer avec les professionnels de l'ANC. Elle n'est pas en lien avec le CNIG. Le modèle est indépendant de tout logiciel ; SchémANC en est l'implémentation libre.</p>
 <p>Le dépôt, les fichiers d'exemple et les contributions : <b>%(depot)s</b></p>
 </body></html>"""
 
