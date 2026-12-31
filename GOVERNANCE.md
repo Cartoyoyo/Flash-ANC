@@ -2,7 +2,7 @@
 
 ## Aujourd'hui
 
-Flash-ANC est une initiative indépendante, ouverte et d'application volontaire. Elle constitue une proposition de modèle géographique standard métier, destiné à évoluer avec les professionnels de l'ANC. Elle n'est pas en lien avec le CNIG.
+Flash-ANC est une initiative indépendante, ouverte et d'application volontaire. Elle constitue une proposition de modèle géographique standard métier, destiné à évoluer avec les professionnels de l'ANC. Ce n'est pas un standard du CNIG.
 
 - Le dépôt est tenu par une seule personne : [Yoan Laloux](https://github.com/Cartoyoyo), auteur du format.
 - Les demandes et les propositions passent par les [« Issues »](https://github.com/Cartoyoyo/Flash-ANC/issues). L'auteur décide de leur suite.

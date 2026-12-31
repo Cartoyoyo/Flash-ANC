@@ -21,7 +21,7 @@
 </div>
 
 > [!IMPORTANT]
-> **Flash-ANC est une initiative indépendante, ouverte et d'application volontaire.** Elle constitue une proposition de modèle géographique standard métier, destiné à évoluer avec les professionnels de l'ANC. Elle n'est pas en lien avec le CNIG.
+> **Flash-ANC est une initiative indépendante, ouverte et d'application volontaire.** Elle constitue une proposition de modèle géographique standard métier, destiné à évoluer avec les professionnels de l'ANC. Ce n'est pas un standard du CNIG.
 >
 > Ce dépôt est un espace de travail ouvert à tous les acteurs de l'assainissement non collectif. La version 1.0 constitue une base fonctionnelle, appelée à évoluer selon les besoins exprimés par les utilisateurs qui souhaitent contribuer. Chaque évolution donne lieu à une nouvelle version numérotée.
 
