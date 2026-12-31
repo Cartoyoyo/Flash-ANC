@@ -38,7 +38,7 @@ flowchart LR
 | **Prestataire** | Le schéma relevé sur le terrain ou après travaux | Le schéma connu du SPANC, avant sa visite | Savoir où sont les ouvrages, et rendre un travail directement utilisable |
 | **SPANC** | Le schéma qu'il possède | Les schémas des bureaux d'études et des prestataires | Une base homogène, sans ressaisie |
 
-Ces échanges sont **visés**, pas encore en service entre logiciels métier : aucun logiciel métier publié ne lit le format à ce jour. L'adoption commence avec [SchémANC](https://github.com/Cartoyoyo/SchemANC), un plugin QGIS qui le lit et l'écrit : voir [Tester le modèle](../README.md#tester-le-modèle).
+Le modèle est indépendant de tout logiciel : chacun peut l'implémenter. [SchémANC](https://github.com/Cartoyoyo/SchemANC), plugin pour QGIS, en est l'implémentation libre : voir [Tester le modèle](../README.md#tester-le-modèle). Les échanges entre logiciels de différents éditeurs restent à éprouver.
 
 ## Un exemple d'échange
 

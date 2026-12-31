@@ -14,8 +14,8 @@ Ces quatre règles valent pour toute évolution du format.
 
 1. **Une version `1.x` ajoute seulement** des classes, des champs facultatifs ou des codes. Elle NE DOIT PAS retirer, renommer, rendre obligatoire, ni changer le sens de ce qui existe. La liste `nature_plan`, obligatoire sur la filière, est **figée jusqu'à la version 2.0**.
 2. **Un lecteur NE DOIT PAS refuser un fichier `1.x`** parce qu'il est plus récent que lui, même si le XSD qu'il connaît ne le valide pas. Il DOIT lire ce qu'il connaît, signaler le reste et ne rien supprimer à cause de ce qu'il ne connaît pas.
-3. **Avant de publier**, des essais automatiques font lire les exemples et un fichier plus récent par toutes les versions publiées à partir de la livraison 1.01 : [`lancer_tests.py`](../outils/validation/lancer_tests.py) pour les outils, `essais/essai_versions.py` du dépôt SchémANC pour le plugin. Un seul refus bloque la publication.
-4. **Seule une version `2.0` peut casser la compatibilité.** Le SchémANC qui la lit est publié avant elle.
+3. **Avant de publier**, des essais automatiques font lire les exemples et un fichier plus récent par les outils de chaque version publiée à partir de la livraison 1.01 ([`lancer_tests.py`](../outils/validation/lancer_tests.py)). Un seul refus bloque la publication.
+4. **Seule une version `2.0` peut casser la compatibilité.** Les outils qui la lisent sont publiés avant elle.
 
 | Dans un fichier plus récent | Le lecteur |
 |---|---|
@@ -28,7 +28,7 @@ Ce qu'un lecteur ignore manque dans le fichier qu'il renvoie. Le destinataire le
 Un fichier ancien reste lisible : les GML 0.1, 0.2 et 0.3 se lisent toujours.
 
 > [!IMPORTANT]
-> **Une exception connue.** Le SchémANC 1.0 publié sur plugins.qgis.org et les premiers outils du 27/12/2026 refusent tout fichier `1.x` plus récent que la 1.0. La livraison 1.01 corrige ce défaut. Aucune version 1.1 du format ne sera publiée avant que SchémANC 1.01 le soit.
+> **Une exception connue.** Le SchémANC 1.0 publié sur plugins.qgis.org et les premiers outils du 27/12/2026 refusent tout fichier `1.x` plus récent que la 1.0. La livraison 1.01 corrige ce défaut.
 
 **Pour ajouter quelque chose en `1.x`** : inscrire l'ajout dans `APPORTS` (`outils/conversion/gpkg_vers_gml.py`), ajouter un cas dans `tests/compatibilite/`, puis lancer `outils/validation/lancer_tests.py`.
 
@@ -85,10 +85,9 @@ Pour supprimer vraiment un existant, l'expéditeur l'envoie dans un fichier sans
 | Numéro | Ce qu'il désigne | Où il est écrit |
 |---|---|---|
 | **Version du format**, aujourd'hui `1.0` | Les classes, les champs et les codes | `VersionModele` dans le GML, table `anc_metadonnees` dans le GeoPackage |
-| **Version de la livraison**, aujourd'hui `1.01` | Les outils, le schéma et les documents du dépôt, et le plugin SchémANC | Tags du dépôt, [journal des changements](../CHANGELOG.md) |
+| **Version de la livraison**, aujourd'hui `1.01` | Les outils, le schéma et les documents du dépôt | Tags du dépôt, [journal des changements](../CHANGELOG.md) |
 
 - Une livraison sans champ ni classe nouveaux ne change **pas** la version du format.
 - L'adresse du GML (`…/gml/1.0`) reste la même pour toutes les `1.x`.
 - Le schéma XSD PEUT être révisé sans changer de numéro ; la date de la révision est dans sa documentation.
-- QGIS lit `1.01` et `1.1` comme **le même numéro** d'extension : après 1.01, la version suivante de SchémANC est 1.2.
 - Un GeoPackage fait avant la livraison 1.01 n'a pas la table `anc_metadonnees`. Il reste lisible.

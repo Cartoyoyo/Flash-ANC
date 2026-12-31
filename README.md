@@ -9,7 +9,7 @@
 
 **Modèle géographique standardisé d'échange de données d'assainissement non collectif (ANC) ouvert,<br>entre les bureaux d'études, les prestataires et les SPANC.**
 
-**Format 1.0**, livraison 1.01 · ouverte aux contributions
+**Modèle 1.0**, outils 1.01 · ouvert aux contributions
 
 ![Format](https://img.shields.io/badge/format-1.0-blue)
 ![Licence](https://img.shields.io/badge/licence-Etalab%202.0-green)
@@ -21,9 +21,9 @@
 </div>
 
 > [!IMPORTANT]
-> **Ce dépôt est un espace de travail ouvert à tous les acteurs de l'assainissement non collectif.** Flash-ANC est d'application volontaire. La version 1.0 constitue une base fonctionnelle, appelée à évoluer selon les besoins exprimés par les utilisateurs qui souhaitent contribuer. Chaque évolution donne lieu à une nouvelle version numérotée.
+> **Flash-ANC est une initiative indépendante, ouverte et d'application volontaire.** Elle constitue une proposition de modèle géographique standard métier, destiné à évoluer avec les professionnels de l'ANC. Elle ne bénéficie actuellement d'aucune reconnaissance officielle du CNIG.
 >
-> Flash-ANC n'est **pas un standard du CNIG**.
+> Ce dépôt est un espace de travail ouvert à tous les acteurs de l'assainissement non collectif. La version 1.0 constitue une base fonctionnelle, appelée à évoluer selon les besoins exprimés par les utilisateurs qui souhaitent contribuer. Chaque évolution donne lieu à une nouvelle version numérotée.
 
 ![Une filière d'exemple, entièrement fictive](documentation/images/exemple.png)
 
@@ -53,7 +53,9 @@ Pour tout prendre : bouton « Code », puis « Download ZIP ».
 
 ## Tester le modèle
 
-Des logiciels commencent à adopter Flash-ANC. Le premier est [**SchémANC**](https://plugins.qgis.org/plugins/SchemANC/), une extension gratuite et libre (GPL v3) pour QGIS 3.44 et 4, disponible dans le dépôt officiel de QGIS.
+**Sans extension :** glissez [`flash_anc_exemple.gpkg`](exemples/geopackage/flash_anc_exemple.gpkg) dans QGIS et ajoutez toutes les couches. Les icônes s'affichent seules.
+
+**Avec l'implémentation libre :** [**SchémANC**](https://plugins.qgis.org/plugins/SchemANC/) est une extension gratuite et libre (GPL v3) pour QGIS 3.44 et 4, disponible dans le dépôt officiel de QGIS.
 
 **Son rôle :** dessiner le schéma d'une filière directement sur la carte, l'imprimer et le transmettre, sans que le destinataire ait à le redessiner. Il s'adresse aux SPANC, aux bureaux d'études, aux constructeurs et aux installateurs. Vous posez des ouvrages dessinés vus de dessus, vous les reliez par des conduites, et SchémANC enregistre le tout dans le modèle Flash-ANC.
 
@@ -64,8 +66,6 @@ Pour l'essayer :
 3. Cliquez **Importer** et choisissez [`flash_anc_exemple.gml`](exemples/gml/flash_anc_exemple.gml) : les trois filières fictives arrivent sur la carte. Vous pouvez aussi en dessiner une avec **Filière**, **Ouvrage** et **Conduite**.
 4. Cliquez **Imprimer le plan** pour le PDF, ou **Exporter** pour le GML ou le GeoPackage.
 
-Sans extension : glissez [`flash_anc_exemple.gpkg`](exemples/geopackage/flash_anc_exemple.gpkg) dans QGIS et ajoutez toutes les couches. Les icônes s'affichent seules.
-
 ## Les logiciels compatibles
 
 | Logiciel | Ce qu'il fait avec Flash-ANC | Disponibilité |
@@ -74,11 +74,11 @@ Sans extension : glissez [`flash_anc_exemple.gpkg`](exemples/geopackage/flash_an
 
 Les niveaux (lecture, écriture, compatible, interopérabilité vérifiée) et leurs badges sont dans [l'identité visuelle](identite_visuelle/README.md).
 
-SchémANC a le même auteur que Flash-ANC. Votre logiciel lit ou écrit le format ? Signalez-le dans les [« Issues »](https://github.com/Cartoyoyo/Flash-ANC/issues) pour l'ajouter ici.
+SchémANC est l'implémentation libre du modèle. Il a le même auteur, mais le modèle ne dépend pas de lui. Votre logiciel lit ou écrit le format ? Signalez-le dans les [« Issues »](https://github.com/Cartoyoyo/Flash-ANC/issues) pour l'ajouter ici.
 
 ## Statut du projet
 
-**Modèle géographique standardisé ouvert**, format 1.0, livraison 1.01. D'application volontaire, sans reconnaissance officielle. Aucun logiciel métier publié ne lit encore le format. Les bureaux d'études et les prestataires n'ont pas encore été consultés. Voir les [limites](ROADMAP.md#limites-de-la-version-10) et le [journal des changements](CHANGELOG.md).
+**Modèle 1.0, outils 1.01.** C'est une proposition, ouverte à la discussion. Les échanges entre logiciels de différents éditeurs restent à éprouver, et l'avis des bureaux d'études et des prestataires reste à recueillir. Voir les [limites](ROADMAP.md#limites-de-la-version-10) et le [journal des changements](CHANGELOG.md).
 
 ## Documentation
 

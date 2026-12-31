@@ -2,6 +2,8 @@
 
 ## Documentation (31/12/2026), format 1.0
 
+- Flash-ANC est présenté comme une initiative indépendante et une **proposition** de modèle géographique standard métier, sans reconnaissance officielle du CNIG.
+- Le modèle est **indépendant de tout logiciel** : ses règles et sa feuille de route ne dépendent plus de SchémANC, présenté comme son implémentation libre.
 - **Modèle conceptuel** complet en UML : classes, attributs, listes de valeurs et règles, avec une version A3 en PDF.
 - **Règles** : chacune a un niveau, DOIT ou DEVRAIT. Les règles topologiques sont numérotées T1 à T8.
 - **Dictionnaire** : sept anciens dispositifs définis ; un type reste à préciser.
