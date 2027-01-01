@@ -1,5 +1,9 @@
 # Journal des changements
 
+## Symbologie (01/01/2027), format 1.0
+
+- Symbole « Drains » : largeur divisée par trois. La longueur, le cadre et les points d’entrée et de sortie ne changent pas.
+
 ## Documentation (31/12/2026), format 1.0
 
 - Flash-ANC est présenté comme une initiative indépendante et une **proposition** de modèle géographique standard métier ; ce n'est pas un standard du CNIG.
